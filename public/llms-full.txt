@@ -53,7 +53,7 @@ The site does not publish a count of minutes saved per chart.
 ## Features stated on the site
 
 - Voice periodontal charting in the browser.
-- Dictation in 97 languages, using Gemini Live. The spoken language does not have to match the menu language.
+- Dictation in 99 languages, using Gemini Live. The spoken language does not have to match the menu language.
 - Application interface in Spanish, English and French. The website is in Spanish and English.
 - ADA and FDI tooth numbering.
 - Probing depths, gingival margin and recession, bleeding, suppuration, plaque, mobility, furcation and clinical notes.
@@ -96,7 +96,7 @@ The privacy notice says personal data and patient-identifiable clinical data are
 - [Software de periodontograma por voz](https://periovox.ai/es/periodontograma-por-voz/): the Spanish voice guide, including software de periodontograma gratuito.
 - [Compare periodontal charts across visits](https://periovox.ai/periodontal-chart-comparison/): indicators, tooth-level changes and progress.
 - [Comparar periodontogramas](https://periovox.ai/es/comparar-periodontogramas/): the Spanish comparison guide.
-- [Compare voice perio charting software](https://periovox.ai/voice-perio-charting-software-comparison/): published facts only. Cells say “not stated publicly” when a vendor page is silent.
+- [Compare voice perio charting software](https://periovox.ai/voice-perio-charting-software-comparison/): published facts only. Cells say “not stated publicly” when a vendor page is silent. It also places PerioVox beside Florida Probe VoiceWorks and beside Bola AI Voice Perio, listing only what each site publishes.
 - [Comparar software de periodontograma por voz](https://periovox.ai/es/comparar-software-periodontograma-voz/): the Spanish vendor comparison.
 - [Dental software integrations](https://periovox.ai/dental-software-integrations/): Orca is coming soon. No public self-serve API is advertised.
 - [Integración con software dental](https://periovox.ai/es/integracion-software-dental/): the Spanish integration page. Orca, en preparación, próximamente.
