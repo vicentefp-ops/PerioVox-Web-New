@@ -4,7 +4,7 @@
 
 PerioVox is free voice periodontal charting software for dentists, dental hygienists and periodontists. The clinician probes with an everyday periodontal probe, dictates the measurements, and reviews a structured periodontal chart in the web browser. There is no additional hardware, no desktop installation, and no second person is required to type the measurements.
 
-Voice dictation understands 97 languages through Gemini Live. The application interface is available in Spanish, English and French. The website is available in Spanish and English. Tooth numbering can be ADA or FDI.
+Voice dictation understands 99 languages through Gemini Live. The application interface is available in Spanish, English and French. The website is available in Spanish and English. Tooth numbering can be ADA or FDI.
 
 A detailed periodontal chart records probing depths at six sites per tooth (three buccal and three lingual or palatal), gingival margin or recession, bleeding on probing, suppuration, plaque, mobility, furcation and notes. A natural tooth, an implant and a missing tooth are recorded differently. Clinical attachment level is read from probing depth and the gingival margin. PerioVox documents those measurements. It does not state that it calculates clinical attachment level, and it does not state that it assigns an AAP stage or grade.
 
