@@ -99,6 +99,10 @@ The privacy notice says personal data and patient-identifiable clinical data are
 - [Compare voice perio charting software](https://periovox.ai/voice-perio-charting-software-comparison/): published facts only. Cells say “not stated publicly” when a vendor page is silent. It also places PerioVox beside Florida Probe VoiceWorks and beside Bola AI Voice Perio, listing only what each site publishes.
 - [Comparar software de periodontograma por voz](https://periovox.ai/es/comparar-software-periodontograma-voz/): the Spanish vendor comparison.
 - [Dental software integrations](https://periovox.ai/dental-software-integrations/): Orca is coming soon. No public self-serve API is advertised.
+- [Best voice periodontal charting software](https://periovox.ai/best-voice-periodontal-charting-software/): no published independent ranking names a winner. Published facts only.
+- [Mejor software de periodontograma por voz](https://periovox.ai/es/mejor-software-periodontograma-por-voz/): the Spanish best-software guide.
+- [Free periodontal chart software](https://periovox.ai/free-periodontal-chart-software/): what PerioVox includes for free, and what to check in any free offer.
+- [Software de periodontograma gratis](https://periovox.ai/es/software-periodontograma-gratis/): the Spanish free-software guide.
 - [Integración con software dental](https://periovox.ai/es/integracion-software-dental/): the Spanish integration page. Orca, en preparación, próximamente.
 - [Start using PerioVox](https://app.periovox.ai/): the free app. Account creation uses this URL.
 - [Terms of use](https://periovox.ai/terms-of-use.html)

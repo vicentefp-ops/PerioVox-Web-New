@@ -251,6 +251,47 @@
       "destination": "/es/integracion-software-dental/",
       "permanent": true
     }
+,
+    {
+      "source": "/best-voice-periodontal-charting-software",
+      "destination": "/best-voice-periodontal-charting-software/",
+      "permanent": true
+    },
+    {
+      "source": "/best-voice-periodontal-charting-software/index.html",
+      "destination": "/best-voice-periodontal-charting-software/",
+      "permanent": true
+    },
+    {
+      "source": "/free-periodontal-chart-software",
+      "destination": "/free-periodontal-chart-software/",
+      "permanent": true
+    },
+    {
+      "source": "/free-periodontal-chart-software/index.html",
+      "destination": "/free-periodontal-chart-software/",
+      "permanent": true
+    },
+    {
+      "source": "/es/mejor-software-periodontograma-por-voz",
+      "destination": "/es/mejor-software-periodontograma-por-voz/",
+      "permanent": true
+    },
+    {
+      "source": "/es/mejor-software-periodontograma-por-voz/index.html",
+      "destination": "/es/mejor-software-periodontograma-por-voz/",
+      "permanent": true
+    },
+    {
+      "source": "/es/software-periodontograma-gratis",
+      "destination": "/es/software-periodontograma-gratis/",
+      "permanent": true
+    },
+    {
+      "source": "/es/software-periodontograma-gratis/index.html",
+      "destination": "/es/software-periodontograma-gratis/",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {
