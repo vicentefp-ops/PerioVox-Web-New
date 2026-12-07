@@ -42,6 +42,72 @@
       "source": "/",
       "has": [
         {
+          "type": "host",
+          "value": "perio-vox-web-new.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "perio-vox-web-new.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "perio-vox-web-new.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "perio-vox-web-new-vicentefp-ops-projects.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "perio-vox-web-new-vicentefp-ops-projects.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "perio-vox-web-new-vicentefp-ops-projects.vercel.app"
+        }
+      ],
+      "destination": "https://periovox.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
           "type": "cookie",
           "key": "pv_web_language",
           "value": "es"
