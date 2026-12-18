@@ -295,6 +295,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/public-reach",
+      "destination": "https://periovox-app.vercel.app/api/public-reach"
+    },
+    {
       "source": "/journal/choosing-voice-periodontal-charting-software",
       "destination": "/api/journal-search-snippet"
     },

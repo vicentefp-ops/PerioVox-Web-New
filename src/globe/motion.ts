@@ -1,4 +1,4 @@
-import { regions } from './countries';
+import type { Region } from './countries';
 import { rows } from './land';
 
 const radians = Math.PI / 180;
@@ -15,7 +15,7 @@ function vector(longitude: number, latitude: number) {
   ];
 }
 
-export function initialiseGlobe(section: HTMLElement) {
+export function initialiseGlobe(section: HTMLElement, regions: Region[]) {
   const stage = section.querySelector<HTMLElement>('.atlas-stage');
   const canvas = section.querySelector('canvas');
   const context = canvas?.getContext('2d');

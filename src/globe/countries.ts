@@ -1,7 +1,7 @@
 // Approximate country centres for the illustration, never a user's coordinates.
 // PerioVox user export dated 18 Dec 2026, including unverified accounts.
 // Only the 36 declared country codes and approximate country centres are included.
-type Region = {
+export type Region = {
   es: string
   en: string
   view: [longitude:number, latitude:number]

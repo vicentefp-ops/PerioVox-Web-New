@@ -12,7 +12,8 @@
     "start": "node server/serve.mjs",
     "journal:setup": "node server/setup-journal.mjs",
     "journal:check": "node --test server/journal.test.mjs server/journal-metadata.test.mjs server/journal-editor.test.mjs server/journal-admin.test.mjs server/journal-bootstrap.test.mjs server/journal-schedule.test.mjs server/journal-search-snippet.test.mjs",
-    "build:vercel": "npm run build && node scripts/prepare-vercel.mjs"
+    "build:vercel": "npm run build && node scripts/prepare-vercel.mjs",
+    "reach:check": "node --test server/public-reach.test.mjs"
   },
   "dependencies": {
     "@tiptap/core": "^3.31.4",
