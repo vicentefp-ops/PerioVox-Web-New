@@ -86,7 +86,7 @@ export default function International({ lang }: { lang: Language }) {
                 </div>
               ))}
             </div>
-            <a className="skip-atlas" href="#export">
+            <a className="skip-atlas" href="#standards">
               {es ? 'Continuar descubriendo PerioVox' : 'Keep exploring PerioVox'}
               <ArrowDown size={16} aria-hidden="true" />
             </a>
