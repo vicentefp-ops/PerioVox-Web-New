@@ -3,7 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import type { Language } from './translations';
 import { initialReach, readReachSnapshot, reachRegions } from './globe/live-reach';
 import { initialiseGlobe } from './globe/motion';
-import ReachCounter from './globe/ReachCounter';
+import SectionCounter from './SectionCounter';
 import './international.css';
 
 export default function International({ lang }: { lang: Language }) {
@@ -55,7 +55,7 @@ export default function International({ lang }: { lang: Language }) {
             <p className="eyebrow"><span />{es ? 'Alcance internacional' : 'International reach'}</p>
             <h2 id="reach-title">
               <span>{es ? 'Profesionales registrados en' : 'Registered professionals in'}</span>
-              <ReachCounter total={snapshot.countries.length} /> <em>{es ? 'países' : 'countries'}</em>
+              <SectionCounter total={snapshot.countries.length} /> <em>{es ? 'países' : 'countries'}</em>
             </h2>
             <p className="reach-source">
               {es ? 'Países declarados al registrarse' : 'Countries declared at registration'}

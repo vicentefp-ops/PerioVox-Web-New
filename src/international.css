@@ -34,9 +34,6 @@
   margin-left: -.055em;
   margin-right: .06em;
 }
-.pv-reach .reach-count { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
-.pv-reach .reach-count-sizing { color: transparent; }
-.pv-reach .reach-count-animated { position: absolute; inset: 0 auto auto 0; }
 .pv-reach h2 em { color: #8edcff; font-size: clamp(48px, min(7vw, 12svh), 130px); font-weight: 500; font-style: normal; }
 html[lang=en] .pv-reach h2 em { font-size: clamp(37px, min(5.5vw, 10svh), 105px); }
 .pv-reach .reach-source { font-size: clamp(11px, .92vw, 14px); color: #b6d6e9; margin-top: 20px; line-height: 1.8; }

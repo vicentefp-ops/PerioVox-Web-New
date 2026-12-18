@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, Pause, Play, Check,
 import { copy, type Language } from './translations';
 import ChartScroll from './ChartScroll';
 import International from './International';
+import SectionCounter from './SectionCounter';
 import CookieConsent from './CookieConsent';
 import {homeSchema} from './seo';
 import {ResourcesTeaser,ResourceFooterLinks} from './ResourceLinks';
@@ -117,7 +118,7 @@ export default function App({lang}:{lang:Language}){
    <span id="workflow" className="anchor-alias" aria-hidden="true"/><ChartScroll lang={lang}/>
    <span id="features" className="anchor-alias" aria-hidden="true"/><section className="voice section-wrap" id="voice"><Reveal className="voice-copy"><Label>{t.voiceLabel}</Label><h2>{t.voiceTitle}</h2><p>{t.voiceText}</p><small>{t.voiceNote}</small><a className="text-link" href={lang==='es'?'/es/periodontograma-por-voz/':'/voice-periodontal-charting/'}>{t.voiceGuide}<ArrowUpRight size={16} aria-hidden="true"/></a></Reveal><Reveal className="voice-demo"><div className="voice-demo-head"><Mic size={19}/><span>{lang==='es'?'Ejemplos de dictado':'Dictation examples'}</span><span>FDI</span></div><div className="waveform" aria-hidden="true">{Array.from({length:48},(_,i)=><i key={i} style={{height:`${8+Math.abs(Math.sin(i*.71))*36+Math.abs(Math.cos(i*.31))*18}px`,animationDelay:`${i*-.11}s`}}/>)}</div>{t.examples.map((text,i)=><button className={example===i?'selected':''} key={text} onClick={()=>setExample(i)}><span>0{i+1}</span><q>{text.replace(/[«»“”]/g,'')}</q><Check size={16}/></button>)}</Reveal></section>
    <span id="benefits" className="anchor-alias" aria-hidden="true"/><Probe lang={lang}/>
-   <section className="global section-wrap" id="languages"><Reveal className="global-number"><span>99</span><Globe2 strokeWidth={.65} aria-hidden="true"/></Reveal><Reveal className="global-copy"><Label>{t.globalLabel}</Label><h2>{t.globalTitle[0]}{' '}<br/><span>{t.globalTitle[1]}</span></h2><p>{t.globalText}</p><small>{t.interface}</small><div className="language-tags"><span>Español</span><span>English</span><span>Français</span><span>Deutsch</span><span>日本語</span><span>+94</span></div></Reveal></section>
+   <section className="global section-wrap" id="languages"><Reveal className="global-number"><SectionCounter as="span" total={99}/><Globe2 strokeWidth={.65} aria-hidden="true"/></Reveal><Reveal className="global-copy"><Label>{t.globalLabel}</Label><h2>{t.globalTitle[0]}{' '}<br/><span>{t.globalTitle[1]}</span></h2><p>{t.globalText}</p><small>{t.interface}</small><div className="language-tags"><span>Español</span><span>English</span><span>Français</span><span>Deutsch</span><span>日本語</span><span>+94</span></div></Reveal></section>
    <Platform lang={lang}/>
    <International lang={lang}/>
    <section className="standards" id="standards"><div className="section-wrap standards-inner"><Reveal><Label>{t.standardsLabel}</Label><h2>{t.standardsTitle}</h2><p>{t.standardsText}</p></Reveal><div className="standards-logos"><img src="/media/ada.jpg" alt="American Dental Association (ADA)" width="250" height="250" loading="lazy" decoding="async"/><span>/</span><img src="/media/fdi.webp" alt="FDI World Dental Federation" width="261" height="127" loading="lazy" decoding="async"/></div></div></section>

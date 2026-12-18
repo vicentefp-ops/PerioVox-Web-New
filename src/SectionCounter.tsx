@@ -1,29 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function ReachCounter({ total }: { total: number }) {
+export default function SectionCounter({ total, as: Tag = 'strong' }: { total: number; as?: 'span' | 'strong' }) {
   const counterRef = useRef<HTMLElement>(null);
   const current = useRef(0);
-  const [entered, setEntered] = useState(false);
+  const lastVisit = useRef(0);
+  const [visit, setVisit] = useState(0);
   const [animated, setAnimated] = useState<number | null>(null);
 
   useEffect(() => {
     const counter = counterRef.current;
     if (!counter || !('IntersectionObserver' in window)) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.5) return;
-      setEntered(true);
-      observer.disconnect();
-    }, { threshold: 0.5 });
+    let visitNumber = 0;
+    let entered = false;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          entered = false;
+          setVisit(0);
+        } else if (!entered && entry.intersectionRatio >= 0.5) {
+          entered = true;
+          setVisit(++visitNumber);
+        }
+      }
+    }, { threshold: [0, 0.5] });
     observer.observe(counter);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!entered) return;
+    if (!visit) {
+      setAnimated(null);
+      return;
+    }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const from = current.current;
+    const from = lastVisit.current === visit ? current.current : 0;
+    lastVisit.current = visit;
+    current.current = from;
     let frame = 0;
     function finish() {
       cancelAnimationFrame(frame);
@@ -39,7 +53,7 @@ export default function ReachCounter({ total }: { total: number }) {
     const started = performance.now();
     const duration = Math.min(1150, (total - from) * 55);
     function tick(now: number) {
-      const progress = Math.min(1, (now - started) / duration);
+      const progress = Math.max(0, Math.min(1, (now - started) / duration));
       if (progress === 1) {
         finish();
         return;
@@ -61,12 +75,12 @@ export default function ReachCounter({ total }: { total: number }) {
       cancelAnimationFrame(frame);
       reducedMotion.removeEventListener('change', handleMotionChange);
     };
-  }, [entered, total]);
+  }, [visit, total]);
 
   return (
-    <strong ref={counterRef} className="reach-count">
-      <span className={animated === null ? undefined : 'reach-count-sizing'}>{total}</span>
-      {animated !== null && <span className="reach-count-animated" aria-hidden="true">{animated}</span>}
-    </strong>
+    <Tag ref={counterRef} className="section-counter" data-animating={animated !== null || undefined}>
+      <span className="section-counter-value">{total}</span>
+      {animated !== null && <span className="section-counter-animation" aria-hidden="true">{animated}</span>}
+    </Tag>
   );
 }
