@@ -1,0 +1,130 @@
+.pv-reach {
+  --bar: 73px;
+  color: #fff;
+  background: #052d50;
+  scroll-margin-top: 0;
+}
+.pv-reach .atlas-stage {
+  overflow: clip;
+  display: grid;
+  align-items: center;
+  background: radial-gradient(ellipse at 75% 48%, #086ca3, #07365d 61%, #031e39);
+}
+.pv-reach.scrub .atlas-stage { position: sticky; }
+.pv-reach.scrub::after { content: ''; display: block; height: max(1300px, 245svh); }
+.pv-reach .atlas {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  position: relative;
+  padding-block: clamp(34px, 6svh, 85px);
+}
+.pv-reach.interactive .atlas { min-height: calc(100svh - var(--bar)); }
+.pv-reach .reach { grid-column: 1; align-self: end; z-index: 1; }
+.pv-reach .eyebrow { color: #99e2ff; margin-bottom: clamp(28px, 5svh, 64px); }
+.pv-reach h2 { font-size: clamp(30px, 3.5vw, 61px); line-height: 1.06; max-width: 11em; }
+.pv-reach h2 > span { display: block; color: white; text-wrap: balance; margin-bottom: .3em; }
+.pv-reach h2 strong {
+  font-size: clamp(88px, min(12vw, 22svh), 220px);
+  line-height: .96;
+  font-weight: 500;
+  letter-spacing: -.078em;
+  margin-left: -.055em;
+  margin-right: .06em;
+}
+.pv-reach h2 em { color: #8edcff; font-size: clamp(48px, min(7vw, 12svh), 130px); font-weight: 500; font-style: normal; }
+html[lang=en] .pv-reach h2 em { font-size: clamp(37px, min(5.5vw, 10svh), 105px); }
+.pv-reach .reach-source { font-size: clamp(11px, .92vw, 14px); color: #b6d6e9; margin-top: 20px; line-height: 1.8; }
+.pv-reach .reach-source span { padding-inline: 5px; opacity: .5; }
+.pv-reach .orbit { display: none; pointer-events: none; }
+.pv-reach.interactive .orbit { display: grid; place-items: center; grid-area: 1/2/3/3; width: 113%; margin-left: -5%; }
+.pv-reach .orbit canvas { display: block; width: min(100%, calc(100svh - var(--bar) - 13svh)); height: auto; max-height: 940px; object-fit: contain; }
+.pv-reach .itinerary { grid-area: 1/2/3/3; }
+.pv-reach.interactive .itinerary { grid-area: 2/1/3/2; position: relative; align-self: start; margin-top: clamp(30px, 6svh, 72px); max-width: 620px; }
+.pv-reach .continent-controls { display: none; }
+.pv-reach.interactive .continent-controls { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-bottom: 1px solid #bce7ff44; }
+.pv-reach .continent-controls button {
+  position: relative;
+  padding: 11px 0 15px;
+  border: 0;
+  background: transparent;
+  line-height: 1.2;
+  font-size: clamp(11px, 1.08vw, 17px);
+  font-weight: 500;
+  color: #b0d2e6;
+}
+.pv-reach .continent-controls button::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: #8edcff; transform: scaleX(0); transition: transform .22s; }
+.pv-reach .continent-controls button[aria-pressed=true], .pv-reach .continent-controls button:hover { color: white; }
+.pv-reach .continent-controls button[aria-pressed=true]::after, .pv-reach .continent-controls button:hover::after { transform: none; }
+.pv-reach a:focus-visible, .pv-reach button:focus-visible { outline-color: #b0eeff; }
+.pv-reach .continents h3 { margin: 24px 0 8px; font-size: 24px; color: #9cddff; }
+.pv-reach .continents ul { list-style: none; padding: 0; margin: 0; font-size: clamp(13px, 1.06vw, 18px); line-height: 1.8; color: #e7f6ff; text-wrap: pretty; }
+.pv-reach .continents li { display: inline; }
+.pv-reach .continents li:not(:last-child)::after { content: ' · '; color: #72c9f5; }
+.pv-reach.interactive .continents { margin-top: 17px; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); align-items: start; }
+.pv-reach.interactive .continents h3 { display: none; }
+.pv-reach.interactive [data-panel] { grid-area: 1/1; }
+.pv-reach.interactive [data-panel][hidden] { display: block !important; visibility: hidden; }
+.pv-reach .skip-atlas { display: none; align-items: center; gap: 10px; width: fit-content; font-size: 11px; border-bottom: 1px solid #ffffff54; padding-bottom: 6px; margin-top: 24px; color: #b5d7ed; }
+.pv-reach.interactive .skip-atlas { display: inline-flex; visibility: hidden; }
+.pv-reach.scrub .skip-atlas { visibility: visible; }
+.pv-reach .skip-atlas:hover { color: white; }
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .pv-reach .atlas { grid-template-columns: 48% 52%; }
+  .pv-reach .continent-controls button { font-size: 11px; }
+  .pv-reach.interactive .orbit { margin-left: -2%; }
+  .pv-reach h2 em { font-size: 60px; }
+  html[lang=en] .pv-reach h2 em { font-size: 42px; }
+}
+@media (max-width: 760px) {
+  .pv-reach { --bar: 68px; }
+  .pv-reach .atlas { display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding-block: clamp(14px, 2.4svh, 32px); }
+  .pv-reach .reach { width: 100%; }
+  .pv-reach .eyebrow { margin-bottom: 13px; }
+  .pv-reach h2 { font-size: clamp(18px, 5.3vw, 30px); max-width: none; line-height: 1.09; letter-spacing: -.035em; }
+  .pv-reach h2 > span { margin-bottom: 5px; }
+  .pv-reach h2 strong { font-size: clamp(65px, min(23vw, 11svh), 104px); }
+  .pv-reach h2 em, html[lang=en] .pv-reach h2 em { font-size: clamp(35px, min(13vw, 7svh), 70px); }
+  .pv-reach .reach-source { margin-top: 8px; font-size: 10px; }
+  .pv-reach.interactive .orbit { width: 109%; margin: .5svh -4.5%; }
+  .pv-reach .orbit canvas { width: min(100%, clamp(186px, 100svh - 472px, 490px)); }
+  .pv-reach.interactive .itinerary { margin: 0; width: 100%; max-width: none; }
+  .pv-reach .continent-controls button { font-size: clamp(10px, 2.8vw, 14px); padding: 12px 0; }
+  .pv-reach .continents ul { font-size: clamp(11px, 3vw, 15px); line-height: 1.6; }
+  .pv-reach.interactive .continents { margin-top: 14px; }
+  .pv-reach .skip-atlas { margin-top: 13px; font-size: 10px; }
+  .pv-reach.scrub::after { height: max(1050px, 212svh); }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  .pv-reach .atlas { padding-block: 12px; }
+  .pv-reach .orbit canvas { width: min(100%, clamp(186px, 100svh - 391px, 340px)); }
+  .pv-reach .eyebrow { display: none; }
+  .pv-reach.interactive .orbit { margin: 0 -4.5%; }
+  .pv-reach .continent-controls button { padding: 9px 0; }
+  .pv-reach.interactive .continents { margin-top: 10px; }
+  .pv-reach .continents ul { font-size: 11px; }
+  .pv-reach .skip-atlas { margin-top: 9px; }
+}
+@media (max-height: 730px) and (min-width: 761px) {
+  .pv-reach .atlas { padding-block: 3svh; }
+  .pv-reach .orbit canvas { width: min(100%, 75svh); }
+  .pv-reach .eyebrow { margin-bottom: 18px; }
+  .pv-reach.interactive .itinerary { margin-top: 20px; }
+  .pv-reach h2 { font-size: 32px; }
+}
+@media (max-height: 590px) and (min-width: 560px) {
+  .pv-reach.interactive .atlas { display: grid; grid-template-columns: 52% 48%; grid-template-rows: auto auto; padding-block: 12px; }
+  .pv-reach.interactive .eyebrow, .pv-reach.interactive .reach-source { display: none; }
+  .pv-reach.interactive h2 { font-size: clamp(16px, 2.1vw, 25px); max-width: none; }
+  .pv-reach.interactive h2 strong { font-size: clamp(46px, 15svh, 85px); }
+  .pv-reach.interactive h2 em, html[lang=en] .pv-reach.interactive h2 em { font-size: clamp(29px, 8svh, 54px); }
+  .pv-reach.interactive .orbit { grid-area: 1/2/3/3; width: 100%; margin: 0; }
+  .pv-reach .orbit canvas { width: min(100%, 100svh - 96px); }
+  .pv-reach.interactive .itinerary { margin-top: 5px; width: 100%; }
+  .pv-reach .continent-controls button { font-size: clamp(10px, 1.5vw, 13px); padding: 7px 0; }
+  .pv-reach.interactive .continents { margin-top: 8px; }
+  .pv-reach .continents ul { font-size: clamp(10px, 1.4vw, 14px); line-height: 1.45; }
+}
