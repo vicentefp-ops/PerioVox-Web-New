@@ -37,6 +37,10 @@ try{
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);const schema=JSON.parse(scripts[0][1]);const nodes=schema['@graph'];
   const softwareNodes=nodes.filter(n=>[].concat(n['@type']).includes('SoftwareApplication'));assert.equal(softwareNodes.length,1,'One SoftwareApplication node');const software=softwareNodes[0];assert.equal(software.name,'PerioVox');assert.equal(software.applicationCategory,'HealthApplication');assert.equal(software.operatingSystem,'Web browser');assert.equal(software.offers.price,0);assert.equal(software.isAccessibleForFree,true);assert.deepEqual(software.inLanguage,['es','en','fr','pt-BR','it','de']);assert(!software.aggregateRating&&!software.review,'Do not fabricate reviews');assert(!JSON.stringify(schema).includes('aggregateRating'),'Do not fabricate ratings');
   if(route.kind==='home'){
+   // Before hydration, visitors may already have reduced motion enabled.
+   assert(html.includes('class="chart-story-reduced"'), 'Render the completed chart until motion preferences are known');
+   assert(!/<video\b[^>]*\bautoplay\b/i.test(html), 'Wait for motion preferences before starting video');
+   assert(html.includes('id="words" aria-live="polite"'), 'Start voice examples in manual mode');
    const languages=html.match(/<section[^>]*id="languages"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
    const copy=text(languages);
    assert(copy.includes(route.lang==='es'?'Dicta en 99 idiomas':'Dictate in 99 languages'), copy);

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import type { Language } from './translations';
 import './chart-scroll.css';
 
@@ -7,6 +8,7 @@ const labels = {
   es: {
     eyebrow: 'Caso de ejemplo, paso a paso',
     title: 'Del primer dato al periodontograma.',
+    staticDescription: 'Registro vestibular del maxilar superior, del 18 al 28.',
     description: 'Desliza para seguir el registro vestibular del maxilar superior, del 18 al 28.',
     arch: 'MAXILLARY ARCH · BUCCAL',
     complete: 'REGISTRO COMPLETO',
@@ -18,6 +20,7 @@ const labels = {
   en: {
     eyebrow: 'An example case, step by step',
     title: 'From the first finding to the full chart.',
+    staticDescription: 'Maxillary buccal record, from tooth 18 to 28.',
     description: 'Scroll through the maxillary buccal record, from tooth 18 to 28.',
     arch: 'MAXILLARY ARCH · BUCCAL',
     complete: 'CHART COMPLETE',
@@ -71,7 +74,7 @@ export default function ChartScroll({ lang }: { lang: Language }) {
         <div className="chart-story-heading">
           <span className="chart-story-eyebrow"><i aria-hidden="true" />{t.eyebrow}</span>
           <h2 id="chart-story-title">{t.title}</h2>
-          <p>{t.description}</p>
+          <p>{reduce ? t.staticDescription : t.description}</p>
         </div>
 
         <div className="chart-story-frame">

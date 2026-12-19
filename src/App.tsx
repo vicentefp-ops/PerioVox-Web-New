@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { useReducedMotion } from './useReducedMotion';
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, Pause, Play, Check, Globe2, Mic, Download, MessageCircle, Instagram, Linkedin, Facebook } from 'lucide-react';
 import { copy, type Language } from './translations';
 import ChartScroll from './ChartScroll';
@@ -17,7 +18,7 @@ const anchors=['how','platform','gbt','integrations'];
 function Label({children}:{children:ReactNode}) {return <p className="eyebrow"><span/>{children}</p>}
 function Reveal({children,className=''}:{children:ReactNode;className?:string}) {
  const ref=useRef<HTMLDivElement>(null);const [hidden,setHidden]=useState(false);const reduce=useReducedMotion();
- useEffect(()=>{const el=ref.current;if(!el || reduce)return;if(el.getBoundingClientRect().top>window.innerHeight)setHidden(true);const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setHidden(false);observer.disconnect()}},{threshold:.08});observer.observe(el);return()=>observer.disconnect()},[reduce]);
+ useEffect(()=>{const el=ref.current;if(!el)return;if(reduce){setHidden(false);return}if(el.getBoundingClientRect().top>window.innerHeight)setHidden(true);const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setHidden(false);observer.disconnect()}},{threshold:.08});observer.observe(el);return()=>observer.disconnect()},[reduce]);
  return <div ref={ref} className={`reveal ${hidden?'waiting':''} ${className}`}>{children}</div>
 }
 function Brand({transparent=false}:{transparent?:boolean}){return <a href="#top" className="brand" aria-label="PerioVox"><img src={transparent?"/media/logo-periovox-transparent.svg":"/media/logo-periovox.png"} width="598" height="184" alt="PerioVox"/></a>}
@@ -44,19 +45,20 @@ function HowSteps({lang}:{lang:Language}) {
  </Reveal>)}</div>
 }
 function LoopVideo({src,poster,lang,className='',scale}:{src:string;poster:string;lang:Language;className?:string;scale?:MotionValue<number>}) {
- const ref=useRef<HTMLVideoElement>(null);const inView=useRef(false);const controller=useRef<ReturnType<typeof manageVideoPlayback>|null>(null);const isHero=className==='hero-background-video';const [near,setNear]=useState(isHero);const [paused,setPaused]=useState(false);const [userStarted,setUserStarted]=useState(false);const [playback,setPlayback]=useState<PlaybackState>('starting');const reduce=useReducedMotion();const shouldPause=paused || (!!reduce && !userStarted);const pauseRequested=useRef(shouldPause);pauseRequested.current=shouldPause;const showPlay=shouldPause || playback!=='playing';
+ const ref=useRef<HTMLVideoElement>(null);const inView=useRef(false);const controller=useRef<ReturnType<typeof manageVideoPlayback>|null>(null);const isHero=className==='hero-background-video';const [paused,setPaused]=useState(false);const [userStarted,setUserStarted]=useState(false);const [playback,setPlayback]=useState<PlaybackState>('starting');const reduce=useReducedMotion();const shouldPause=paused || (!!reduce && !userStarted);const pauseRequested=useRef(shouldPause);pauseRequested.current=shouldPause;const showPlay=shouldPause || playback!=='playing';
  useEffect(()=>{
   const el=ref.current;if(!el)return;
-  const bounds=(el.parentElement ?? el).getBoundingClientRect();inView.current=bounds.bottom>-150&&bounds.top<window.innerHeight+150;setNear(inView.current);
+  const bounds=(el.parentElement ?? el).getBoundingClientRect();inView.current=bounds.bottom>-150&&bounds.top<window.innerHeight+150;
   const playbackController=manageVideoPlayback(el,{canPlay:()=>!pauseRequested.current&&inView.current&&!document.hidden,onState:setPlayback});controller.current=playbackController;
   const sync=()=>playbackController.sync();
-  const observer=new IntersectionObserver(([entry])=>{inView.current=entry.isIntersecting;setNear(entry.isIntersecting);sync()},{rootMargin:'150px'});
+  const observer=new IntersectionObserver(([entry])=>{inView.current=entry.isIntersecting;sync()},{rootMargin:'150px'});
   observer.observe(el.parentElement ?? el);
   document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);
   return()=>{observer.disconnect();playbackController.dispose();controller.current=null;document.removeEventListener('visibilitychange',sync);window.removeEventListener('pageshow',sync)};
  },[src]);
  useEffect(()=>{controller.current?.sync()},[shouldPause]);
- return <><motion.video ref={ref} style={scale&&!reduce?{scale}:undefined} className={`${className}${playback==='error'?' video-error':''}`} src={src} poster={poster} preload={isHero?'auto':'none'} muted loop playsInline autoPlay={near&&!shouldPause} aria-hidden="true"/><button type="button" className="media-control" onClick={()=>{if(showPlay){pauseRequested.current=false;setPaused(false);setUserStarted(true);controller.current?.resume()}else{pauseRequested.current=true;setPaused(true);controller.current?.sync()}}} aria-label={showPlay?copy[lang].play:copy[lang].pause}>{showPlay?<Play size={15}/>:<Pause size={15}/>}</button></>
+ useEffect(()=>{if(!reduce)setUserStarted(false)},[reduce]);
+ return <><motion.video ref={ref} style={scale&&!reduce?{scale}:undefined} className={`${className}${playback==='error'?' video-error':''}`} src={src} poster={poster} preload={isHero?'auto':'none'} muted loop playsInline aria-hidden="true"/><button type="button" className="media-control" onClick={()=>{if(showPlay){pauseRequested.current=false;setPaused(false);setUserStarted(reduce);controller.current?.resume()}else{pauseRequested.current=true;setPaused(true);controller.current?.sync()}}} aria-label={showPlay?copy[lang].play:copy[lang].pause}>{showPlay?<Play size={15}/>:<Pause size={15}/>}</button></>
 }
 function Probe({lang}:{lang:Language}){
  const t=copy[lang];const [paused,setPaused]=useState(false);const reduce=useReducedMotion();
@@ -105,6 +107,7 @@ export default function App({lang}:{lang:Language}){
  const visible=useInView(bubbleRef,{amount:0.5});
  const [autoPlay,setAutoPlay]=useState<boolean | null>(null);
  const rotating=autoPlay ?? !reduce;
+ useEffect(()=>{if(!reduce)setAutoPlay(value=>value===true ? null : value)},[reduce]);
  const exampleCount=t.examples.length;
  useEffect(()=>{
   if(!visible || !rotating)return;
