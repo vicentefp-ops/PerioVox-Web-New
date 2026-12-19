@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion, useReducedMotion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, Pause, Play, Check, Globe2, Mic, Download, MessageCircle, Instagram, Linkedin, Facebook } from 'lucide-react';
 import { copy, type Language } from './translations';
 import ChartScroll from './ChartScroll';
@@ -101,6 +101,9 @@ export default function App({lang}:{lang:Language}){
   setSuggestEs(false);
  }
  useEffect(()=>{if(!menu)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[menu]);
+ const bubbleRef=useRef<HTMLDivElement>(null);
+ const visible=useInView(bubbleRef,{once:true,amount:0.5});
+ const words=t.examples[example].slice(1,-1).split(' ');
  const schema=homeSchema(lang);
  return <div id="top">
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
@@ -114,23 +117,69 @@ export default function App({lang}:{lang:Language}){
     <motion.div className="hero-copy" style={{y:reduce?0:heroY}}><Label>{t.heroLabel}</Label><h1 id="hero-title">{t.hero[0]}{' '}<br/>{t.hero[1]}</h1><p className="hero-free">{t.forever}</p><p className="hero-description">{t.heroText}</p><CTA className="button-white">{t.start}</CTA></motion.div>
     <div className="hero-bottom"><a href="#how" className="scroll-link"><span className="scroll-ring"><ArrowDown size={18}/></span>{t.discover}</a><span className="hero-footnote"><i/> {t.noHardware}<span> / </span>{t.browser}</span><span className="hero-edition">PERIOVOX <span>—</span> VOICE FIRST</span></div>
    </section>
-   <span id="how-it-works" className="anchor-alias" aria-hidden="true"/><section className="intro section-wrap" id="how"><Reveal><Label>{t.introLabel}</Label><h2>{t.introTitle[0]}{' '}<br/><span>{t.introTitle[1]}</span></h2><div className="intro-summary"><span className="intro-line"/><p>{t.introText}</p></div></Reveal><HowSteps lang={lang}/></section>
+   <span id="how-it-works" className="anchor-alias" aria-hidden="true"/>
+   <section className="intro section-wrap" id="how">
+    <Reveal className="intro-lead">
+     <div className="intro-copy">
+      <Label>{t.introLabel}</Label>
+      <h2>{t.introTitle[0]}{' '}<br/><span>{t.introTitle[1]}</span></h2>
+      <p className="intro-summary">{t.introText}</p>
+     </div>
+     <div className="voice-art" aria-hidden="true">
+      {['left','right'].map(side => (
+       <div className="voice-signal" key={side}>
+        {[9,17,28,14,42,76,48,22,55,98,67,38,19,44,26,12].map((height,index) =>
+         <i key={index} style={{height:height+'%',animationDelay:(index * .09 - 2)+'s'}}/>
+        )}
+       </div>
+      ))}
+      <div className="voice-mic"><Mic strokeWidth={1.6}/></div>
+     </div>
+    </Reveal>
+    <HowSteps lang={lang}/>
+   </section>
    <span id="workflow" className="anchor-alias" aria-hidden="true"/><ChartScroll lang={lang}/>
-   <span id="features" className="anchor-alias" aria-hidden="true"/><section className="voice section-wrap" id="voice"><Reveal className="voice-copy"><Label>{t.voiceLabel}</Label><h2>{t.voiceTitle}</h2><p>{t.voiceText}</p><small>{t.voiceNote}</small><a className="text-link" href={lang==='es'?'/es/periodontograma-por-voz/':'/voice-periodontal-charting/'}>{t.voiceGuide}<ArrowUpRight size={16} aria-hidden="true"/></a></Reveal><Reveal className="voice-demo"><div className="voice-demo-head"><Mic size={19}/><span>{lang==='es'?'Ejemplos de dictado':'Dictation examples'}</span><span>FDI</span></div><div className="waveform" aria-hidden="true">{Array.from({length:48},(_,i)=><i key={i} style={{height:`${8+Math.abs(Math.sin(i*.71))*36+Math.abs(Math.cos(i*.31))*18}px`,animationDelay:`${i*-.11}s`}}/>)}</div>{t.examples.map((text,i)=><button className={example===i?'selected':''} key={text} onClick={()=>setExample(i)}><span>0{i+1}</span><q>{text.replace(/[«»“”]/g,'')}</q><Check size={16}/></button>)}</Reveal></section>
+   <span id="features" className="anchor-alias" aria-hidden="true"/><section className="voice section-wrap" id="voice"><Reveal className="voice-copy"><Label>{t.voiceLabel}</Label><h2>{t.voiceTitle}</h2><p>{t.voiceText}</p><a className="text-link" href={lang==='es'?'/es/periodontograma-por-voz/':'/voice-periodontal-charting/'}>{t.voiceGuide}<ArrowUpRight size={16} aria-hidden="true"/></a></Reveal><Reveal className="speech">
+     <div ref={bubbleRef} className={visible?"bubble playing":"bubble"}>
+      <div key={'typing'+example} className="typing" aria-hidden="true" style={{'--finish':(words.length*.29+.12)+'s'} as React.CSSProperties}><i/><i/><i/></div>
+      <div id="words" key={example} aria-live="polite">
+       {words.map((word,i)=>
+        <span key={i} style={{animationDelay:i*.29+'s'}}>{word}{' '}</span>
+       )}
+      </div>
+     </div>
+     <div className="controls">
+      <button aria-label={lang==='es'?'Anterior':'Previous'} onClick={()=>setExample((example+t.examples.length-1)%t.examples.length)}>‹</button>
+      <span aria-hidden="true">{t.examples.map((phrase,i)=>i===example?<b key={phrase}>● </b>:'● ')}</span>
+      <button aria-label={lang==='es'?'Siguiente':'Next'} onClick={()=>setExample((example+1)%t.examples.length)}>›</button>
+     </div>
+    </Reveal></section>
    <span id="benefits" className="anchor-alias" aria-hidden="true"/><Probe lang={lang}/>
    <section className="global section-wrap" id="languages"><Reveal className="global-number"><SectionCounter as="span" total={99}/><Globe2 strokeWidth={.65} aria-hidden="true"/></Reveal><Reveal className="global-copy"><Label>{t.globalLabel}</Label><h2>{t.globalTitle[0]}{' '}<br/><span>{t.globalTitle[1]}</span></h2><p>{t.globalText}</p><small>{t.interface}</small><div className="language-tags"><span>Español</span><span>English</span><span>Français</span><span>Deutsch</span><span>日本語</span><span>+94</span></div></Reveal></section>
    <Platform lang={lang}/>
    <International lang={lang}/>
    <section className="standards" id="standards"><div className="section-wrap standards-inner"><Reveal><Label>{t.standardsLabel}</Label><h2>{t.standardsTitle}</h2><p>{t.standardsText}</p></Reveal><div className="standards-logos"><img src="/media/ada.jpg" alt="American Dental Association (ADA)" width="250" height="250" loading="lazy" decoding="async"/><span>/</span><img src="/media/fdi.webp" alt="FDI World Dental Federation" width="261" height="127" loading="lazy" decoding="async"/></div></div></section>
    <section className="patient" id="patient" aria-labelledby="patient-title"><img className="patient-poster" src="/media/conversation-loop-poster.jpg" width="1920" height="1080" alt="" aria-hidden="true" loading="lazy" decoding="async"/><LoopVideo src="/media/conversation-loop.mp4" poster="/media/conversation-loop-poster.jpg" lang={lang}/><div className="patient-shade"/><Reveal className="patient-copy"><Label>{t.patientLabel}</Label><h2 id="patient-title">{t.patientTitle[0]}{' '}<br/>{t.patientTitle[1]}</h2><p>{t.patientText}</p><a className="text-link" href="#platform" onClick={()=>{window.dispatchEvent(new Event('periovox:show-reports'))}}>{t.patientLink}<ArrowUpRight size={18}/></a></Reveal></section>
-   <section className="export section-wrap" id="export"><Reveal><Label>{t.exportLabel}</Label><h2>{t.exportTitle[0]}{' '}<br/><span>{t.exportTitle[1]}</span></h2><p>{t.exportText}</p><small>{t.exportNote}</small></Reveal><Reveal className="csv-visual"><div className="csv-top"><Download size={18}/><span>periodontogram.csv</span><span>CSV</span></div><div className="csv-table" aria-label={lang==='es'?'Ejemplo ilustrativo de datos estructurados':'Illustrative example of structured data'}><div><span>TOOTH</span><span>SITE</span><span>PD</span><span>BOP</span></div>{[['18','Distal','4','—'],['18','Mid','3','—'],['18','Mesial','3','—'],['17','Distal','3','●'],['17','Mid','2','●'],['17','Mesial','1','●']].map((row,i)=><div key={i}>{row.map((v,j)=><span key={j}>{v}</span>)}</div>)}</div><span className="csv-caption">{lang==='es'?'Ejemplo de estructura de exportación':'Example export structure'}</span></Reveal></section>
+   <section className="export section-wrap" id="export"><Reveal><Label>{t.exportLabel}</Label><h2>{t.exportTitle[0]}{' '}<br/><span>{t.exportTitle[1]}</span></h2><p>{t.exportText}</p><small>{t.exportNote}</small></Reveal><Reveal className="csv-stack">
+     {[3,2].map(number=><div key={number} className={`csv-back csv-back-${number}`} aria-hidden="true">
+       <div className="csv-top"><Download size={14}/><span>{lang==='es'?'periodontograma':'periodontogram'}-0{number}.csv</span><span>CSV</span></div>
+     </div>)}
+     <div className="csv-visual">
+       <div className="csv-top"><Download size={18}/><span>{lang==='es'?'periodontograma':'periodontogram'}-01.csv</span><span>CSV</span></div>
+       <div className="csv-table" aria-label={lang==='es'?'Ejemplo ilustrativo de datos estructurados':'Illustrative example of structured data'}>
+         <div><span>TOOTH</span><span>SITE</span><span>PD</span><span>BOP</span></div>
+         {[['18','Distal','4','—'],['18','Mid','3','—'],['18','Mesial','3','—'],['17','Distal','3','●'],['17','Mid','2','●'],['17','Mesial','1','●']].map((row,i)=><div key={i}>{row.map((v,j)=><span key={j}>{v}</span>)}</div>)}
+       </div>
+       <span className="csv-caption">{lang==='es'?'Ejemplo de estructura de exportación':'Example export structure'}</span>
+     </div>
+   </Reveal></section>
    <section className="ems section-wrap" id="gbt"><Reveal className="ems-copy"><Label>{t.emsLabel}</Label><h2>{t.emsTitle}</h2><p>{t.emsText}</p><span className="market-note"><i/>{t.markets}</span><a href="https://www.ems-dental.com/en-us/discover-gbt" className="text-link" target="_blank" rel="noreferrer">{t.gbtLink}<ArrowUpRight size={18}/></a></Reveal><Reveal className="ems-brand"><div className="ems-logowindow"><img src="/media/ems.webp" alt="EMS" width="1350" height="1080" loading="lazy" decoding="async"/></div><div className="ems-bottom"><img src="/media/gbt.webp" alt="Guided Biofilm Therapy — GBT" width="447" height="447" loading="lazy" decoding="async"/><p>GUIDED<br/>BIOFILM<br/><strong>THERAPY</strong></p></div></Reveal></section>
    <span id="open-api" className="anchor-alias" aria-hidden="true"/><section className="integration" id="integrations"><div className="section-wrap"><Reveal><Label>{t.integrationLabel}</Label><div className="integration-grid"><h2>{t.integrationTitle[0]}{' '}<br/><span>{t.integrationTitle[1]}</span></h2><div><p>{t.integrationText}</p><CTA className="button-white" href={`mailto:info@periovox.ai?subject=${encodeURIComponent(lang==='es'?'Integración PerioVox':'PerioVox integration')}`}>{t.integrationCta}</CTA></div></div><div className="orca-row"><div className="orca-heading"><span>{t.orcaLabel}</span><img className="orca-logo" src="/media/logo-orca.png" width="252" height="120" alt="Orca" loading="lazy" decoding="async"/><h3>{t.orcaTitle}</h3></div><p>{t.orca}</p><a className="text-link" href="https://orca.clinic/" target="_blank" rel="noreferrer">{t.orcaLink}<ArrowUpRight size={17}/></a></div></Reveal></div></section>
    <ResourcesTeaser lang={lang}/>
    <section className="faq section-wrap" id="faq"><Reveal className="faq-heading"><Label>{t.faqLabel}</Label><h2>{t.faqTitle}</h2><a className="text-link" href={WA} target="_blank" rel="noreferrer">{t.contact}<ArrowUpRight size={17}/></a></Reveal><div className="faq-items">{t.faq.map(([question,answer],i)=><details key={question}><summary><span className="faq-n">{String(i+1).padStart(2,'0')}</span><h3>{question}</h3><Plus size={20}/></summary><p>{answer}</p></details>)}</div></section>
    <section className="final"><div className="final-orb" aria-hidden="true"/><Reveal><Label>{t.finalLabel}</Label><h2>{t.finalTitle[0]}{' '}<br/>{t.finalTitle[1]}</h2><p className="final-free">{t.forever}</p><p>{t.finalText}</p><CTA>{t.start}</CTA></Reveal></section>
   </main>
-  <footer className="footer section-wrap"><div className="footer-top"><div><Brand/><p>{t.footerLine}</p></div><div className="footer-contact" id="contact"><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:info@periovox.ai">info@periovox.ai<ArrowUpRight size={18}/></a><a href={WA} target="_blank" rel="noreferrer">WhatsApp<ArrowUpRight size={18}/></a></div><div className="footer-links"><a href={`/terms-of-use.html${lang==='es'?'#es':'#en'}`}>{t.terms}</a><a href={`/privacy-notice.html${lang==='es'?'#es':'#en'}`}>{t.privacy}</a><a href={`/cookie-policy.html${lang==='es'?'#es':'#en'}`}>{t.cookies}</a><button onClick={()=>setCookieSettings(true)}>{t.cookieSettings}</button></div></div><ResourceFooterLinks lang={lang}/><div className="footer-bottom"><span>© {new Date().getFullYear()} PerioVox · Novik Nexus</span><SocialLinks/></div><p className="disclaimer">{t.disclaimer}</p></footer>
+  <footer className="footer section-wrap"><div className="footer-top"><div><Brand/><p>{t.footerLine}</p></div><div className="footer-contact" id="contact"><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:info@periovox.ai">info@periovox.ai<ArrowUpRight size={18}/></a><a href={WA} target="_blank" rel="noreferrer">WhatsApp<ArrowUpRight size={18}/></a></div><div className="footer-links"><a href={`/terms-of-use.html${lang==='es'?'#es':'#en'}`}>{t.terms}</a><a href={`/privacy-notice.html${lang==='es'?'#es':'#en'}`}>{t.privacy}</a><a href={`/cookie-policy.html${lang==='es'?'#es':'#en'}`}>{t.cookies}</a><button onClick={()=>setCookieSettings(true)}>{t.cookieSettings}</button></div></div><ResourceFooterLinks lang={lang}/><div className="footer-bottom"><span>© {new Date().getFullYear()} PerioVox · Novik Nexus</span><SocialLinks/></div><p className="disclaimer">{t.disclaimer}</p><p className="disclaimer">{lang==='es'?'Coordenadas del mapa procedentes de mledoze/countries.':'Map coordinates sourced from mledoze/countries.'} <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p></footer>
   <a className="whatsapp" href={WA} target="_blank" rel="noreferrer" aria-label={t.whatsapp}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 .9A14.7 14.7 0 0 0 3.3 23l-2 7.3 7.5-2A14.7 14.7 0 1 0 16 .9m0 26.8c-2.1 0-4.2-.6-6-1.6l-.4-.2-4.5 1.2 1.2-4.4-.3-.5A12.1 12.1 0 1 1 16 27.7m6.6-9c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2l-1.2 1.5c-.2.3-.4.3-.8.1-1.8-.9-3.3-2.2-4.3-3.9-.3-.4.3-.7.9-1.5.1-.2.1-.5 0-.7l-1.2-2.9c-.3-.7-.7-.6-1-.6h-.8c-.3 0-.7.1-1 .5-2.5 2.7-.4 6 1.9 8.5 2 2.1 4.6 3.7 7.5 4.4 1 .3 2 .2 2.7-.2.8-.4 2.2-1.3 2.5-2.5.2-1.2.2-2.1 0-2.3-.1-.1-.4-.2-.8-.4Z"/></svg></a>
   <CookieConsent lang={lang} settingsOpen={cookieSettings} closeSettings={()=>setCookieSettings(false)}/>
  </div>

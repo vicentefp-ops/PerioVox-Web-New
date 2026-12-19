@@ -61,7 +61,6 @@ export default function International({ lang }: { lang: Language }) {
               {es ? 'Países declarados al registrarse' : 'Countries declared at registration'}
               <span aria-hidden="true"> / </span>
               <time dateTime={snapshot.updatedAt}>{new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(snapshot.updatedAt))}</time>
-              <a className="reach-attribution" href="https://github.com/mledoze/countries" target="_blank" rel="noreferrer">{es ? 'Datos geográficos' : 'Geographic data'}</a>
             </p>
           </div>
           <div className="orbit" aria-hidden="true">
