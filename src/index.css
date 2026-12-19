@@ -262,3 +262,4 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 @keyframes mark{from{opacity:0;transform:scale(.3) rotate(45deg)}}
 @keyframes hide-dots{to{--done:0}}
 .bubble:not(.playing) #words span,.bubble:not(.playing) .typing,.bubble:not(.playing) .typing:after,.bubble:not(.playing) .typing i{animation-play-state:paused}
+.speech .rotation{display:grid;place-items:center}

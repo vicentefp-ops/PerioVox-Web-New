@@ -102,7 +102,15 @@ export default function App({lang}:{lang:Language}){
  }
  useEffect(()=>{if(!menu)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenu(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[menu]);
  const bubbleRef=useRef<HTMLDivElement>(null);
- const visible=useInView(bubbleRef,{once:true,amount:0.5});
+ const visible=useInView(bubbleRef,{amount:0.5});
+ const [autoPlay,setAutoPlay]=useState<boolean | null>(null);
+ const rotating=autoPlay ?? !reduce;
+ const exampleCount=t.examples.length;
+ useEffect(()=>{
+  if(!visible || !rotating)return;
+  const timer=window.setTimeout(()=>setExample(current=>(current+1)%exampleCount),5000);
+  return ()=>window.clearTimeout(timer);
+ },[visible,rotating,example,exampleCount]);
  const words=t.examples[example].slice(1,-1).split(' ');
  const schema=homeSchema(lang);
  return <div id="top">
@@ -142,7 +150,7 @@ export default function App({lang}:{lang:Language}){
    <span id="features" className="anchor-alias" aria-hidden="true"/><section className="voice section-wrap" id="voice"><Reveal className="voice-copy"><Label>{t.voiceLabel}</Label><h2>{t.voiceTitle}</h2><p>{t.voiceText}</p><a className="text-link" href={lang==='es'?'/es/periodontograma-por-voz/':'/voice-periodontal-charting/'}>{t.voiceGuide}<ArrowUpRight size={16} aria-hidden="true"/></a></Reveal><Reveal className="speech">
      <div ref={bubbleRef} className={visible?"bubble playing":"bubble"}>
       <div key={'typing'+example} className="typing" aria-hidden="true" style={{'--finish':(words.length*.29+.12)+'s'} as React.CSSProperties}><i/><i/><i/></div>
-      <div id="words" key={example} aria-live="polite">
+      <div id="words" key={example} aria-live={rotating?"off":"polite"}>
        {words.map((word,i)=>
         <span key={i} style={{animationDelay:i*.29+'s'}}>{word}{' '}</span>
        )}
@@ -152,6 +160,9 @@ export default function App({lang}:{lang:Language}){
       <button aria-label={lang==='es'?'Anterior':'Previous'} onClick={()=>setExample((example+t.examples.length-1)%t.examples.length)}>‹</button>
       <span aria-hidden="true">{t.examples.map((phrase,i)=>i===example?<b key={phrase}>● </b>:'● ')}</span>
       <button aria-label={lang==='es'?'Siguiente':'Next'} onClick={()=>setExample((example+1)%t.examples.length)}>›</button>
+      <button className="rotation" aria-label={rotating?(lang==='es'?'Pausar ejemplos':'Pause examples'):(lang==='es'?'Reproducir ejemplos':'Play examples')} onClick={()=>setAutoPlay(!rotating)}>
+       {rotating?<Pause size={15}/>:<Play size={15}/>}
+      </button>
      </div>
     </Reveal></section>
    <span id="benefits" className="anchor-alias" aria-hidden="true"/><Probe lang={lang}/>
