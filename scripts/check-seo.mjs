@@ -35,7 +35,15 @@ try{
   assert.equal(metas.find(m=>m.property==='og:url')?.content,expected.url);assert.equal(metas.find(m=>m.property==='og:title')?.content,title);
   assert(!metas.find(m=>m.name==='robots').content.includes('noindex'));
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);const schema=JSON.parse(scripts[0][1]);const nodes=schema['@graph'];
-  const softwareNodes=nodes.filter(n=>[].concat(n['@type']).includes('SoftwareApplication'));assert.equal(softwareNodes.length,1,'One SoftwareApplication node');const software=softwareNodes[0];assert.equal(software.name,'PerioVox');assert.equal(software.applicationCategory,'HealthApplication');assert.equal(software.operatingSystem,'Web browser');assert.equal(software.offers.price,0);assert.equal(software.isAccessibleForFree,true);assert.deepEqual(software.inLanguage,['es','en','fr']);assert(!software.aggregateRating&&!software.review,'Do not fabricate reviews');assert(!JSON.stringify(schema).includes('aggregateRating'),'Do not fabricate ratings');
+  const softwareNodes=nodes.filter(n=>[].concat(n['@type']).includes('SoftwareApplication'));assert.equal(softwareNodes.length,1,'One SoftwareApplication node');const software=softwareNodes[0];assert.equal(software.name,'PerioVox');assert.equal(software.applicationCategory,'HealthApplication');assert.equal(software.operatingSystem,'Web browser');assert.equal(software.offers.price,0);assert.equal(software.isAccessibleForFree,true);assert.deepEqual(software.inLanguage,['es','en','fr','pt-BR','it','de']);assert(!software.aggregateRating&&!software.review,'Do not fabricate reviews');assert(!JSON.stringify(schema).includes('aggregateRating'),'Do not fabricate ratings');
+  if(route.kind==='home'){
+   const languages=html.match(/<section[^>]*id="languages"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+   const copy=text(languages);
+   assert(copy.includes(route.lang==='es'?'Dicta en 99 idiomas':'Dictate in 99 languages'), copy);
+   assert(copy.includes(route.lang==='es'?'La app está disponible en seis idiomas':'The app is available in six languages'), copy);
+   assert.deepEqual([...languages.matchAll(/<span lang="([^"]+)"/g)].map(m=>m[1]),software.inLanguage);
+   assert.deepEqual(nodes.find(node=>node['@type']==='WebSite').inLanguage,['es','en']);
+  }
   const publisher=software.publisher;assert.equal(publisher['@type'],'Organization');assert.equal(publisher.name,'Novik Nexus SL');assert.equal(publisher.legalName,'Novik Nexus S.L.');assert.equal(publisher.url,'https://periovox.ai');assert.equal(publisher.logo.url,origin+'/media/logo-periovox.png');
   if(route.kind==='home'){assert(nodes.some(n=>n['@type']==='Organization'&&String(n['@id']).endsWith('#brand')));assert(nodes.some(n=>n['@type']==='WebSite'&&n.name==='PerioVox'&&n.url===origin+'/'));}
   const org=nodes.find(n=>n['@type']==='Organization'&&String(n['@id']).endsWith('#brand'));

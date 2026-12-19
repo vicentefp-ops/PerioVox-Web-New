@@ -54,7 +54,7 @@ The site does not publish a count of minutes saved per chart.
 
 - Voice periodontal charting in the browser.
 - Dictation in 99 languages, using Gemini Live. The spoken language does not have to match the menu language.
-- Application interface in Spanish, English and French. The website is in Spanish and English.
+- Application interface in six languages (English, Spanish, French, Brazilian Portuguese, Italian and German). The website is in Spanish and English.
 - ADA and FDI tooth numbering.
 - Probing depths, gingival margin and recession, bleeding, suppuration, plaque, mobility, furcation and clinical notes.
 - Corrections, including a return to a previous tooth, without restarting the record.
