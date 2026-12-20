@@ -140,6 +140,9 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 .footer-socials>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:11px;line-height:1.4;transition:color .25s}
 .footer-socials svg{width:20px;height:20px;flex-shrink:0}
 .footer-socials>a:hover{color:var(--blue)}
+.novik-credit{display:inline-flex;align-items:center;min-height:44px;font-size:11px;line-height:1.4;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.novik-credit:hover{color:var(--blue)}
+.resource-footer .disclaimer .novik-credit{font-size:11px}
 @media(max-width:650px){.footer-bottom>.footer-socials{gap:16px}.footer-socials>a{font-size:10px;gap:7px}}
 /* Supplied Orca artwork, including its original light background. */
 .orca-heading>.orca-logo{width:190px;max-width:100%;height:auto;border-radius:12px;margin:18px 0 16px}
