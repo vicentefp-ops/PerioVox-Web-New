@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {ArrowUpRight,ArrowLeft,BookOpen} from 'lucide-react';
 import {copy} from './translations';
 import {resourceCopy} from './resources-content';
-import {ResourceCards,ResourceFooterLinks} from './ResourceLinks';
+import {ResourceCards,ResourceFooterLinks,NovikNexusCredit} from './ResourceLinks';
 import CookieConsent from './CookieConsent';
 import JournalBody from './JournalBody';
 import {journalCopy,journalPath,postPath,type JournalProps} from './journal-model';
@@ -27,6 +27,6 @@ export default function Journal({lang,posts,post}:JournalProps){
    <section className="journal-latest" aria-labelledby="journal-latest"><h2 id="journal-latest">{t.latest}</h2>{posts.length?<div className="journal-grid">{posts.map(item=><a className="journal-card" key={item.id} href={postPath(item,lang)}>{item.cover?<div className="journal-card-image"><img src={item.cover} alt={item[lang]!.coverAlt} loading="lazy"/></div>:<div className="journal-card-placeholder"><BookOpen strokeWidth={.8}/><span>PERIOVOX JOURNAL</span></div>}<div className="journal-card-copy"><span className="journal-card-category">{t.categories[item.category]??t.categories.guides}</span><h3>{item[lang]!.title}</h3><p>{item[lang]!.summary}</p><span className="journal-card-bottom"><time dateTime={item.publishedAt}>{date(item.publishedAt,lang)}</time><ArrowUpRight size={21}/></span></div></a>)}</div>:<div className="journal-empty"><span>01 / JOURNAL</span><h3>{t.empty}</h3><p>{t.emptyText}</p></div>}</section></>}
    <section className="journal-guides"><p className="eyebrow"><span/>{t.resources}</p><div className="section-intro"><h2>{post?t.related:t.guides}</h2><p>{t.guidesText}</p></div><ResourceCards lang={lang}/></section>
    <section className="resource-cta"><p className="eyebrow"><span/>PERIOVOX</p><h2>{t.cta}</h2><p>{t.ctaText}</p><a className="button" data-conversion="start_free" href="https://app.periovox.ai/">{t.start}<ArrowUpRight size={18}/></a></section>
-  </main><footer className="footer resource-footer section-wrap"><ResourceFooterLinks lang={lang}/><div className="resource-footer-bottom"><a href="mailto:info@periovox.ai">info@periovox.ai</a><a href="/journal/admin/" rel="nofollow">{t.editor}</a><a href={'/terms-of-use.html#'+lang}>{c.terms}</a><a href={'/privacy-notice.html#'+lang}>{c.privacy}</a><a href={'/cookie-policy.html#'+lang}>{c.cookies}</a><button onClick={()=>setSettings(true)}>{c.cookieSettings}</button></div><p className="disclaimer">© 2026 PerioVox · Novik Nexus</p></footer><CookieConsent lang={lang} settingsOpen={settings} closeSettings={()=>setSettings(false)}/>
+  </main><footer className="footer resource-footer section-wrap"><ResourceFooterLinks lang={lang}/><div className="resource-footer-bottom"><a href="mailto:info@periovox.ai">info@periovox.ai</a><a href="/journal/admin/" rel="nofollow">{t.editor}</a><a href={'/terms-of-use.html#'+lang}>{c.terms}</a><a href={'/privacy-notice.html#'+lang}>{c.privacy}</a><a href={'/cookie-policy.html#'+lang}>{c.cookies}</a><button onClick={()=>setSettings(true)}>{c.cookieSettings}</button></div><p className="disclaimer">© 2026 PerioVox · <NovikNexusCredit lang={lang}/></p></footer><CookieConsent lang={lang} settingsOpen={settings} closeSettings={()=>setSettings(false)}/>
  </div>;
 }

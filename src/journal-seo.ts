@@ -11,7 +11,7 @@ export function publicMeta(lang:JournalProps['lang'],text:JournalText){
 export function journalSchema({lang,posts,post}:JournalProps){
  const t=journalCopy[lang],text=post?.[lang],url=ORIGIN+(post?postPath(post,lang):journalPath(lang));
  const search=text?publicMeta(lang,text):undefined;
- const graph:Record<string,unknown>[]=(homeSchema(lang)['@graph'] as Record<string,unknown>[]).slice(0,3);
+ const graph:Record<string,unknown>[]=(homeSchema(lang)['@graph'] as Record<string,unknown>[]).filter(node=>{const type=node['@type'];return type==='Organization'||type==='WebSite'||(Array.isArray(type)&&type.includes('SoftwareApplication'))});
  graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumbs',itemListElement:[{name:t.home,item:ORIGIN+(lang==='es'?'/es/':'/')},{name:'Journal',item:ORIGIN+journalPath(lang)},...(text?[{name:text.title,item:url}]:[])].map((item,i)=>({'@type':'ListItem',position:i+1,...item}))});
  graph.push({'@type':post?'WebPage':'CollectionPage','@id':url+'#webpage',url,name:search?.title||t.title,description:search?.description||t.description,inLanguage:lang,isPartOf:{'@id':ORIGIN+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'},...(post?{mainEntity:{'@id':url+'#article'}}:{})});
  if(post&&text)graph.push({'@type':'BlogPosting','@id':url+'#article',headline:text.title,description:text.summary,inLanguage:lang,mainEntityOfPage:{'@id':url+'#webpage'},author:post.author==='Equipo PerioVox'?{'@id':ORIGIN+'/#brand'}:{'@type':'Person',name:post.author},publisher:{'@id':ORIGIN+'/#brand'},datePublished:post.publishedAt,dateModified:post.modifiedAt,isAccessibleForFree:true,image:[ORIGIN+(post.cover||'/media/hero-poster.jpg')],...(post.reviewer?{reviewedBy:{'@type':'Person',name:post.reviewer}}:{})});
