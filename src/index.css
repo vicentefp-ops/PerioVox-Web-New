@@ -266,3 +266,32 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 @keyframes hide-dots{to{--done:0}}
 .bubble:not(.playing) #words span,.bubble:not(.playing) .typing,.bubble:not(.playing) .typing:after,.bubble:not(.playing) .typing i{animation-play-state:paused}
 .speech .rotation{display:grid;place-items:center}
+
+@media (prefers-reduced-motion: no-preference) {
+  .csv-stack[data-revealed] .csv-back-2 {
+    animation: csv-pass-front 1050ms 160ms both;
+  }
+
+  .csv-stack[data-revealed] .csv-back-3 {
+    animation: csv-pass-front 1050ms 940ms both;
+  }
+
+  .csv-stack[data-revealed] .csv-visual {
+    animation: csv-front-settle 760ms var(--ease) both;
+  }
+
+  @keyframes csv-front-settle {
+    from { transform: translateY(8px) scale(.985); }
+    to { transform: none; }
+  }
+
+  @keyframes csv-pass-front {
+    0%, 100% { transform: none; z-index: 0; }
+    25% { transform: translateX(7%); z-index: 0; }
+    40% { transform: translateX(10%); z-index: 2; }
+    62% { transform: translate(-3%, 14%); z-index: 2; }
+    79% { transform: translate(-8%, 4%); z-index: 0; }
+  }
+}
+
+.csv-stack .csv-visual { z-index: 1; }

@@ -18,9 +18,9 @@ const WA='https://wa.me/34690957910';
 const anchors=['how','platform','gbt','integrations'];
 function Label({children}:{children:ReactNode}) {return <p className="eyebrow"><span/>{children}</p>}
 function Reveal({children,className=''}:{children:ReactNode;className?:string}) {
- const ref=useRef<HTMLDivElement>(null);const [hidden,setHidden]=useState(false);const reduce=useReducedMotion();
- useEffect(()=>{const el=ref.current;if(!el)return;if(reduce){setHidden(false);return}if(el.getBoundingClientRect().top>window.innerHeight)setHidden(true);const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setHidden(false);observer.disconnect()}},{threshold:.08});observer.observe(el);return()=>observer.disconnect()},[reduce]);
- return <div ref={ref} className={`reveal ${hidden?'waiting':''} ${className}`}>{children}</div>
+ const ref=useRef<HTMLDivElement>(null);const [hidden,setHidden]=useState(false);const [revealed,setRevealed]=useState(false);const reduce=useReducedMotion();
+ useEffect(()=>{const el=ref.current;if(!el)return;if(reduce){setHidden(false);return}if(el.getBoundingClientRect().top>window.innerHeight)setHidden(true);const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setHidden(false);setRevealed(true);observer.disconnect()}},{threshold:.08});observer.observe(el);return()=>observer.disconnect()},[reduce]);
+ return <div ref={ref} data-revealed={className === 'csv-stack' && revealed || undefined} className={`reveal ${hidden?'waiting':''} ${className}`}>{children}</div>
 }
 function Brand({transparent=false}:{transparent?:boolean}){return <a href="#top" className="brand" aria-label="PerioVox"><img src={transparent?"/media/logo-periovox-transparent.svg":"/media/logo-periovox.png"} width="598" height="184" alt="PerioVox"/></a>}
 function SocialLinks(){
