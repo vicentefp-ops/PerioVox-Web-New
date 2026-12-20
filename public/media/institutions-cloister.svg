@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1440 205" xmlns="http://www.w3.org/2000/svg" color="#008fe5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+<defs>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".47" stop-color="white" stop-opacity=".54"/><stop offset="1" stop-color="white"/></linearGradient><mask id="veil"><rect width="1440" height="210" stroke="none" fill="url(#fade)"/></mask>
+<g id="bay">
+<path d="M0 64H112V103H0Z M6 70H106V97H6Z M10 74H102V93H10Z M0 110H112 M0 114H112 M8 210V181a48 48 0 1 1 96 0v29 M3 181a53 53 0 1 1 106 0 M13 210v-29a43 43 0 1 1 86 0v29 M-11 181H11V176H-11Z M-8 186H8V181H-8Z M-5 186V210M5 186V210M-3 186V210M-13 63V39H13V63 M-16 39H16V35H-16Z M-9 35V30H9V35 M-6 29Q-17 16 0 8Q17 16 6 29Z M0 8V3"/>
+<path d="M13 46H99 M13 50H99 M13 58H99 M48 125H64L61 138H51Z M17 140l6 6M89 146l6-6 M28 132l5 8M79 140l5-8 M8 155l8 5M96 160l8-5"/>
+<circle cx="0" cy="142" r="13"/><circle cx="0" cy="142" r="10"/><circle cx="0" cy="142" r="6"/>
+<path d="M14 54h84" stroke-dasharray="2 5" stroke-width="6"/>
+</g><g id="arcade"><use href="#bay"/><use href="#bay" x="112"/><use href="#bay" x="224"/><use href="#bay" x="336"/><use href="#bay" x="448"/></g>
+</defs>
+<g opacity=".28" mask="url(#veil)"><g transform="translate(-60 82) scale(.64)"><use href="#arcade"/><use href="#arcade" x="560"/><use href="#arcade" x="1120"/><use href="#arcade" x="1680"/></g></g>
+</svg>
