@@ -12,7 +12,7 @@ export const homeMeta={
 };
 export function metadata(route:SiteRoute){
  const data=route.kind==='home'?homeMeta[route.lang]:route.kind==='resources'?resourceCopy[route.lang]:route.kind==='journal'?journalCopy[route.lang]:route.kind==='institutions'?institutionsContent[route.lang]:route.guide!;
- return {title:data.title,description:data.description,url:ORIGIN+route.path,image:ORIGIN+(route.guide?.socialImage??route.guide?.image??'/media/og-home.jpg'),imageAlt:route.guide?.imageAlt??(route.lang==='es'?'Registro periodontal por voz con PerioVox':'Voice periodontal charting with PerioVox')};
+ return {title:data.title,description:data.description,url:ORIGIN+route.path,image:ORIGIN+(route.kind==='institutions'?'/media/academic-hero.jpg':route.guide?.socialImage??route.guide?.image??'/media/og-home.jpg'),imageAlt:route.kind==='institutions'?institutionsContent[route.lang].photoAlt:route.guide?.imageAlt??(route.lang==='es'?'Registro periodontal por voz con PerioVox':'Voice periodontal charting with PerioVox')};
 }
 const escape=(value:string)=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 export function headMarkup(route:SiteRoute){
@@ -22,7 +22,7 @@ export function headMarkup(route:SiteRoute){
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"/><meta name="theme-color" content="#03254f"/>
 <link rel="canonical" href="${m.url}"/><link rel="alternate" hreflang="en" href="${en}"/><link rel="alternate" hreflang="es" href="${es}"/><link rel="alternate" hreflang="x-default" href="${en}"/>
 ${iconLinks}<link rel="preload" href="/fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin/>
-${route.kind==='home'?'<link rel="preload" href="/media/hero-poster.jpg" as="image" fetchpriority="high"/>':''}
+${route.kind==='home'?'<link rel="preload" href="/media/hero-poster.jpg" as="image" fetchpriority="high"/>':route.kind==='institutions'?'<link rel="preload" href="/media/academic-hero.jpg" as="image" fetchpriority="high"/>':''}
 <meta property="og:type" content="${route.kind==='guide'?'article':'website'}"/><meta property="og:site_name" content="PerioVox"/><meta property="og:locale" content="${route.lang==='es'?'es_ES':'en_US'}"/><meta property="og:locale:alternate" content="${route.lang==='es'?'en_US':'es_ES'}"/><meta property="og:url" content="${m.url}"/>
 ${route.kind==='guide'?`<meta property="article:published_time" content="${published}"/>${route.guide?.updated?`<meta property="article:modified_time" content="${route.guide.updated}"/>`:''}`:''}
 <meta property="og:title" content="${escape(m.title)}"/><meta property="og:description" content="${escape(m.description)}"/><meta property="og:image" content="${m.image}"/><meta property="og:image:alt" content="${escape(m.imageAlt)}"/>
