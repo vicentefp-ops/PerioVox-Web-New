@@ -13,7 +13,7 @@ try{
  for(const route of siteRoutes){
   const directory='dist'+(route.path==='/'?'':route.path.replace(/\/$/,''));const markup=renderRoute(route);
   await mkdir(directory,{recursive:true});
-  await writeFile(directory+'/index.html',`<!doctype html><html lang="${route.lang}"><head>${headMarkup(route)}\n${assets}\n${pageAssets(route.kind==='home'?'src/App.tsx':route.kind==='journal'?'src/Journal.tsx':'src/Resources.tsx')}</head><body><div id="root">${markup}</div></body></html>`);
+  await writeFile(directory+'/index.html',`<!doctype html><html lang="${route.lang}"><head>${headMarkup(route)}\n${assets}\n${pageAssets(route.kind==='home'?'src/App.tsx':route.kind==='journal'?'src/Journal.tsx':route.kind==='institutions'?'src/InstitutionPage.tsx':'src/Resources.tsx')}</head><body><div id="root">${markup}</div></body></html>`);
   console.log(`Prerendered ${route.path}: ${markup.length} characters`);
  }
  const origin='https://periovox.ai';

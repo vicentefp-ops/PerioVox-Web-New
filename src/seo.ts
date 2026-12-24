@@ -1,4 +1,5 @@
 import {copy,type Language} from './translations';
+import {institutionsContent} from './institutions-content';
 import {journalCopy} from './journal-model';
 import {guides,resourceCopy,routeUpdated,published,type SiteRoute} from './resources-content';
 
@@ -10,7 +11,7 @@ export const homeMeta={
  en:{title:'Free Periodontal Chart Software by Voice | PerioVox',description:'Free AI periodontal charting software for dentists and hygienists. Dictate in 99 languages and use the app in six. Compare visits and generate reports.'}
 };
 export function metadata(route:SiteRoute){
- const data=route.kind==='home'?homeMeta[route.lang]:route.kind==='resources'?resourceCopy[route.lang]:route.kind==='journal'?journalCopy[route.lang]:route.guide!;
+ const data=route.kind==='home'?homeMeta[route.lang]:route.kind==='resources'?resourceCopy[route.lang]:route.kind==='journal'?journalCopy[route.lang]:route.kind==='institutions'?institutionsContent[route.lang]:route.guide!;
  return {title:data.title,description:data.description,url:ORIGIN+route.path,image:ORIGIN+(route.guide?.socialImage??route.guide?.image??'/media/og-home.jpg'),imageAlt:route.guide?.imageAlt??(route.lang==='es'?'Registro periodontal por voz con PerioVox':'Voice periodontal charting with PerioVox')};
 }
 const escape=(value:string)=>value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
@@ -39,12 +40,12 @@ export function pageSchema(route:SiteRoute){
  const graph:Record<string,unknown>[]=entities(lang);
  graph.push({'@type':kind==='resources'?'CollectionPage':'WebPage','@id':pageId,url:m.url,name:m.title,description:m.description,inLanguage:lang,isPartOf:{'@id':website},publisher:{'@id':brand},about:{'@id':software},...dates,primaryImageOfPage:{'@type':'ImageObject',url:m.image},...(kind==='home'?{mainEntity:{'@id':software}}:{breadcrumb:{'@id':m.url+'#breadcrumbs'}})});
  if(kind!=='home'){
-  const items=[{name:rc.home,item:ORIGIN+(lang==='es'?'/es/':'/')},{name:rc.nav,item:ORIGIN+rc.path},...(guide?[{name:guide.h1,item:m.url}]:[])];
+  const items=[{name:rc.home,item:ORIGIN+(lang==='es'?'/es/':'/')},...(kind==='institutions'?[{name:institutionsContent[lang].nav,item:m.url}]:[{name:rc.nav,item:ORIGIN+rc.path},...(guide?[{name:guide.h1,item:m.url}]:[])])];
   graph.push({'@type':'BreadcrumbList','@id':m.url+'#breadcrumbs',itemListElement:items.map((item,i)=>({'@type':'ListItem',position:i+1,...item}))});
  }
  if(kind==='resources')graph.push({'@type':'ItemList','@id':m.url+'#guides',itemListElement:guides[lang].map((item,i)=>({'@type':'ListItem',position:i+1,name:item.h1,url:ORIGIN+item.path}))});
  if(guide)graph.push({'@type':'Article','@id':m.url+'#article',headline:guide.h1,description:guide.summary,inLanguage:lang,mainEntityOfPage:{'@id':pageId},author:{'@id':brand},publisher:{'@id':brand},...dates,image:[m.image],isAccessibleForFree:true,...(guide.sources?{citation:guide.sources.map(source=>source.url)}:{})});
- const faq=kind==='home'?copy[lang].faq:guide?.faq;
+ const faq=kind==='home'?copy[lang].faq:kind==='institutions'?institutionsContent[lang].faq:guide?.faq;
  if(faq)graph.push({'@type':'FAQPage','@id':m.url+'#faq',isPartOf:{'@id':pageId},inLanguage:lang,mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
  return {'@context':'https://schema.org','@graph':graph};
 }

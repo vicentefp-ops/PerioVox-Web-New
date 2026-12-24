@@ -12,6 +12,7 @@ const content = {
     talks: 'Ya estamos en conversaciones con otras universidades.',
     closing: 'Esto es solo el principio.',
     contact: 'Solicitar información',
+    details: 'Descubrir PerioVox para instituciones',
   },
   en: {
     label: 'PerioVox for institutions',
@@ -22,6 +23,7 @@ const content = {
     talks: 'We’re already in talks with other universities.',
     closing: 'This is just the beginning.',
     contact: 'Request information',
+    details: 'Discover PerioVox for institutions',
   },
 };
 
@@ -34,9 +36,9 @@ export default function Institutions({ lang }: { lang: Language }) {
           <div className="institutions-label">{copy.label}</div>
           <h2 id="institutions-title">{copy.title[0]}<br/><span>{copy.title[1]}</span></h2>
           <p>{copy.description}</p>
-          <a className="institutions-contact" href={`mailto:info@periovox.ai?subject=${encodeURIComponent(copy.label)}`}>
+          <div className="institutions-actions"><a className="institutions-contact" href={lang==='es'?'/es/instituciones/':'/institutions/'}>{copy.details}<ArrowUpRight aria-hidden="true"/></a><a className="institutions-contact" href={`mailto:info@periovox.ai?subject=${encodeURIComponent(copy.label)}`}>
             {copy.contact}<ArrowUpRight aria-hidden="true"/>
-          </a>
+          </a></div>
         </div>
         <div className="institutions-university">
           <img src="/media/universidad-de-murcia.jpg" width="2362" height="618" alt="Universidad de Murcia" loading="lazy"/>

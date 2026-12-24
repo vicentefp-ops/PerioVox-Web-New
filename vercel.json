@@ -250,8 +250,7 @@
       "source": "/es/integracion-software-dental/index.html",
       "destination": "/es/integracion-software-dental/",
       "permanent": true
-    }
-,
+    },
     {
       "source": "/best-voice-periodontal-charting-software",
       "destination": "/best-voice-periodontal-charting-software/",
@@ -290,6 +289,26 @@
     {
       "source": "/es/software-periodontograma-gratis/index.html",
       "destination": "/es/software-periodontograma-gratis/",
+      "permanent": true
+    },
+    {
+      "source": "/institutions",
+      "destination": "/institutions/",
+      "permanent": true
+    },
+    {
+      "source": "/institutions/index.html",
+      "destination": "/institutions/",
+      "permanent": true
+    },
+    {
+      "source": "/es/instituciones",
+      "destination": "/es/instituciones/",
+      "permanent": true
+    },
+    {
+      "source": "/es/instituciones/index.html",
+      "destination": "/es/instituciones/",
       "permanent": true
     }
   ],
