@@ -325,4 +325,4 @@ export const siteRoutes:SiteRoute[]=(['en','es'] as const).flatMap(lang=>[
 export function findRoute(path:string){const normalized=path.replace(/\/index\.html$/,'/').replace(/\/*$/,'/');return siteRoutes.find(route=>route.path===normalized)}
 
 // Editorial dates belong to the pages actually changed, never to the build clock.
-export function routeUpdated(route:SiteRoute){return route.kind==='institutions'?'2026-12-24':route.guide?.updated??(['home','resources'].includes(route.kind)?'2026-10-19':updated)}
+export function routeUpdated(route:SiteRoute){return (route.kind==='institutions'||route.kind==='home')?'2026-12-25':route.guide?.updated??(route.kind==='resources'?'2026-10-19':updated)}

@@ -57,12 +57,12 @@ PerioVox is a product of Novik Nexus S.L.
 - [PerioVox Journal](https://periovox.ai/journal/)
 - [PerioVox Journal en español](https://periovox.ai/es/journal/)
 
-## Institutional education
+## University dental clinics
 
 - [PerioVox for universities and institutions](https://periovox.ai/institutions/)
 - [PerioVox para universidades e instituciones](https://periovox.ai/es/instituciones/)
 
-Free institutional access for dental schools, postgraduate programmes and teaching clinics; voice charting, faculty supervision, visit comparisons, CSV export and implementation planning. Research use requires appropriate authorisations and data protection.
+PerioVox offers free institutional access for dental schools, postgraduate programmes and teaching clinics. Students chart findings by voice while treating patients and compare periodontal charts across visits. Faculty use case histories in clinical conferences. Authorised clinical teams can follow patients across academic years. Research use of CSV exports requires appropriate permissions and data protection.
 
 ## Journal articles
 

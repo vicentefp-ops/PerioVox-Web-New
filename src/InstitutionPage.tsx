@@ -43,7 +43,7 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
    <section className="campus-hero" aria-labelledby="institution-title">
     <div className="campus-opening">
      <div className="campus-photo">
-      <img src="/media/academic-hero.jpg" width="1536" height="1024" alt={t.photoAlt} fetchPriority="high"/>
+      <img src="/media/university-visit.jpg" width="1536" height="1024" alt={t.photoAlt} fetchPriority="high"/>
      </div>
      <div className="section-wrap">
       <div className="campus-copy">
@@ -65,7 +65,7 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
     <div className="ip-role-tabs" role="group" aria-label={es?'Seleccionar perfil':'Select a role'}>{t.roles.map((item,i)=>{const Icon=audienceIcons[i];return <button type="button" aria-pressed={i===role} aria-controls={'ip-role-'+i} key={item.name} onClick={()=>setRole(i)}><Icon size={22} strokeWidth={1.6}/>{item.name}<ArrowRight size={17} className="ip-role-arrow"/></button>})}</div>
     {t.roles.map((item,i)=>{const Icon=audienceIcons[i];return <article className="ip-role-panel" key={item.name} id={'ip-role-'+i} hidden={role!==i}><div className="ip-role-text"><h3>{item.title}</h3><p>{item.text}</p><ul>{item.bullets.map(b=><li key={b}><Check size={17}/><span>{b}</span></li>)}</ul><p className="ip-benefit">{item.benefit}</p></div><div className="ip-role-visual"><div className="ip-role-visual-head"><Icon size={25} strokeWidth={1.6}/><strong>{item.visual[0]}</strong></div><RoleVisual role={i} es={es}/><div className="ip-role-flow">{item.visual.slice(1).map((s,j)=><div key={s}>{j>0&&<ArrowRight size={16}/>}<span>{s}</span></div>)}</div></div></article>})}
    </section>
-   <section id="workflow" className="ip-workflow"><div className="section-wrap ip-section"><div className="ip-section-heading"><div><Label>{t.workflowLabel}</Label><Heading lines={t.workflowTitle}/></div><p>{t.workflowIntro}</p></div><InstitutionWorkflow steps={t.steps} es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/><div className="ip-workflow-bottom"><ShieldCheck size={22}/><p>{es?'Siempre con revisión y supervisión clínica: la tecnología documenta, el profesional decide.':'Always with clinical review and supervision: technology documents, the professional decides.'}</p></div></div></section>
+   <section id="workflow" className="ip-workflow"><div className="section-wrap ip-section"><div className="ip-section-heading"><div><Label>{t.workflowLabel}</Label><Heading lines={t.workflowTitle}/></div><p>{t.workflowIntro}</p></div><InstitutionWorkflow steps={t.steps} es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/><div className="ip-workflow-bottom"><ShieldCheck size={22}/><p>{es?'El periodontograma forma parte de la historia del paciente. Cada equipo accede a ella según los permisos de la clínica universitaria.':'The periodontal chart is part of the patient record. Each team accesses it according to the permissions set by the university clinic.'}</p></div></div></section>
    <section className="section-wrap ip-section" id="research"><div className="ip-section-heading"><div><Label>{t.labLabel}</Label><Heading lines={t.labTitle}/></div><p>{t.labIntro}</p></div><div className="ip-research-grid">{t.research.map(([title,text],i)=>{const Icon=researchIcons[i];return <article key={title}><Icon className="ip-blue" size={27} strokeWidth={1.5}/><h3>{title}</h3><p>{text}</p></article>})}</div>
     <ResearchPipeline es={es}/>
     <VisitComparison es={es}/>

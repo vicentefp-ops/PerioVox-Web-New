@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,ShieldCheck,Building2,BookOpen,FlaskConical,Stethoscope,Activity,Repeat2,Database,ChartLine} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,MessagesSquare,Building2,BookOpen,FlaskConical,Stethoscope,Activity,Repeat2,Database,ChartLine} from 'lucide-react';
 
 const icons=[ClipboardCheck,Mic,Users,ChartNoAxesCombined];
 const sectionIds=['audience','workflow','research','implementation'];
@@ -39,8 +39,7 @@ export function useInstitutionMotion(){
  return {activeSection:active,motionPaused,setMotionPaused};
 }
 
-const values=[3,4,3];
-// Synthetic educational sequence: six upper teeth, six sites per tooth.
+// In-memory data for the marketing page only. No patient records are read or written.
 const sampleExam=[
  {tooth:16,depths:[3,4,3,4,3,5],bleeding:true},
  {tooth:15,depths:[3,3,4,3,4,3],bleeding:false},
@@ -49,6 +48,7 @@ const sampleExam=[
  {tooth:12,depths:[3,2,3,3,3,2],bleeding:false},
  {tooth:11,depths:[4,3,3,3,4,3],bleeding:true}
 ];
+const values=sampleExam[0].depths.slice(0,3);
 const wordNumbers={es:['cero','uno','dos','tres','cuatro','cinco','seis'],en:['zero','one','two','three','four','five','six']};
 const framesPerTooth=8;
 const totalVoiceFrames=sampleExam.length*framesPerTooth;
@@ -83,7 +83,7 @@ function ProbeAtlas({frame,es,onSeek}:{frame:number;es:boolean;onSeek:(tooth:num
  const tip=points[points.length-1];
  const previous=points[points.length-2];
  const toPath=({x,y}:{x:number;y:number})=>x+','+y;
- return <div className="probe-atlas" role="group" aria-label={es?'Selecciona un diente de la simulación':'Select a tooth in the simulation'}>
+ return <div className="probe-atlas" role="group" aria-label={es?'Selecciona un diente de la demostración':'Select a tooth in the demo'}>
   <div className="probe-image">
    <div className="probe-light" style={{left:toPercent(sites[toothIndex][1])}}/>
    <img src="/media/academic-dentition.jpg" width="1050" height="350" alt="" decoding="async" draggable={false}/>
@@ -145,12 +145,12 @@ export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;mo
  const toggle=()=>{if(requested){setMode('pause')}else{if(motionPaused)onResumeMotion();setMode('play')}};
  const seek=(index:number)=>setFrame(index*framesPerTooth+(requested?0:7));
  const labels=es?['Vestibular','Palatino']:['Facial','Palatal'];
- const demoLabel=es?'Simulación de dictado sin audio':'Silent dictation simulation';
+ const demoLabel=es?'Demostración de dictado sin audio':'Silent dictation demo';
  return <div ref={ref} className={'probe-demo'+(advancing?' is-playing':'')} role="region" aria-label={demoLabel}>
   <div className="section-wrap probe-layout">
    <div className="probe-voice">
     <div className="probe-head">
-     <Mic size={17} aria-hidden="true"/>{es?'Dictado simulado':'Simulated dictation'}
+     <Mic size={17} aria-hidden="true"/>{es?'Demo de dictado':'Voice demo'}
      <button type="button" className="probe-control" title={control} aria-label={control} onClick={toggle}>
       {requested?<Pause size={14} fill="currentColor"/>:<Play size={14} fill="currentColor"/>}
      </button>
@@ -188,9 +188,29 @@ export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;mo
 
 const experienceCopy={
  es:{
-  label:'Explora el recorrido', hint:'El recorrido avanza automáticamente. Selecciona una fase para explorarlo a tu ritmo.', simulation:'CASO DE PRÁCTICA · SIMULACIÓN', prev:'Anterior',next:'Siguiente',repeat:'Volver al inicio',caseName:'Caso docente',notation:'Nomenclatura dental',tooth:'Diente',mic:'Micrófono comprobado',protocol:'Secuencia de exploración definida',readings:'Mediciones de ejemplo',sites:['Distal','Central','Mesial'],review:'Revisión conjunta',note:'Comprobar el valor central con el tutor.',initial:'Visita inicial',follow:'Reevaluación',comparison:'Dos visitas, un mismo diente.',illustration:'Datos ficticios para explicar el flujo. No son resultados clínicos.',descriptions:['Preparación del caso','Dictado y registro','Supervisión clínica','Comparación de visitas'],stage:['Preparar la práctica','Registrar sin interrumpir','Revisar el registro','Visualizar cambios'],status:['Caso preparado','Registro disponible','Pendiente de validación docente','Comparativa ilustrativa'],show:'Cambiar nomenclatura'},
+  label:'La visita, paso a paso',hint:'Elige una etapa o deja que el recorrido avance solo.',
+  preview:'PERIODONTOGRAMA · DEMO WEB',prev:'Anterior',next:'Siguiente',repeat:'Volver al inicio',
+  caseName:'Visita inicial',notation:'Nomenclatura dental',tooth:'Diente',mic:'Micrófono preparado',protocol:'Historia del paciente abierta',
+  readings:'Sondaje vestibular',sites:['Distal','Central','Mesial'],surfaces:['Vestibular','Palatina'],
+  note:'Seis localizaciones en un diente. El paciente puede ver dónde se ha realizado el sondaje.',
+  initial:'Visita inicial',follow:'Reevaluación',comparison:'Dos visitas, un mismo diente.',
+  illustration:'La demo utiliza cifras de ejemplo y funciona sin conexión a la base de datos de pacientes.',
+  descriptions:['Historia del paciente','Registro por voz','Con el paciente','Reevaluación'],
+  stage:['Consultar los antecedentes','Explorar y dictar','Compartir el periodontograma','Ver qué ha cambiado'],
+  status:['Inicio de la consulta','Sondaje vestibular','Resumen de la visita','Comparación de visitas'],show:'Cambiar nomenclatura'
+ },
  en:{
-  label:'Explore the workflow',hint:'The tour advances automatically. Select a stage to explore at your own pace.',simulation:'PRACTICE CASE · SIMULATION',prev:'Previous',next:'Next',repeat:'Back to start',caseName:'Teaching case',notation:'Tooth notation',tooth:'Tooth',mic:'Microphone checked',protocol:'Examination sequence defined',readings:'Example measurements',sites:['Distal','Mid','Mesial'],review:'Joint review',note:'Check the mid-site measurement with the tutor.',initial:'Initial visit',follow:'Reassessment',comparison:'Two visits, the same tooth.',illustration:'Fictitious data explaining the workflow. Not clinical results.',descriptions:['Case preparation','Dictation and charting','Clinical supervision','Visit comparison'],stage:['Prepare the practice','Chart without interruption','Review the record','Visualise change'],status:['Case prepared','Record available','Awaiting faculty validation','Illustrative comparison'],show:'Change notation'}
+  label:'The visit, step by step',hint:'Choose a stage or let the tour play automatically.',
+  preview:'PERIODONTAL CHART · WEB DEMO',prev:'Previous',next:'Next',repeat:'Back to start',
+  caseName:'Initial visit',notation:'Tooth notation',tooth:'Tooth',mic:'Microphone ready',protocol:'Patient record open',
+  readings:'Facial probing depths',sites:['Distal','Mid','Mesial'],surfaces:['Facial','Palatal'],
+  note:'Six sites on one tooth. The patient can see which areas were examined.',
+  initial:'Initial visit',follow:'Reassessment',comparison:'Two visits, the same tooth.',
+  illustration:'This web demo uses example values and has no connection to the patient database.',
+  descriptions:['Patient record','Voice charting','With the patient','Reassessment'],
+  stage:['See the patient’s history','Examine and dictate','Share the chart','See what has changed'],
+  status:['Start of the visit','Facial probing depths','Visit summary','Visit comparison'],show:'Change notation'
+ }
 };
 export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{steps:string[][];es:boolean;motionPaused:boolean;onResumeMotion:()=>void}){
  const t=experienceCopy[es?'es':'en'];const [stage,setStage]=useState(0);const [notation,setNotation]=useState<'FDI'|'ADA'>('FDI');const [follow,setFollow]=useState(true);
@@ -210,27 +230,57 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
    <div className="ip-experience-copy">{steps.map(([title,text],i)=><article id={'ip-stage-'+i} hidden={i!==stage} key={title}><span className="ip-experience-kicker">{String(i+1).padStart(2,'0')} — {t.descriptions[i]}</span><h3>{t.stage[i]}</h3><p>{text}</p></article>)}
     <div className="ip-experience-controls"><button type="button" onClick={()=>choose(Math.max(0,stage-1))} disabled={stage===0}><ArrowLeft size={17}/>{t.prev}</button><button type="button" className="ip-next-step" onClick={()=>choose((stage+1)%4)}>{stage===3?t.repeat:t.next}<ArrowRight size={17}/></button></div>
    </div>
-   <div className="ip-simulation" key={stage}><div className="ip-simulation-header"><span><GraduationCap size={17}/>{t.simulation}</span><span className="ip-sim-dot"/></div><div className="ip-simulation-body">
-    <div className="ip-sim-title"><Icon size={26} strokeWidth={1.5}/><div><small>{t.caseName}</small><strong>{t.tooth} {tooth} · {notation}</strong></div></div>
+   <div className="ip-visit-preview" key={stage}><div className="ip-visit-preview-header"><span><ChartLine size={17}/>{t.preview}</span><span className="ip-sim-dot"/></div><div className="ip-visit-preview-body">
+    <div className="ip-sim-title"><Icon size={26} strokeWidth={1.5}/><div><small>{stage===3&&follow?t.follow:t.caseName}</small><strong>{t.tooth} {tooth} · {notation}</strong></div></div>
     {stage===0&&<div className="ip-setup-preview"><span>{t.notation}</span><div className="ip-notation-controls" role="group" aria-label={t.show}>{(['FDI','ADA'] as const).map(n=><button type="button" key={n} onClick={()=>{setAuto(false);setNotation(n)}} aria-pressed={notation===n}>{n}</button>)}</div><div className="ip-sim-check"><Check size={17}/>{t.protocol}</div><div className="ip-sim-check"><Check size={17}/>{t.mic}</div></div>}
-    {(stage===1||stage===2)&&<><p className="ip-sim-caption">{t.readings} · mm</p><div className="ip-sim-values">{values.map((v,i)=><div className={stage===2&&i===1?'ip-sim-review':''} key={i}><span>{t.sites[i]}</span><strong style={{animationDelay:`${i*.12}s`}}>{v}</strong></div>)}</div>{stage===1?<div className="ip-sim-check"><Mic size={17}/>{es?'“Tres, cuatro, tres”':'“Three, four, three”'}</div>:<div className="ip-sim-note"><ShieldCheck size={19}/><span><b>{t.review}</b>{t.note}</span></div>}</>}
-    {stage===3&&<><p className="ip-sim-caption">{t.comparison}</p><div className="ip-notation-controls" role="group" aria-label={t.comparison}><button type="button" onClick={()=>{setAuto(false);setFollow(false)}} aria-pressed={!follow}>{t.initial}</button><button type="button" onClick={()=>{setAuto(false);setFollow(true)}} aria-pressed={follow}>{t.follow}</button></div><div className="ip-visit-bars">{[3,follow?3:4,3].map((v,i)=><div key={i}><strong>{v} <small>mm</small></strong><div><i style={{height:(v/5*100)+'%'}}/></div><span>{t.sites[i]}</span></div>)}</div></>}
-   </div><div className="ip-simulation-footer"><span><Check size={14}/>{t.status[stage]}</span><FileSpreadsheet size={16}/></div></div>
+    {stage===1&&<>
+     <p className="ip-sim-caption">{t.readings} · mm</p>
+     <div className="ip-sim-values">{values.map((v,i)=><div key={i}><span>{t.sites[i]}</span><strong style={{animationDelay:i*.12+'s'}}>{v}</strong></div>)}</div>
+     <div className="ip-sim-check"><Mic size={17}/>{es?'“Tres, cuatro, tres”':'“Three, four, three”'}</div>
+    </>}
+    {stage===2&&<>
+     <table className="ip-patient-summary">
+      <thead><tr><th scope="col">mm</th>{t.sites.map(site=><th key={site} scope="col">{site}</th>)}</tr></thead>
+      <tbody>{t.surfaces.map((surface,i)=><tr key={surface}><th scope="row">{surface}</th>
+       {sampleExam[0].depths.slice(i*3,i*3+3).map((v,j)=><td key={j} style={{animationDelay:(3*i+j)*.09+'s'}}>{v}</td>)}
+      </tr>)}</tbody>
+     </table>
+     <div className="ip-sim-note"><MessagesSquare size={19}/><span>{t.note}</span></div>
+    </>}
+    {stage===3&&<><p className="ip-sim-caption">{t.comparison}</p><div className="ip-notation-controls" role="group" aria-label={t.comparison}><button type="button" onClick={()=>{setAuto(false);setFollow(false)}} aria-pressed={!follow}>{t.initial}</button><button type="button" onClick={()=>{setAuto(false);setFollow(true)}} aria-pressed={follow}>{t.follow}</button></div><div className="ip-visit-bars">{(follow?followUp[0].slice(0,3):values).map((v,i)=><div key={i}><strong>{v} <small>mm</small></strong><div><i style={{height:(v/5*100)+'%'}}/></div><span>{t.sites[i]}</span></div>)}</div></>}
+   </div><div className="ip-visit-preview-footer"><span><Check size={14}/>{t.status[stage]}</span><FileSpreadsheet size={16}/></div></div>
   </div>
-  <p className="ip-simulation-disclaimer">{t.illustration}</p>
+  <p className="ip-visit-preview-disclaimer">{t.illustration}</p>
  </div>
 }
 
 const roleVisualCopy={
- es:{note:'Ejemplo conceptual · sin datos reales',heading:['Práctica de sondaje','Revisión guiada','Un entorno institucional','Del registro al análisis'],student:['Diente 16 · vestibular','Profundidad de sondaje','Registro creado'],faculty:['Registro del alumno','Revisión con el tutor','Verificar el punto central'],org:['Institución','Grado','Posgrado','Clínica docente'],research:['Datos estructurados','Visita','Distal','Central','Mesial','Inicial','Reevaluación','Exportación CSV']},
- en:{note:'Conceptual example · no real data',heading:['Probing practice','Guided review','One institutional workspace','From charting to analysis'],student:['Tooth 16 · facial','Probing depths','Record created'],faculty:['Student record','Tutor review','Verify the mid-site'],org:['Institution','Undergraduate','Postgraduate','Teaching clinic'],research:['Structured data','Visit','Distal','Mid','Mesial','Initial','Reassessment','CSV export']}
+ es:{
+  note:'Vista ilustrativa de la web',heading:['Consulta periodontal','Sesión clínica','Un entorno institucional','Del registro al análisis'],
+  student:['Diente 16 · vestibular','Profundidad de sondaje','Visita inicial'],
+  faculty:['Historia y hallazgos iniciales','Tratamiento realizado','Evolución en la reevaluación','¿Cómo planteamos la próxima visita?'],
+  org:['Institución','Grado','Posgrado','Clínica universitaria'],
+  research:['Datos estructurados','Visita','Distal','Central','Mesial','Inicial','Reevaluación','Exportación CSV']
+ },
+ en:{
+  note:'Illustration for this website',heading:['Periodontal appointment','Case conference','One institutional workspace','From charting to analysis'],
+  student:['Tooth 16 · facial','Probing depths','First visit'],
+  faculty:['History and initial findings','Treatment provided','Changes at reassessment','How should we plan the next visit?'],
+  org:['Institution','Undergraduate','Postgraduate','University clinic'],
+  research:['Structured data','Visit','Distal','Mid','Mesial','Initial','Reassessment','CSV export']
+ }
 };
 export function RoleVisual({role,es}:{role:number;es:boolean}){
  const t=roleVisualCopy[es?'es':'en'];
  return <div className={'ip-role-concept ip-role-concept-'+role}>
   <div className="ip-concept-window"><div className="ip-concept-header"><span className="ip-concept-mark"><span/><span/><span/></span><strong>{t.heading[role]}</strong><span>PerioVox</span></div>
   {role===0&&<div className="ip-concept-student"><div className="ip-concept-record"><span className="ip-concept-mic"><Mic size={24}/></span><div><b>{t.student[0]}</b><span>{t.student[1]}</span></div><div className="ip-concept-wave" aria-hidden="true">{Array.from({length:11},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*1.7))*25,animationDelay:`${i*.06}s`}}/>)}</div></div><div className="ip-concept-nums">{values.map((v,i)=><div key={i} style={{animationDelay:`${i*.15}s`}}><b>{v}</b><span>mm</span></div>)}</div><div className="ip-concept-status"><Check size={16}/>{t.student[2]}</div></div>}
-  {role===1&&<div className="ip-concept-faculty"><div><span><GraduationCap size={19}/>{t.faculty[0]}</span><div className="ip-compare-nums">{values.map((v,i)=><b key={i}>{v}</b>)}</div></div><div className="ip-concept-review"><span><Users size={19}/>{t.faculty[1]}</span><div className="ip-compare-nums">{values.map((v,i)=><b className={i===1?'ip-verify-num':''} key={i}>{v}</b>)}</div></div><div className="ip-concept-feedback"><ShieldCheck size={17}/>{t.faculty[2]}</div></div>}
+  {role===1&&<div className="ip-concept-faculty">
+   {[BookOpen,Stethoscope,ChartLine].map((Icon,i)=><div className="ip-case-event" key={t.faculty[i]} style={{animationDelay:i*1.6+'s'}}>
+    <span><Icon size={18}/>{t.faculty[i]}</span>
+   </div>)}
+   <div className="ip-case-question"><MessagesSquare size={19}/>{t.faculty[3]}</div>
+  </div>}
   {role===2&&<div className="ip-concept-org"><div className="ip-org-parent"><Building2 size={26}/><b>{t.org[0]}</b></div><div className="ip-org-lines" aria-hidden="true"><i/><i/><i/></div><div className="ip-org-children">{[GraduationCap,BookOpen,Stethoscope].map((Icon,i)=><div key={i} style={{animationDelay:`${i*.12}s`}}><Icon size={24} strokeWidth={1.6}/><b>{t.org[i+1]}</b></div>)}</div></div>}
   {role===3&&<div className="ip-concept-research"><div className="ip-concept-record"><FileSpreadsheet size={25}/><b>{t.research[0]}</b></div><table><thead><tr>{t.research.slice(1,5).map(x=><th key={x}>{x}</th>)}</tr></thead><tbody><tr><th>{t.research[5]}</th><td>3</td><td>4</td><td>3</td></tr><tr><th>{t.research[6]}</th><td>3</td><td className="ip-data-highlight">3</td><td>3</td></tr></tbody></table><div className="ip-concept-status"><FlaskConical size={17}/>{t.research[7]}</div></div>}
   </div><p>{t.note}</p>
@@ -327,6 +377,6 @@ export function VisitComparison({es}:{es:boolean}){
     aria-valuetext={location+', '+sides[Number(palatal)]+', '+initial+' mm → '+follow+' mm'}/>
   </div>
   <p>{es?'Desliza el marcador para comparar los 36 puntos de sondaje de la demostración. Cambia de cara para ver los otros tres puntos de cada diente.':'Drag the marker to compare the 36 probing sites in the demo. Switch surfaces to see the other three sites on each tooth.'}</p>
-  <p className="ip-demo-note">{es?'Caso simulado con fines docentes. Las mediciones son ficticias.':'Teaching simulation with fictional measurements.'}</p>
+  <p className="ip-demo-note">{es?'Gráfica ilustrativa de la web con datos de ejemplo.':'Website illustration using example values.'}</p>
  </div>
 }
