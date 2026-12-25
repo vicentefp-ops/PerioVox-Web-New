@@ -8,7 +8,7 @@
     "build": "vite build && vite build --ssr src/journal-entry.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 3201",
     "lint": "tsc --noEmit",
-    "seo:check": "node scripts/check-seo.mjs && node scripts/check-analytics.mjs",
+    "seo:check": "node scripts/check-seo.mjs && node scripts/check-analytics.mjs && node scripts/check-institution-motion.mjs",
     "start": "node server/serve.mjs",
     "journal:setup": "node server/setup-journal.mjs",
     "journal:check": "node --test server/journal.test.mjs server/journal-metadata.test.mjs server/journal-editor.test.mjs server/journal-admin.test.mjs server/journal-bootstrap.test.mjs server/journal-schedule.test.mjs server/journal-search-snippet.test.mjs",
