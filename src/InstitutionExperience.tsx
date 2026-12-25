@@ -23,7 +23,7 @@ export function useInstitutionMotion(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const syncMotion=()=>{setMotionPaused(reduce.matches)};syncMotion();reduce.addEventListener('change',syncMotion);
   const syncTab=()=>root.classList.toggle('ip-tab-hidden',document.hidden);syncTab();document.addEventListener('visibilitychange',syncTab);
-  const motionTargets=Array.from(root.querySelectorAll<HTMLElement>('.ip-hero,.ip-role-visual,.ip-experience,.ip-research-grid,.ip-live-path,.ip-implementation-grid,.ip-university,.ip-final'));
+  const motionTargets=Array.from(root.querySelectorAll<HTMLElement>('.campus-hero,.ip-role-visual,.ip-experience,.ip-research-grid,.ip-live-path,.ip-implementation-grid,.ip-university,.ip-final'));
   const ambientObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('ip-motion-visible',entry.isIntersecting)),{threshold:.08}):undefined;
   motionTargets.forEach(el=>{if(ambientObserver)ambientObserver.observe(el);else el.classList.add('ip-motion-visible')});
   const revealItems=Array.from(root.querySelectorAll<HTMLElement>('.ip-section-heading,.ip-role-tabs,.ip-research-grid article,.ip-demo,.ip-implementation-grid article,.ip-security,.ip-university-grid,.ip-faq,.ip-final .section-wrap'));
@@ -61,6 +61,53 @@ export function getVoiceDemoFrame(frame:number){
  return {toothIndex,phase,record,count,finished,atEnd,measurement:toothIndex*6+count,total:totalMeasurements,duration:phase===0?900:phase===7?(atEnd?2300:1500):730,next:(index+1)%totalVoiceFrames};
 }
 
+// Coordinates are in the native 1050 × 350 frame of the teaching illustration.
+// Each group marks the distal, central and mesial sites on one tooth.
+const sites=[[53,123,193],[286,326,366],[451,491,531],[615,655,695],[774,803,832],[919,966,1013]];
+const hitEdges=[0,244,408,571,736,873,1050];
+const toPercent=(x:number)=>x/1050*100+'%';
+
+export function getProbeTrace(frame:number){
+ const {toothIndex,count,phase}=getVoiceDemoFrame(frame);
+ const offset=phase>=4?3:0;
+ const points=sampleExam.slice(0,toothIndex+1).flatMap(({depths},i)=>{
+  const length=i===toothIndex?count-offset:3;
+  return depths.slice(offset,offset+length).map((mm,j)=>({x:sites[i][j],y:191-mm*13,mm}));
+ });
+ return {points,offset};
+}
+
+function ProbeAtlas({frame,es,onSeek}:{frame:number;es:boolean;onSeek:(tooth:number)=>void}){
+ const {toothIndex,record}=getVoiceDemoFrame(frame);
+ const {points,offset}=getProbeTrace(frame);
+ const tip=points[points.length-1];
+ const previous=points[points.length-2];
+ const toPath=({x,y}:{x:number;y:number})=>x+','+y;
+ return <div className="probe-atlas" role="group" aria-label={es?'Selecciona un diente de la simulación':'Select a tooth in the simulation'}>
+  <div className="probe-image">
+   <div className="probe-light" style={{left:toPercent(sites[toothIndex][1])}}/>
+   <img src="/media/academic-dentition.jpg" width="1050" height="350" alt="" decoding="async" draggable={false}/>
+   <svg viewBox="0 0 1050 350" fill="none" aria-hidden="true">
+    {points.length>2&&<polyline className="probe-line" points={points.slice(0,-1).map(toPath).join(' ')}/>}
+    {previous&&<line className="probe-line probe-segment" key={offset+'-'+points.length} pathLength="1" x1={previous.x} y1={previous.y} x2={tip.x} y2={tip.y}/>}
+    {points.map(({x,y})=><circle key={x} cx={x} cy={y} r={5} fill="#eaffff" stroke="#036582" strokeWidth="2"/>)}
+    {tip&&<g className="probe-tip" style={{transform:'translate('+tip.x+'px,'+tip.y+'px)'}}>
+     <circle r="20" stroke="#00fbff" strokeWidth="3" opacity=".8"/>
+     <circle r="10" fill="#053252" stroke="white" strokeWidth="4"/>
+    </g>}
+   </svg>
+  </div>
+  {sampleExam.map(({tooth},i)=>{
+   const label=(es?'Ir al diente ':'Go to tooth ')+tooth;
+   return <button type="button" key={tooth} title={label} aria-label={label}
+    aria-pressed={record.tooth===tooth} onClick={()=>onSeek(i)}
+    style={{left:toPercent(hitEdges[i]),width:toPercent(hitEdges[i+1]-hitEdges[i])}}>
+     <span>{tooth}</span>
+   </button>
+  })}
+ </div>
+}
+
 export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;motionPaused:boolean;onResumeMotion:()=>void}){
  const ref=useRef<HTMLDivElement>(null);
  const [frame,setFrame]=useState(7);
@@ -82,7 +129,7 @@ export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;mo
  },[]);
  const requested=!motionPaused&&(mode==='play'||(mode==='auto'&&!reduced));
  const advancing=requested&&visible&&tabVisible;
- const {toothIndex,phase,record,count,finished,atEnd,measurement,duration}=getVoiceDemoFrame(frame);
+ const {phase,record,count,finished,atEnd,measurement,duration}=getVoiceDemoFrame(frame);
  useEffect(()=>{
   if(!advancing)return;
   const timer=window.setTimeout(()=>setFrame(current=>getVoiceDemoFrame(current).next),duration);
@@ -95,20 +142,49 @@ export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;mo
   ?record.bleeding?(es?'Sangrado en mesial':'Bleeding at mesial site'):(es?'Diente registrado':'Tooth charted')
   :sideName+': '+record.depths.slice(side==='facial'?0:3,count).map(n=>words[n]).join(', ');
  const control=requested?(es?'Pausar demostración':'Pause demo'):(es?'Continuar demostración':'Resume demo');
- const toggle=()=>{if(requested){setMode('pause')}else{if(motionPaused)onResumeMotion();if(reduced&&mode==='auto')setFrame(0);setMode('play')}};
- return <div ref={ref} className={'ip-overlay-card ip-voice-live ip-dictation-loop'+(advancing?' is-playing':'')} aria-label={es?'Demostración visual continua del dictado, sin audio':'Continuous visual dictation demonstration, no audio'}>
-  <div className="ip-card-head"><span className="ip-icon-circle"><Mic size={21}/></span><div><strong>{es?'Sondaje por voz':'Voice periodontal charting'}</strong><small>{es?'Demostración · 36 mediciones':'Demo · 36 measurements'}</small></div><button type="button" className="ip-demo-control" title={control} aria-label={control} onClick={toggle}>{requested?<Pause size={17}/>:<Play size={17}/>}</button></div>
-  <div className="ip-tooth-track" aria-label={es?'Dientes de la demostración':'Demonstration teeth'}>{sampleExam.map((item,i)=><span key={item.tooth} className={i===toothIndex?'ip-tooth-active':i<toothIndex?'ip-tooth-done':''}>{i<toothIndex&&<Check size={9}/>}<b>{item.tooth}</b></span>)}</div>
-  <div className="ip-voice-example"><span className="ip-wave" aria-hidden="true">{Array.from({length:19},(_,i)=><i key={i} style={{height:8+Math.abs(Math.sin(i*1.65))*23,animationDelay:`${i*-.07}s`}}/>)}</span><span className="ip-voice-transcript" key={frame}>“{sentence}”</span></div>
-  <div className="ip-loop-chart"><div className="ip-loop-chart-head"><span>{es?'Diente':'Tooth'} <strong>{record.tooth}</strong> · {es?'Sondaje (mm)':'Probing (mm)'}</span><span>D</span><span>{es?'C':'Mid'}</span><span>M</span></div>
-   {[0,1].map(row=><div className="ip-loop-chart-row" key={row}><span>{row===0?(es?'Vestibular':'Facial'):(es?'Palatino':'Palatal')}</span>{record.depths.slice(row*3,row*3+3).map((v,i)=>{const index=row*3+i;return <b key={record.tooth+'-'+index} className={(index<count?'ip-value-filled':'ip-value-pending')+(phase>0&&phase<=6&&index===count-1?' ip-current-measurement':'')}>{index<count?v:'–'}</b>})}</div>)}
+ const toggle=()=>{if(requested){setMode('pause')}else{if(motionPaused)onResumeMotion();setMode('play')}};
+ const seek=(index:number)=>setFrame(index*framesPerTooth+(requested?0:7));
+ const labels=es?['Vestibular','Palatino']:['Facial','Palatal'];
+ const demoLabel=es?'Simulación de dictado sin audio':'Silent dictation simulation';
+ return <div ref={ref} className={'probe-demo'+(advancing?' is-playing':'')} role="region" aria-label={demoLabel}>
+  <div className="section-wrap probe-layout">
+   <div className="probe-voice">
+    <div className="probe-head">
+     <Mic size={17} aria-hidden="true"/>{es?'Dictado simulado':'Simulated dictation'}
+     <button type="button" className="probe-control" title={control} aria-label={control} onClick={toggle}>
+      {requested?<Pause size={14} fill="currentColor"/>:<Play size={14} fill="currentColor"/>}
+     </button>
+    </div>
+    <div className="probe-wave" aria-hidden="true">{Array.from({length:59},(_,i)=>
+     <i key={i} style={{height:4+Math.pow(Math.sin(i*.22),2)*(13+Math.abs(Math.sin(i*1.76))*29),animationDuration:550+Math.cos(i*.38)*190+'ms',animationDelay:-i*53+'ms'}}/>)}
+    </div>
+    <div className="probe-sentence" key={frame}>“{sentence}”</div>
+    <div className="probe-progress">
+     <Repeat2 size={15} aria-hidden="true"/>
+     <progress max={totalMeasurements} value={measurement} aria-label={es?'Mediciones del ejemplo':'Example measurements'}/>
+     <span>{measurement} / {totalMeasurements}</span>
+    </div>
+   </div>
+   <ProbeAtlas frame={frame} es={es} onSeek={seek}/>
+   <div className="probe-record">
+    <div className="probe-head">{es?'Diente':'Tooth'} {record.tooth}
+     <span>{es?'Sondaje':'Probing'} · mm</span>
+    </div>
+    <table>
+     <thead><tr><td/><th scope="col">Distal</th><th scope="col">{es?'Central':'Mid'}</th><th scope="col">Mesial</th></tr></thead>
+     <tbody>{labels.map((label,row)=><tr key={label} className={sideName===label?'probe-row-active':''}>
+      <th scope="row">{label}</th>
+      {record.depths.slice(row*3,row*3+3).map((v,i)=>{
+       const idx=row*3+i;
+       return <td key={idx}>{idx<count?<b className={!finished&&idx===count-1?'probe-now':''} key={record.tooth}>{v}</b>:'–'}</td>
+      })}
+     </tr>)}</tbody>
+    </table>
+    <div className="probe-note">{finished?<><Check size={14}/>{atEnd?(es?'Secuencia completa':'Sequence complete'):es?'Diente registrado':'Tooth charted'}</>:<><span/>{es?'Registro por voz':'Voice charting'}</>}</div>
+   </div>
   </div>
-  <div className="ip-loop-progress-head"><span><Repeat2 size={12}/>{es?'En bucle':'Looping demo'}</span><strong>{measurement} / {totalMeasurements}</strong></div>
-  <div className="ip-voice-progress" role="progressbar" aria-label={es?'Mediciones del ejemplo':'Example measurements'} aria-valuemin={0} aria-valuemax={totalMeasurements} aria-valuenow={measurement}><div style={{width:measurement/totalMeasurements*100+'%'}}/></div>
-  <div className="ip-voice-status">{atEnd?<><Check size={12}/>{es?'Sondaje de ejemplo completado · Reiniciando…':'Example chart complete · Restarting…'}</>:finished?<><Check size={12}/>{record.bleeding?<span className="ip-bleeding-note">{es?'Sangrado mesial registrado (simulado)':'Mesial bleeding charted (simulated)'}</span>:es?'Diente registrado':'Tooth charted'}</>:<><span className="ip-listening-dot"/>{es?'Reconocimiento de valores simulado':'Simulated value recognition'}</>}</div>
  </div>
 }
-
 
 const experienceCopy={
  es:{
@@ -182,5 +258,75 @@ export function ResearchPipeline({es}:{es:boolean}){
  const icons=[Activity,Database,ChartLine];
  return <div className="ip-live-path" aria-label={es?'Del registro a la investigación':'From charting to research'}>
   {items.map(([title,desc],i)=>{const Icon=icons[i];return <div className="ip-path-group" key={title}><div className="ip-path-node" style={{animationDelay:`${i*1.1}s`}}><span className="ip-path-icon"><Icon size={25} strokeWidth={1.6}/></span><div><h3>{title}</h3><p>{desc}</p></div></div>{i<items.length-1&&<div className="ip-path-connector" aria-hidden="true"><i/><span className="ip-data-traveller" style={{animationDelay:`${i*1.15}s`}}/><ArrowRight size={17}/></div>}</div>})}
+ </div>
+}
+
+// Follow-up measurements for the same six fictional teeth as the dictation.
+const followUp=[
+ [3,3,3,3,3,3], [3,2,4,3,3,3], [3,3,3,4,3,3],
+ [2,3,2,3,2,3], [3,3,3,3,2,2], [3,3,2,3,3,3]
+];
+
+export function getVisitSeries(palatal:boolean){
+ const offset=palatal?3:0;
+ return sampleExam.flatMap(({tooth,depths},i)=>depths.slice(offset,offset+3).map((initial,site)=>({
+  tooth,site,initial,follow:followUp[i][offset+site]
+ })));
+}
+const chartY=(depth:number)=>240-40*depth;
+const chartX=(pos:number)=>25+pos*50;
+
+export function VisitComparison({es}:{es:boolean}){
+ const [palatal,setPalatal]=useState(false);
+ const [position,setPosition]=useState(1);
+ const sides=es?['Vestibular','Palatino']:['Facial','Palatal'];
+ const series=getVisitSeries(palatal);
+ const {tooth,site,initial,follow}=series[position];
+ const location=(es?'Diente ':'Tooth ')+tooth+' · '+experienceCopy[es?'es':'en'].sites[site];
+ const change=follow-initial;
+ const selectSite=(element:HTMLElement,clientX:number)=>{
+  const rect=element.getBoundingClientRect();
+  setPosition(Math.min(series.length-1,Math.max(0,Math.floor((clientX-rect.left)*series.length/rect.width))));
+ };
+ return <div className="ip-demo case-lab">
+  <div className="ip-demo-head">
+   <h3>{es?'¿Qué ha cambiado entre visitas?':'What changed between visits?'}</h3>
+   <div role="group" aria-label={es?'Cara del diente':'Tooth surface'} className="ip-demo-tabs">
+    {sides.map((label,i)=><button type="button" key={label} onClick={()=>setPalatal(i===1)} aria-pressed={i===Number(palatal)}>{label}</button>)}
+   </div>
+  </div>
+  <div className="case-summary">
+   <div><small>{es?'Punto de sondaje':'Probing site'}</small><strong>{location}</strong></div>
+   <div><small><i/>{es?'Visita inicial':'Initial visit'}</small><strong>{initial} mm</strong></div>
+   <div><small><i/>{es?'Reevaluación':'Reassessment'}</small><strong>{follow} mm</strong></div>
+   <div><small>{es?'Diferencia':'Change'}</small><strong key={change}>{change>0?'+':''}{change} mm</strong></div>
+  </div>
+  <div className="case-plot">
+   <div className="case-scale" aria-hidden="true">{[6,5,4,3,2,1,0].map(n=><span key={n}>{n}</span>)}</div>
+   <div className="case-lines" aria-hidden="true"
+    onPointerMove={e=>{if(e.pointerType==='mouse'||e.buttons)selectSite(e.currentTarget,e.clientX)}}
+    onPointerDown={e=>selectSite(e.currentTarget,e.clientX)}>
+    <svg viewBox="0 0 900 240" preserveAspectRatio="none" fill="none">
+     <defs><linearGradient id="case-fill" x2="0" y2="1"><stop stopColor="#0ca2ef" stopOpacity=".23"/><stop offset="1" stopColor="#0ca2ef" stopOpacity="0"/></linearGradient></defs>
+     {Array.from({length:7},(_,i)=><path key={i} d={'M0 '+i*40+'h900'} stroke="#d7e6f0" vectorEffect="non-scaling-stroke"/>)}
+     {sampleExam.map(({tooth},i)=><path key={tooth} d={'M'+150*i+' 0v240'} stroke="#d7e6f0" strokeDasharray="3 5" vectorEffect="non-scaling-stroke"/>)}
+     <polygon fill="url(#case-fill)" points={'25,240 '+series.map(({follow},i)=>chartX(i)+','+chartY(follow)).join(' ')+' 875,240'}/>
+     {(['initial','follow'] as const).map(key=><polyline key={key+palatal} className={'case-'+key}
+      vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round"
+      points={series.map((item,i)=>chartX(i)+','+chartY(item[key])).join(' ')}/>)}
+    </svg>
+    <div className="case-cursor" style={{left:(position+.5)/18*100+'%'}}>
+     <i style={{top:chartY(initial)/2.4+'%'}}/><i style={{top:chartY(follow)/2.4+'%'}}/>
+    </div>
+   </div>
+   <div className="case-teeth">{sampleExam.map((item,i)=><button type="button" key={item.tooth} aria-pressed={item.tooth===tooth}
+     aria-label={(es?'Diente ':'Tooth ')+item.tooth}
+     onClick={()=>setPosition(i*3+site)}>{item.tooth}</button>)}</div>
+   <input type="range" min="0" max="17" step="1" value={position} onChange={event=>setPosition(event.currentTarget.valueAsNumber)}
+    aria-label={es?'Explorar los puntos de sondaje':'Explore probing sites'}
+    aria-valuetext={location+', '+sides[Number(palatal)]+', '+initial+' mm → '+follow+' mm'}/>
+  </div>
+  <p>{es?'Desliza el marcador para comparar los 36 puntos de sondaje de la demostración. Cambia de cara para ver los otros tres puntos de cada diente.':'Drag the marker to compare the 36 probing sites in the demo. Switch surfaces to see the other three sites on each tooth.'}</p>
+  <p className="ip-demo-note">{es?'Caso simulado con fines docentes. Las mediciones son ficticias.':'Teaching simulation with fictional measurements.'}</p>
  </div>
 }

@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import {createServer} from 'vite';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
- const {getVoiceDemoFrame}=await server.ssrLoadModule('/src/InstitutionExperience.tsx');
+ const {getVoiceDemoFrame,getProbeTrace,getVisitSeries}=await server.ssrLoadModule('/src/InstitutionExperience.tsx');
  let index=0,elapsed=0,steps=0;const measured=[],teeth=new Set();
  do{
   const f=getVoiceDemoFrame(index);
   assert(f.duration>0);
   assert(f.record.depths.length===6);
   assert(f.record.depths.every(value=>Number.isInteger(value)&&value>=0));
+  const {points,offset}=getProbeTrace(index);
+  const side=f.phase>=4?3:0;
+  assert.equal(offset,side);
+  assert.equal(points.length,f.toothIndex*3+f.count-side);
+  assert(points.every(({x,y},i)=>x>=0&&x<=1050&&y>=0&&y<=350&&(!i||x>points[i-1].x)));
+  if(f.count>0)assert.equal(points.at(-1).mm,f.record.depths[f.count-1]);
   teeth.add(f.record.tooth);
   if(f.phase>=1&&f.phase<=6)measured.push(f.measurement);
   elapsed+=f.duration;steps++;index=f.next;
@@ -21,4 +27,25 @@ try{
  assert.equal(getVoiceDemoFrame(47).next,0);
  assert.equal(getVoiceDemoFrame(47).measurement,36);
  console.log('Institution dictation loop verified: '+measured.length+' readings, '+teeth.size+' teeth, '+(elapsed/1000).toFixed(1)+' seconds, wraps automatically.');
+ for(const palatal of [false,true]){
+  const series=getVisitSeries(palatal);
+  assert.equal(series.length,18);
+  for(const [i,point] of series.entries()){
+   const tooth=getVoiceDemoFrame(Math.floor(i/3)*8).record;
+   assert.equal(point.tooth,tooth.tooth);
+   assert.equal(point.initial,tooth.depths[i%3+(palatal?3:0)]);
+   assert(Number.isInteger(point.follow)&&point.follow>=0&&point.follow<=6);
+  }
+ }
+ const {renderRoute,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
+ const extractFooter=markup=>markup.match(/<footer\b[\s\S]*?<\/footer>/g);
+ for(const lang of ['es','en']){
+  const page=kind=>renderRoute(siteRoutes.find(route=>route.lang===lang&&route.kind===kind));
+  const home=page('home'),institution=page('institutions');
+  assert.equal(extractFooter(institution)?.length,1);
+  assert.deepEqual(extractFooter(institution),extractFooter(home),'Footer must match home page in '+lang);
+  assert(institution.includes('class="whatsapp"'));
+  assert.equal(institution.match(/<button[^>]+aria-pressed=["'][^>]+><span>1[1-6]<\/span>/g)?.length,6);
+ }
+ console.log('Both institution pages share the full home footer and six tooth controls.');
 }finally{await server.close()}
