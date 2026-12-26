@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
 import {JSDOM} from 'jsdom';
+import {readFile} from 'node:fs/promises';
+import {renderPatientDemo} from './patient-demo.mjs';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
  const {getVoiceDemoFrame,getProbeTrace,getVisitSeries}=await server.ssrLoadModule('/src/InstitutionExperience.tsx');
@@ -53,6 +55,27 @@ try{
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
   const doc=new JSDOM(institution).window.document;
+  assert(doc.querySelector('#qr [aria-controls="ip-stage-2"]')?.textContent.includes('QR'));
+  const {path,html}=renderPatientDemo(lang);
+  assert.equal(path,lang==='es'?'/es/demo-paciente/':'/patient-demo/');
+  assert.equal(await readFile('dist'+path+'index.html','utf8'),html);
+  const demo=new JSDOM(html).window.document;
+  assert.equal(demo.documentElement.lang,lang);
+  assert.equal(demo.querySelector('input:checked').id,'review');
+  demo.querySelector('label[for="first"]').click();
+  assert.equal(demo.querySelector('input:checked').id,'first');
+  assert.equal(demo.querySelectorAll('.measure').length,3);
+  assert.equal(demo.querySelectorAll('.finding').length,5);
+  assert.equal(demo.querySelectorAll('.risk-box dt').length,2);
+  assert(demo.querySelector('.progress .first').textContent.includes(lang==='es'?'Tu punto de partida':'Your starting point'));
+  assert(demo.querySelector('.progress .review').textContent.includes(lang==='es'?'Tu evolución':'Your progress'));
+  assert(demo.querySelector('.measure').textContent.includes(lang==='es'?'3,3 mm':'3.3 mm'));
+  assert(!/Percepción del Paciente|Patient Perception/i.test(html));
+  assert.equal(demo.querySelector('footer a').getAttribute('href'),institutions+'#qr');
+  assert(!demo.querySelector('script,form,iframe'));
+  assert(!html.includes('_vercel_share'));
+  const qr=await readFile('dist/media/patient-demo-'+lang+'.svg','utf8');
+  assert(qr.includes('<svg')&&!qr.includes('_vercel_share'));
   const band=doc.querySelector('.campus-hero + .ip-stats');
   assert(band&&band.nextElementSibling?.matches('.ip-section-nav'),'Missing institutional statistics before navigation');
   const stats=Array.from(band.children,cell=>[cell.querySelector('svg')?.dataset.mark,cell.querySelector('strong')?.textContent,cell.querySelector(':scope > span')?.textContent]);

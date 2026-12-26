@@ -1,3 +1,4 @@
+import {renderPatientDemo} from './patient-demo.mjs';
 import {createServer} from 'vite';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {gitLastmod,readLastmodManifest,writeLastmodManifest,routeSources} from './content-lastmod.mjs';
@@ -10,6 +11,11 @@ try{
  if(!assets.includes('type="module"')||!assets.includes('rel="stylesheet"'))throw new Error('Build entry assets missing');
  const manifest=JSON.parse(await readFile('dist/.vite/manifest.json','utf8'));
  function pageAssets(key){const css=new Set();const js=new Set();const seen=new Set();function visit(id){if(seen.has(id))return;seen.add(id);const entry=manifest[id];if(!entry)throw new Error('Missing page bundle: '+id);entry.css?.forEach(file=>css.add(file));if(entry.file.endsWith('.js'))js.add(entry.file);entry.imports?.forEach(visit)}visit(key);return [...css].map(file=>`<link rel="stylesheet" crossorigin href="/${file}"/>`).concat([...js].map(file=>`<link rel="modulepreload" crossorigin href="/${file}"/>`)).filter(tag=>!assets.includes(tag.match(/href="([^"]+)"/)[1])).join('\n')}
+ for(const lang of ['es','en']){
+  const {path,html}=renderPatientDemo(lang);
+  await mkdir('dist'+path,{recursive:true});
+  await writeFile('dist'+path+'index.html',html);
+ }
  for(const route of siteRoutes){
   const directory='dist'+(route.path==='/'?'':route.path.replace(/\/$/,''));const markup=renderRoute(route);
   await mkdir(directory,{recursive:true});

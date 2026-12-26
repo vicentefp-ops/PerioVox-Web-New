@@ -59,7 +59,7 @@ export const institutionsContent = {
   steps:[
    ['Historia','El estudiante consulta los periodontogramas anteriores y elige la nomenclatura que utiliza la clínica.'],
    ['Dictado','PerioVox sitúa cada hallazgo en su localización mientras el estudiante continúa el sondaje.'],
-   ['Explicación','El estudiante muestra al paciente las zonas exploradas y guarda el periodontograma de la visita en su historia.'],
+   ['Explicación','El estudiante muestra al paciente un código QR. Al escanearlo con el móvil, el paciente puede ver cómo están sus encías y qué ha cambiado desde la última visita.'],
    ['Seguimiento','Al volver el paciente, el equipo compara las mismas localizaciones y le explica los cambios.']
   ],
   labLabel:'INVESTIGACIÓN',
@@ -156,7 +156,7 @@ export const institutionsContent = {
   steps:[
    ['History','Students open previous periodontal charts and select the clinic’s tooth notation.'],
    ['Dictation','PerioVox charts each finding at the right site while the student continues probing.'],
-   ['Explanation','Students show patients which areas they examined and save the chart in the patient record.'],
+   ['Explanation','Students show the patient a QR code. Patients scan it with their phone to see how their gums are doing and what has changed since their last visit.'],
    ['Follow-up','When patients return, the team compares the same sites and explains what has changed.']
   ],
   labLabel:'RESEARCH',
