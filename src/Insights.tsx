@@ -1,7 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
-import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,Menu,X,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
+import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,X,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
 import {copy,type Language} from './translations';
-import {insightsPath,insightsCopy} from './insights-content';
+import {PageHeader} from './SiteNavigation';
+import {insightsCopy} from './insights-content';
 import type {SiteRoute} from './resources-content';
 import {pageSchema} from './seo';
 import CookieConsent from './CookieConsent';
@@ -311,11 +312,9 @@ function Demo({lang,close}:Local & {close:()=>void}){
  </dialog>
 }
 
-export default function Insights({route,preview=false,onLang,backToBlock=false}:{route:SiteRoute;preview?:boolean;backToBlock?:boolean;onLang?:()=>void}){
- const {lang}=route,en=lang==='en',t=insightsCopy[lang],c=copy[lang],home=(preview?'https://periovox.ai':'')+(en?'/':'/es/');
- const [demo,showDemo]=useState(false),[settings,open]=useState(false),[menu,toggle]=useState(false);
- const nav=[['indicators',en?'Indicators':'Indicadores'],['demo','Demo'],['organisation',en?'Organisation':'Organización'],['faq',en?'Questions':'Preguntas'],['contact',en?'Contact':'Contacto']];
- const links=nav.map(([id,text])=><a href={'#'+id} key={id} onClick={()=>toggle(false)}>{text}</a>);
+export default function Insights({route}:{route:SiteRoute}){
+ const {lang}=route,en=lang==='en',t=insightsCopy[lang],c=copy[lang],home=en?'/':'/es/';
+ const [demo,showDemo]=useState(false),[settings,open]=useState(false);
  useEffect(()=>{
   const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('ix-seen');observer?.unobserve(e.target)}
@@ -332,16 +331,13 @@ export default function Insights({route,preview=false,onLang,backToBlock=false}:
    chart.setAttribute('data-bars','waiting');
    charts.observe(chart);
   });
-  const key=(e:KeyboardEvent)=>{if(e.key==='Escape')toggle(false)};
-  window.addEventListener('keydown',key);return()=>{window.removeEventListener('keydown',key);observer?.disconnect();charts?.disconnect()}
+  return()=>{observer?.disconnect();charts?.disconnect()}
  },[]);
- return <div className="ix" id="top">
- {!preview&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(pageSchema(route)).replace(/</g,'\\u003c')}}/>}
+ return <div id="top">
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(pageSchema(route)).replace(/</g,'\\u003c')}}/>
  <a className="skip-link" href="#main">{en?'Skip to content':'Saltar al contenido'}</a>
- <header className="ix-nav"><div className="ix-wrap"><a className="ix-logo" href={backToBlock?'Vista previa del bloque.html#'+lang:home}><img src="/media/insights-mark.svg" width="598" height="184" alt="PerioVox"/> <b><svg width="35" height="14" viewBox="0 0 35 14" aria-hidden="true"><path fill="#008fe5" d="M0 10h11V6h12V2h12v12H0Z"/></svg>Insights</b></a>
- <nav>{links}</nav><div className="ix-lang">{(['es','en'] as const).map(l=><a key={l} href={preview?'#top':insightsPath(l)} hrefLang={l} lang={l} aria-current={l===lang?'page':undefined} onClick={()=>{toggle(false);if(preview&&l!==lang)onLang?.()}}>{l.toUpperCase()}</a>)}</div>
- <button className="ix-burger" aria-expanded={menu} aria-label={c.menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button></div>
- {menu&&<div className="ix-mobile">{links}</div>}</header>
+ <PageHeader page={route} mobileStart/>
+ <div className="ix">
  <main id="main">
  <section className="ix-hero">
  <img src="/media/insights-group.jpg" className="ix-photo" width="1860" height="846" alt="" fetchPriority="high"/>
@@ -368,6 +364,8 @@ export default function Insights({route,preview=false,onLang,backToBlock=false}:
  <PresentationRequest lang={lang} key={lang}/></div></section>
  </main>
  {demo&&<Demo lang={lang} close={()=>showDemo(false)}/>}
- <footer className="footer resource-footer ix-wrap">{!preview&&<ResourceFooterLinks lang={lang}/>}<div className="resource-footer-bottom"><a href={home}>PerioVox</a><a href="mailto:info@periovox.ai">info@periovox.ai</a><a href={(preview?'https://periovox.ai':'')+'/privacy-notice.html#'+lang}>{c.privacy}</a>{!preview&&<button onClick={()=>open(true)}>{c.cookieSettings}</button>}</div>{!preview&&<NovikNexusCredit lang={lang}/>}<p className="disclaimer">© 2026 PerioVox · Novik Nexus · {en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></footer>
- {!preview&&<CookieConsent lang={lang} settingsOpen={settings} closeSettings={()=>open(false)}/>}</div>
+ <footer className="footer resource-footer ix-wrap"><ResourceFooterLinks lang={lang}/><div className="resource-footer-bottom"><a href={home}>PerioVox</a><a href="mailto:info@periovox.ai">info@periovox.ai</a><a href={'/privacy-notice.html#'+lang}>{c.privacy}</a><button onClick={()=>open(true)}>{c.cookieSettings}</button></div><NovikNexusCredit lang={lang}/><p className="disclaimer">© 2026 PerioVox · Novik Nexus · {en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></footer>
+ </div>
+ <CookieConsent lang={lang} settingsOpen={settings} closeSettings={()=>open(false)}/>
+ </div>
 }
