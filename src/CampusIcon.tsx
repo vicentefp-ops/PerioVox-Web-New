@@ -3,11 +3,23 @@ import type {ReactNode} from 'react';
 // Each illustration is labelled by the adjacent text. Only the meaningful
 // part of the drawing moves, leaving the outline and the labels stable.
 const marks = {
- sites: <>
-  <path className="ci-tint" d="M24 7C15 2 6 6 7 16c.4 4 3.3 7 4 13 .8 7 2 14 6 14 3.8 0 2.7-14 7-14s3.2 14 7 14c4 0 5.2-7 6-14 .7-6 3.6-9 4-13C42 6 33 2 24 7Z"/>
-  <path d="M19 5.4 26 8"/>
-  {[[15,14],[24,15],[33,14],[32,22],[24,23],[16,22]].map(([x,y],i)=>
-    <circle key={i} className="ci-dot ci-site" cx={x} cy={y} r="2.15" style={{animationDelay:i*.28+'s'}}/>)}
+ database: <>
+  <path className="ci-tint" d="M7 11v26c0 3.4 7.6 6 17 6s17-2.6 17-6V11"/>
+  <ellipse cx="24" cy="11" rx="17" ry="6" fill="var(--ci-base)"/>
+  <path d="M7 24c0 3.4 7.6 6 17 6s17-2.6 17-6"/>
+  {[22,35].map((y,i)=><circle key={y} className="ci-dot ci-light" cx="33" cy={y} r="1.85" style={{animationDelay:i*.45+'s'}}/>)}
+ </>,
+ users: <>
+  <g className="ci-accent ci-member">
+   <circle cx="11" cy="18" r="5"/>
+   <path d="M12 37H3v-3a9 9 0 0 1 13-8"/>
+  </g>
+  <g className="ci-accent ci-member" style={{animationDelay:'.4s'}}>
+   <circle cx="37" cy="18" r="5"/>
+   <path d="M36 37h9v-3a9 9 0 0 0-13-8"/>
+  </g>
+  <circle className="ci-tint" cx="24" cy="13" r="7"/>
+  <path className="ci-tint" d="M11 41v-4a13 13 0 0 1 26 0v4Z"/>
  </>,
  languages: <>
   <circle className="ci-tint" cx="24" cy="24" r="18.5"/>

@@ -6,18 +6,34 @@
 .campus-icon .ci-tint{fill:var(--ci-ground)}
 .campus-icon .ci-dot{fill:var(--ci-accent);stroke:none}
 .campus-icon .ci-accent{stroke:var(--ci-accent)}
-.campus-icon :is(.ci-site,.ci-voice,.ci-column,.ci-signal,.ci-tassel){transform-box:fill-box;transform-origin:center}
+.campus-icon :is(.ci-light,.ci-voice,.ci-column,.ci-signal,.ci-tassel){transform-box:fill-box;transform-origin:center}
 .campus-icon .ci-column{transform-origin:bottom}
 .campus-icon .ci-tassel{transform-origin:top}
 .campus-icon .ci-shackle{transform-origin:14px 21px;transform:rotate(-16deg)}
 
-/* The three figures and the chapter links remain one uninterrupted white band. */
-.ip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:26px 23px}
-.ip-stat-animated{display:flex;align-items:center;gap:clamp(10px,1.3vw,20px)}
-.ip-stat-animated+.ip-stat-animated{border-left:1px solid #d5e6f0;padding-left:clamp(24px,4vw,65px)}
-.ip-stat-animated .campus-icon{width:clamp(42px,4.2vw,61px);height:auto}
-.ip-stat-animated strong{font-size:clamp(33px,3.8vw,52px);font-weight:600;letter-spacing:-.06em;white-space:nowrap;line-height:1.15;color:#006fae}
-.ip-stat-animated>span{font-size:clamp(11px,.94vw,13px);line-height:1.5;color:#425f73;max-width:14ch}
+/* Keep the four institutional benefits together, immediately above the chapter links. */
+.ip-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:26px 23px}
+.ip-stat-animated{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1vw,17px)}
+.ip-stat-animated+.ip-stat-animated{border-left:1px solid #d5e6f0}
+.ip-stat-animated .campus-icon{width:clamp(42px,3.8vw,56px);height:auto}
+.ip-stat-animated strong{font-size:clamp(36px,3.5vw,52px);font-weight:600;letter-spacing:-.055em;white-space:nowrap;line-height:1.15;color:#006fae}
+.ip-stat-animated:nth-child(4) strong{animation-delay:.3s}
+.ip-stat-animated>span{font-size:clamp(12px,.94vw,13px);line-height:1.45;color:#425f73;max-width:16ch;text-wrap:balance}
+@media(max-width:1150px){
+ .ip-stats{padding-block:20px}
+ .ip-stat-animated{display:grid;grid-template-columns:auto auto;grid-template-rows:42px auto;align-content:start;gap:7px 10px;padding-inline:6px}
+ .ip-stat-animated .campus-icon{width:39px;justify-self:end}
+ .ip-stat-animated>span{grid-column:1/-1;justify-self:center;text-align:center;max-width:19ch;font-size:12px;line-height:1.4}
+}
+@media(max-width:680px){
+ .ip-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:5px}
+ .ip-stat-animated{padding:14px 5px;grid-template-rows:34px auto;gap:6px 9px}
+ .ip-stat-animated:nth-child(3){border-left:0}
+ .ip-stat-animated:nth-child(n+3){border-top:1px solid #d5e6f0}
+ .ip-stat-animated .campus-icon{width:32px}
+ .ip-stat-animated strong{font-size:30px}
+ .ip-stat-animated>span{font-size:clamp(11px,3vw,12px);max-width:18ch}
+}
 
 /* Role chooser and expandable clinical detail */
 .ip-heading-wide{display:block}
@@ -67,8 +83,6 @@
 .ip-security summary>svg:last-child{margin-left:auto;color:#89ddff}
 .ip-security p{max-width:90ch;padding:0 20px 14px 45px;color:#d6eaf7;font-size:14px;line-height:1.7}
 @media(max-width:1050px){
- .ip-stat-animated+.ip-stat-animated{padding-left:20px}
- .ip-stat-animated{gap:11px}
  .ip-role-tabs button{gap:10px}
  .ip-role-tabs .campus-icon{width:34px}
  .ip-research-grid article{display:block}
@@ -81,10 +95,6 @@
  .ip-role-panel{grid-template-columns:minmax(0,1fr);gap:20px}
  .ip-role-text>p{max-width:60ch}
  .ip-role-tabs button{flex-direction:column;gap:7px;font-size:12px}
- .ip-stat-animated{flex-direction:column;align-items:center;gap:5px;text-align:center;padding:0 5px}
- .ip-stat-animated+.ip-stat-animated{padding-left:5px}
- .ip-stat-animated>span{max-width:13ch;line-height:1.4;text-wrap:balance}
- .ip-stats{padding-block:20px}
 }
 @media(max-width:680px){
  .ip-research-grid{grid-template-columns:minmax(0,1fr);gap:21px}
@@ -102,9 +112,6 @@
  .ip-rollout-icon .campus-icon{width:43px}
  .ip-security p{padding:0 2px 12px;font-size:13px}
  .ip-security summary{font-size:14px;gap:10px}
- .ip-stat-animated .campus-icon{width:34px}
- .ip-stat-animated strong{font-size:30px}
- .ip-stat-animated>span{font-size:clamp(10px,2.4vw,12px)}
 }
 @media(max-width:380px){
  .ip-role-tabs button{flex-direction:column;font-size:12px}
@@ -113,16 +120,16 @@
  .ip-rollout-icon{grid-row:span 2;flex-direction:column;gap:4px;margin:0}
  .ip-rollout-icon:after{display:none}
  .ip-implementation-grid h3{margin:0}
- .ip-stat-animated>span{font-size:9px}
 }
 
 /* Icons use the page's viewport observer and motion controls. */
 @media(prefers-reduced-motion:no-preference){
  .institution-page:not(.ip-motion-paused) :is(.ip-role-panel,.ip-role-more[open] ul,.ip-security[open] p){animation:ip-role-in .42s var(--ease) both}
- .campus-icon :is(.ci-site,.ci-voice,.ci-shackle,.ci-trace,.ci-tassel,.ci-column,.ci-bubble,.ci-speak,.ci-signal,.ci-arrow,.ci-slide){
+ .campus-icon :is(.ci-light,.ci-member,.ci-voice,.ci-shackle,.ci-trace,.ci-tassel,.ci-column,.ci-bubble,.ci-speak,.ci-signal,.ci-arrow,.ci-slide){
   animation-duration:4.6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-play-state:paused;
  }
- .campus-icon .ci-site{animation-name:ci-mark;animation-duration:3.6s}
+ .campus-icon .ci-light{animation-name:ci-mark;animation-duration:3s}
+ .campus-icon .ci-member{animation-name:ci-join;animation-duration:3.6s}
  .campus-icon .ci-voice{animation-name:ci-wave;animation-duration:1.55s}
  .campus-icon .ci-shackle{animation-name:ci-open}
  .campus-icon .ci-trace{animation-name:ci-write;stroke-dasharray:1;stroke-dashoffset:0}
@@ -139,6 +146,7 @@
  .ip-implementation-grid article:nth-child(4) .ci-trace{animation-delay:1.3s}
  .institution-page:is(.ip-motion-paused,.ip-tab-hidden) .campus-icon *{animation-play-state:paused!important}
 }
+@keyframes ci-join{0%,40%,100%{transform:translateY(0)}18%{transform:translateY(-3px)}}
 @keyframes ci-mark{0%,21%,100%{transform:scale(1);fill:var(--ci-accent)}9%{transform:scale(1.48);fill:#00497d}}
 @keyframes ci-wave{0%,100%{transform:scaleY(1)}32%{transform:scaleY(.28)}68%{transform:scaleY(.84)}82%{transform:scaleY(.55)}}
 @keyframes ci-open{0%,55%,100%{transform:rotate(-16deg)}67%,77%{transform:rotate(0)}}
