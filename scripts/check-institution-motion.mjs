@@ -40,20 +40,30 @@ try{
    assert(Number.isInteger(point.follow)&&point.follow>=0&&point.follow<=6);
   }
  }
- const {renderRoute,renderInsightsNotice,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
+ const {renderRoute,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
  const extractFooter=markup=>markup.match(/<footer\b[\s\S]*?<\/footer>/g);
  for(const lang of ['es','en']){
   const page=kind=>renderRoute(siteRoutes.find(route=>route.lang===lang&&route.kind===kind));
   const home=page('home'),institution=page('institutions');
   const prefix=lang==='es'?'/es/':'/';
   const institutions=lang==='es'?'/es/instituciones/':'/institutions/';
-  for(const [html,base] of [[home,''],[institution,prefix],[renderInsightsNotice(lang),prefix]]){
+  for(const [html,base] of [[home,''],[institution,prefix]]){
    const menu=html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
    assert(menu,'Missing site navigation');
    const links=Array.from(menu.matchAll(/<a href="([^"]+)"/g),match=>match[1]);
    assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
+  const insights=new JSDOM(page('insights'),{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
+  assert.equal(insights.querySelector('.ix-logo')?.getAttribute('href'),prefix);
+  assert.deepEqual([...insights.querySelectorAll('.ix-nav nav a')].map(a=>a.hash),
+    ['#indicators','#demo','#organisation','#faq','#contact']);
+  assert(insights.querySelector('.ix-launch'));
+  const request=insights.querySelector('#contact details');
+  request.querySelector('summary').click();
+  assert(request.open);
+  assert(request.querySelector('a[href^="https://wa.me/"]'));
+  assert(request.querySelector('a[href^="mailto:info@periovox.ai"]'));
   const doc=new JSDOM(institution).window.document;
   assert(doc.querySelector('#qr [aria-controls="ip-stage-2"]')?.textContent.includes('QR'));
   const {path,html}=renderPatientDemo(lang);
