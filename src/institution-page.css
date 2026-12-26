@@ -63,7 +63,6 @@
 .ip-sim-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .ip-sim-values>div{text-align:center;background:#fff;border:1px solid #d3e6f1;border-radius:10px;padding:10px 6px}
 .ip-sim-values>div>span{display:block;font-size:10px;color:#628298;line-height:1.5}.ip-sim-values strong{display:block;font-size:32px;line-height:1.25;font-weight:600;color:#0876b2;animation:ip-value-in .5s var(--ease) both}
-.ip-sim-note{display:flex;align-items:center;gap:10px;background:#e7f5fd;color:#285d7b;border-radius:9px;padding:10px;font-size:10px;line-height:1.5}.ip-sim-note svg{flex:none;color:#0086cb}
 .ip-visit-preview-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-top:1px solid #dceaf3;color:#4a7990;font-size:10px}.ip-visit-preview-footer>span{display:flex;gap:6px;align-items:center}.ip-visit-preview-footer svg{color:#0087bd;flex:none}
 .ip-visit-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}.ip-visit-bars>div{display:grid;gap:3px;text-align:center;color:#577a91;font-size:10px}.ip-visit-bars strong{font-size:18px;color:#1679b1;font-weight:600;line-height:1.2}.ip-visit-bars strong small{font-size:9px;font-weight:500}.ip-visit-bars>div>div{height:65px;background:#e3eff7;border-radius:7px 7px 3px 3px;overflow:hidden;position:relative}.ip-visit-bars i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#58baf1,#0086ce);border-radius:7px 7px 3px 3px;transition:height .65s var(--ease);transform-origin:bottom center;animation:ip-draw .65s var(--ease) both}
 .ip-visit-preview-disclaimer{font-size:10px;color:#617d8d;margin-top:13px;text-align:right}
@@ -144,13 +143,6 @@
 @media(prefers-reduced-motion:reduce){.institution-page::before,.institution-page *::before,.institution-page *::after{animation:none!important}}
 
 /* Show the two surfaces together in the patient-facing visit summary. */
-.ip-patient-summary{border-collapse:collapse;width:100%;margin:16px 0;color:#315b74}
-.ip-patient-summary th{font-weight:500;font-size:11px;padding:8px 2px}
-.ip-patient-summary th:first-child{text-align:left}
-.ip-patient-summary tbody tr{border-top:1px solid #d5e6f1}
-.ip-patient-summary td{width:21%;padding:7px 2px;text-align:center;font-size:18px;font-weight:600;color:#0579b9;animation:ip-value-in .4s var(--ease) both}
-.ip-motion-paused .ip-patient-summary td{animation:none}
-@media(max-width:540px){.ip-patient-summary th{font-size:10px}.ip-patient-summary td{font-size:16px}}
 
 /* Compare the two example visits on the website. */
 .case-lab{background:linear-gradient(145deg,#fff,#edf8ff);padding:clamp(19px,3.8vw,54px)}
@@ -195,7 +187,7 @@
 #qr{scroll-margin-top:155px}
 .ip-qr-label{color:#006da5;white-space:nowrap}
 .ip-visit-preview-body{container-type:inline-size}
-.ip-qr-link{margin:12px 0;background:white;border:1px solid #d5e7f2;border-radius:16px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;text-decoration:none}
+.ip-qr-link{background:white;border:1px solid #d5e7f2;border-radius:16px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;text-decoration:none}
 .ip-qr-link img{width:min(205px,100%);height:auto;flex:none;display:block}
 .ip-qr-link>span{font-size:13px;line-height:1.55;color:#425f74}
 .ip-qr-link b{display:block;color:#0c3856;font-size:18px;line-height:1.26;letter-spacing:-.03em;margin-bottom:8px;font-weight:600}
