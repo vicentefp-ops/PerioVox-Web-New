@@ -110,7 +110,7 @@ export default function InsightsTeaser({lang}:{lang:Language}){
   return <section id="insights" className="insights-teaser" aria-labelledby="insights-title">
     <div className="section-wrap">
       <div className="insights-wordmark">
-        <img src="/media/logo-periovox-transparent.svg?v=2" width="598" height="184" alt="PerioVox"/>
+        <img src="/media/logo-periovox-transparent.svg?v=3" width="598" height="184" alt="PerioVox"/>
         <span><i aria-hidden="true">▂▅▇</i> Insights</span>
       </div>
       <h2 id="insights-title">{copy.title[0]} <span>{copy.title[1]}</span></h2>

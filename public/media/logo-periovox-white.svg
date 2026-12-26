@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="184" viewBox="0 -79 1130 348"><title>PerioVox</title><defs>
+<linearGradient id="a" x1="65%" y1="0%" x2="35%" y2="100%"><stop stop-color="#02dcff"/><stop offset=".5" stop-color="#00b6e4"/><stop offset="1" stop-color="#007789"/></linearGradient>
+<linearGradient id="b" x1="10%" y1="22%" x2="85%" y2="75%"><stop stop-color="#007f93"/><stop offset=".43" stop-color="#00c9bd"/><stop offset="1" stop-color="#08f1d2"/></linearGradient>
+<linearGradient id="c" x1="90%" y1="30%" x2="20%" y2="62%"><stop stop-color="#00859c"/><stop offset="1" stop-color="#00dff9"/></linearGradient>
+</defs>
+<path fill="url(#a)" d="M10 135C7 118 26 79 32 62C44 34 52 16 79 11Q100 6 122 20L83 47Q64 95 59 136L33 154Z"/>
+<path fill="url(#b)" d="M80 53Q94 11 117 18C139 28 176 69 183 87Q198 128 157 148L145 100Q110 70 80 53Z"/>
+<path fill="url(#c)" d="M10 127C14 166 114 110 142 97Q182 129 162 145C158 151 126 155 100 167C77 177 59 186 38 177Q11 166 10 127Z"/><g fill="#fff"><path fill-rule="evenodd" d="M246 52H275C309 52 309 97 275 97H254V129H246ZM254 59.5V89.5H275C298 89.5 298 59.5 275 59.5Z
+M354 52H404V59.5H363V86H400V93.5H363V122H405V129.5H354Z
+M460 52H489C521 52 523 90 495 95L517 129.5H507L486 96H468V129.5H460ZM468 59.5V88.5H489C511 88.5 511 59.5 489 59.5Z
+M573 52H581V129.5H573Z
+M640 91a43.5 41 0 1 0 87 0a43.5 41 0 1 0 -87 0M648.5 91a35 33.3 0 1 0 70 0a35 33.3 0 1 0 -70 0
+M777 52H786L815 119L844 52H854L819 129.5H811Z
+M904 91a43.5 41 0 1 0 87 0a43.5 41 0 1 0 -87 0M912.5 91a35 33.3 0 1 0 70 0a35 33.3 0 1 0 -70 0
+M1044 52H1055L1079 83L1103 52H1113L1084 90L1114 129.5H1103L1078.5 97L1054 129.5H1043L1073 90Z"/></g></svg>

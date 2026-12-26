@@ -302,3 +302,7 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 @media(max-width:780px){
   .button.button-discover {padding:14px 18px;font-size:13px;gap:17px;margin-top:24px;min-height:48px}
 }
+
+/* White lettering over the hero, blue on light navigation surfaces. */
+.site-header.main-header:not(.page-header) .brand img{transform:scale(1.14)}
+.site-header.main-header:not(.light):not(.menu-open) .brand img{content:url('/media/logo-periovox-white.svg')}

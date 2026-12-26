@@ -111,7 +111,7 @@ export function renderPatientDemo(lang){
 </head>
 <body>
  <header>
-  <div class="brand"><img src="/media/logo-periovox-transparent.svg?v=2" width="598" height="184" alt="PerioVox">
+  <div class="brand"><img src="/media/logo-periovox-transparent.svg?v=3" width="598" height="184" alt="PerioVox">
    <a lang="${other}" hreflang="${other}" href="${paths[other]}">${t.language}</a>
   </div>
   <h1 class="demo">${t.demo}</h1>
