@@ -68,7 +68,7 @@ function InsightsWave(){
     const canvas=ref.current;
     const ctx=canvas?.getContext('2d');
     if(!canvas || !ctx)return;
-    let visible=false, frame=0, start=0, last=-Infinity, width=0, height=0;
+    let visible=false, frame=0, elapsed=0, last=0, width=0, height=0;
     const paint=(ms:number)=>drawWave(ctx,width,height,ms);
     const resize=()=>{
       if(!visible)return;
@@ -78,22 +78,22 @@ function InsightsWave(){
       canvas.width=Math.round(width*ratio);
       canvas.height=Math.round(height*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
-      paint(Math.max(0,last));
+      paint(elapsed);
     };
     const tick=(now:number)=>{
-      const elapsed=Math.min(4500,now-start);
-      if(elapsed-last>=32 || elapsed===4500){
+      const delta=now-last;
+      if(delta>=32){
+        elapsed+=Math.min(delta,100);
+        last=now;
         paint(elapsed);
-        last=elapsed;
       }
-      if(elapsed<4500)frame=requestAnimationFrame(tick);
+      frame=requestAnimationFrame(tick);
     };
     const observer=new IntersectionObserver(([entry])=>{
       cancelAnimationFrame(frame);
       visible=entry.isIntersecting;
       if(!visible)return;
-      last=0;
-      start=performance.now();
+      last=performance.now();
       resize();
       if(!reduced)frame=requestAnimationFrame(tick);
     });
