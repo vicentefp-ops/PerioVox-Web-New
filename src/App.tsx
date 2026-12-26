@@ -1,21 +1,23 @@
+import {MainLinks} from './SiteNavigation';
 import Institutions from './Institutions';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { useReducedMotion } from './useReducedMotion';
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, Pause, Play, Check, Globe2, Mic, Download, MessageCircle, Instagram, Linkedin, Facebook } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, Plus, Pause, Play, Check, Globe2, Mic, Download, MessageCircle } from 'lucide-react';
 import { copy, type Language } from './translations';
 import ChartScroll from './ChartScroll';
 import International from './International';
 import SectionCounter from './SectionCounter';
+import SiteFooter, {Brand, WA} from './SiteFooter';
 import CookieConsent from './CookieConsent';
 import {homeSchema} from './seo';
-import {ResourcesTeaser,ResourceFooterLinks,NovikNexusCredit} from './ResourceLinks';
+import {ResourcesTeaser} from './ResourceLinks';
 import {manageVideoPlayback, type PlaybackState} from './video-playback';
 import './resources.css';
 
 const APP_URL='https://app.periovox.ai/';
-const WA='https://wa.me/34690957910';
-const anchors=['how','platform','gbt','integrations'];
+
+
 function Label({children}:{children:ReactNode}) {return <p className="eyebrow"><span/>{children}</p>}
 function Reveal({children,className=''}:{children:ReactNode;className?:string}) {
  const ref=useRef<HTMLDivElement>(null);const [hidden,setHidden]=useState(false);const [revealed,setRevealed]=useState(false);const reduce=useReducedMotion();
@@ -42,15 +44,6 @@ function Reveal({children,className=''}:{children:ReactNode;className?:string}) 
   return () => observer.disconnect();
  }, [reduce, replay]);
  return <div ref={ref} data-revealed={revealed || undefined} className={`reveal ${hidden?'waiting':''} ${className}`}>{children}</div>
-}
-function Brand({transparent=false}:{transparent?:boolean}){return <a href="#top" className="brand" aria-label="PerioVox"><img src={transparent?"/media/logo-periovox-transparent.svg":"/media/logo-periovox.png"} width="598" height="184" alt="PerioVox"/></a>}
-function SocialLinks(){
- const links=[
-  {name:'Instagram',href:'https://www.instagram.com/periovox.ai',Icon:Instagram},
-  {name:'LinkedIn',href:'https://www.linkedin.com/company/periovox-ai/',Icon:Linkedin},
-  {name:'Facebook',href:'https://facebook.com/periovox',Icon:Facebook}
- ];
- return <div className="footer-socials">{links.map(({name,href,Icon})=><a key={name} href={href} target="_blank" rel="noreferrer"><Icon size={20} strokeWidth={1.7} aria-hidden="true"/><span>{name}</span></a>)}</div>
 }
 function CTA({children,className='',href=APP_URL}:{children:ReactNode;className?:string;href?:string}){return <a className={`button ${className}`} href={href} data-conversion={href===APP_URL?'start_free':undefined}>{children}<ArrowUpRight size={19} strokeWidth={1.7}/></a>}
 function HowSteps({lang}:{lang:Language}) {
@@ -142,8 +135,8 @@ export default function App({lang}:{lang:Language}){
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
   {suggestEs&&<div className="lang-suggest" role="region" aria-label="Idioma"><p>¿Prefieres esta página en español?</p><a href="/es/" hrefLang="es" lang="es">Ver en español</a><button type="button" onClick={dismissLanguageSuggest} aria-label="Cerrar"><X size={16}/></button></div>}
   <a className="skip-link" href="#main">{lang==='es'?'Saltar al contenido':'Skip to content'}</a>
-  <header className={`site-header ${scrolled?'light':''} ${menu?'menu-open':''} ${suggestEs?'lang-offset':''}`}><div className="header-inner"><Brand transparent/><nav className="desktop-nav" aria-label={lang==='es'?'Navegación principal':'Main navigation'}>{t.nav.map((item,i)=><a key={item} href={`#${anchors[i]}`}>{item}</a>)}<a href={lang==='es'?'/es/journal/':'/journal/'} className="journal-nav-link">Journal</a></nav><div className="header-actions"><div className="language-switch"><a href="/es/" lang="es" hrefLang="es" aria-current={lang==='es'?'page':undefined}>ES</a><i>/</i><a href="/" lang="en" hrefLang="en" aria-current={lang==='en'?'page':undefined}>EN</a></div><a className="login" href={APP_URL}>{t.login}<ArrowUpRight size={15}/></a><button className="menu-button" aria-label={t.menu} aria-expanded={menu} aria-controls="mobile-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div>
-   {menu&&<nav id="mobile-nav" className="mobile-nav" aria-label={t.menu}>{t.nav.map((item,i)=><a href={`#${anchors[i]}`} key={item} onClick={()=>setMenu(false)}>{item}<ArrowUpRight/></a>)}<a href={lang==='es'?'/es/journal/':'/journal/'} onClick={()=>setMenu(false)}>Journal<ArrowUpRight/></a><CTA>{t.start}</CTA></nav>}
+  <header className={`site-header main-header ${scrolled?'light':''} ${menu?'menu-open':''} ${suggestEs?'lang-offset':''}`}><div className="header-inner"><Brand transparent/><nav className="desktop-nav" aria-label={lang==='es'?'Navegación principal':'Main navigation'}><MainLinks lang={lang}/></nav><div className="header-actions"><div className="language-switch"><a href="/es/" lang="es" hrefLang="es" aria-current={lang==='es'?'page':undefined}>ES</a><i>/</i><a href="/" lang="en" hrefLang="en" aria-current={lang==='en'?'page':undefined}>EN</a></div><a className="login" href={APP_URL}>{t.login}<ArrowUpRight size={15}/></a><button className="menu-button" aria-label={t.menu} aria-expanded={menu} aria-controls="mobile-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div>
+   {menu&&<nav id="mobile-nav" className="mobile-nav" aria-label={t.menu}><MainLinks lang={lang} onSelect={()=>setMenu(false)}/><CTA>{t.start}</CTA></nav>}
   </header>
   <main id="main">
    <section className="hero" ref={heroRef} aria-labelledby="hero-title"><img className="hero-poster" src="/media/hero-poster.jpg" width="1672" height="941" alt="" aria-hidden="true" fetchPriority="high"/><LoopVideo src="/media/hero-loop.mp4" poster="/media/hero-poster.jpg" lang={lang} className="hero-background-video" scale={heroScale}/><div className="hero-shade"/>
@@ -216,8 +209,7 @@ export default function App({lang}:{lang:Language}){
    <section className="faq section-wrap" id="faq"><Reveal className="faq-heading"><Label>{t.faqLabel}</Label><h2>{t.faqTitle}</h2><a className="text-link" href={WA} target="_blank" rel="noreferrer">{t.contact}<ArrowUpRight size={17}/></a></Reveal><div className="faq-items">{t.faq.map(([question,answer],i)=><details key={question}><summary><span className="faq-n">{String(i+1).padStart(2,'0')}</span><h3>{question}</h3><Plus size={20}/></summary><p>{answer}</p></details>)}</div></section>
    <section className="final"><div className="final-orb" aria-hidden="true"/><Reveal><Label>{t.finalLabel}</Label><h2>{t.finalTitle[0]}{' '}<br/>{t.finalTitle[1]}</h2><p className="final-free">{t.forever}</p><p>{t.finalText}</p><CTA>{t.start}</CTA></Reveal></section>
   </main>
-  <footer className="footer section-wrap"><div className="footer-top"><div><Brand/><p>{t.footerLine}</p></div><div className="footer-contact" id="contact"><h2>{t.contact}</h2><p>{t.contactText}</p><a href="mailto:info@periovox.ai">info@periovox.ai<ArrowUpRight size={18}/></a><a href={WA} target="_blank" rel="noreferrer">WhatsApp<ArrowUpRight size={18}/></a></div><div className="footer-links"><a href={`/terms-of-use.html${lang==='es'?'#es':'#en'}`}>{t.terms}</a><a href={`/privacy-notice.html${lang==='es'?'#es':'#en'}`}>{t.privacy}</a><a href={`/cookie-policy.html${lang==='es'?'#es':'#en'}`}>{t.cookies}</a><button onClick={()=>setCookieSettings(true)}>{t.cookieSettings}</button></div></div><ResourceFooterLinks lang={lang}/><div className="footer-bottom"><span>© {new Date().getFullYear()} PerioVox · <NovikNexusCredit lang={lang}/></span><SocialLinks/></div><p className="disclaimer">{t.disclaimer}</p><p className="disclaimer">{lang==='es'?'Coordenadas del mapa procedentes de mledoze/countries.':'Map coordinates sourced from mledoze/countries.'} <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p></footer>
-  <a className="whatsapp" href={WA} target="_blank" rel="noreferrer" aria-label={t.whatsapp}><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 .9A14.7 14.7 0 0 0 3.3 23l-2 7.3 7.5-2A14.7 14.7 0 1 0 16 .9m0 26.8c-2.1 0-4.2-.6-6-1.6l-.4-.2-4.5 1.2 1.2-4.4-.3-.5A12.1 12.1 0 1 1 16 27.7m6.6-9c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2l-1.2 1.5c-.2.3-.4.3-.8.1-1.8-.9-3.3-2.2-4.3-3.9-.3-.4.3-.7.9-1.5.1-.2.1-.5 0-.7l-1.2-2.9c-.3-.7-.7-.6-1-.6h-.8c-.3 0-.7.1-1 .5-2.5 2.7-.4 6 1.9 8.5 2 2.1 4.6 3.7 7.5 4.4 1 .3 2 .2 2.7-.2.8-.4 2.2-1.3 2.5-2.5.2-1.2.2-2.1 0-2.3-.1-.1-.4-.2-.8-.4Z"/></svg></a>
+  <SiteFooter lang={lang} onCookieSettings={()=>setCookieSettings(true)}/>
   <CookieConsent lang={lang} settingsOpen={cookieSettings} closeSettings={()=>setCookieSettings(false)}/>
  </div>
 }

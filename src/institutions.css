@@ -16,3 +16,5 @@
 .institutions-university img{height:auto}
 
 .institutions .institutions-outlook { margin-top: 16px; }
+
+.institutions-actions{display:flex;align-items:flex-start;flex-direction:column;gap:14px}.institutions-actions .institutions-contact+.institutions-contact{margin-top:0;font-size:12px;color:#527286}.institutions-actions .institutions-contact:hover{color:#008fe5}

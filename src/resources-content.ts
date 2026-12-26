@@ -314,9 +314,10 @@ export const guides:Record<Language,Guide[]>={
  ]
 };
 
-export type SiteRoute={lang:Language;path:string;alternate:string;kind:'home'|'resources'|'guide'|'journal';guide?:Guide};
+export type SiteRoute={lang:Language;path:string;alternate:string;kind:'home'|'resources'|'guide'|'journal'|'institutions';guide?:Guide};
 export const siteRoutes:SiteRoute[]=(['en','es'] as const).flatMap(lang=>[
  {lang,path:lang==='en'?'/':'/es/',alternate:lang==='en'?'/es/':'/',kind:'home' as const},
+ {lang,path:lang==='en'?'/institutions/':'/es/instituciones/',alternate:lang==='en'?'/es/instituciones/':'/institutions/',kind:'institutions' as const},
  {lang,path:lang==='en'?'/journal/':'/es/journal/',alternate:lang==='en'?'/es/journal/':'/journal/',kind:'journal' as const},
  {lang,path:resourceCopy[lang].path,alternate:resourceCopy[lang].alternate,kind:'resources' as const},
  ...guides[lang].map(guide=>({lang,path:guide.path,alternate:guide.alternate,kind:'guide' as const,guide}))
@@ -324,4 +325,4 @@ export const siteRoutes:SiteRoute[]=(['en','es'] as const).flatMap(lang=>[
 export function findRoute(path:string){const normalized=path.replace(/\/index\.html$/,'/').replace(/\/*$/,'/');return siteRoutes.find(route=>route.path===normalized)}
 
 // Editorial dates belong to the pages actually changed, never to the build clock.
-export function routeUpdated(route:SiteRoute){return route.guide?.updated??(['home','resources'].includes(route.kind)?'2026-10-19':updated)}
+export function routeUpdated(route:SiteRoute){return (route.kind==='institutions'||route.kind==='home')?'2026-12-25':route.guide?.updated??(route.kind==='resources'?'2026-10-19':updated)}
