@@ -57,9 +57,9 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
       </div>
      </div>
     </div>
-    <VoiceCaptureDemo es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/>
    </section>
    <div className="section-wrap ip-stats">{t.stats.map(([value,label])=><AnimatedStat key={label} value={value} label={label} motionPaused={motionPaused}/>)}</div>
+   <VoiceCaptureDemo es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/>
    <nav className="ip-section-nav" aria-label={es?'En esta página':'On this page'}><div className="section-wrap"><div className="ip-chapter-links">{t.sections.map((s,i)=><a href={'#'+sections[i]} key={s} aria-current={i===activeSection?'location':undefined}>{s}<ArrowDown size={13}/></a>)}</div><button className="ip-global-motion" type="button" aria-pressed={!motionPaused} title={motionPaused?(es?'Reactivar animaciones':'Resume animations'):(es?'Pausar animaciones':'Pause animations')} aria-label={motionPaused?(es?'Reactivar animaciones':'Resume animations'):(es?'Pausar animaciones':'Pause animations')} onClick={()=>setMotionPaused(v=>!v)}>{motionPaused?<Play size={15}/>:<Pause size={15}/>}<span>{motionPaused?(es?'Animar':'Animate'):(es?'Pausar movimiento':'Pause motion')}</span></button></div></nav>
    <section className="section-wrap ip-section" id="audience"><div className="ip-section-heading"><div><Label>{t.audienceLabel}</Label><Heading lines={t.audienceTitle}/></div><p>{t.audienceIntro}</p></div>
     <div className="ip-role-tabs" role="group" aria-label={es?'Seleccionar perfil':'Select a role'}>{t.roles.map((item,i)=>{const Icon=audienceIcons[i];return <button type="button" aria-pressed={i===role} aria-controls={'ip-role-'+i} key={item.name} onClick={()=>setRole(i)}><Icon size={22} strokeWidth={1.6}/>{item.name}<ArrowRight size={17} className="ip-role-arrow"/></button>})}</div>

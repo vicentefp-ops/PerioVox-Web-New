@@ -1,5 +1,5 @@
-/* A photograph, the spoken sequence and the evolving chart share one stage. */
-.campus-hero{
+/* The opening and dictation panel share a palette on either side of the statistics. */
+.campus-hero,.probe-demo{
  --night:#061f35;
  --ice:#71deff;
  --frost:#bdd9eb;
@@ -50,7 +50,7 @@
 .campus-link{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;height:44px}
 .campus-link svg{color:var(--ice);transition:transform .28s}
 .campus-link:hover svg{transform:translateY(4px)}
-.campus-hero :focus-visible{outline:2px solid #93e8ff;outline-offset:3px}
+.campus-hero :focus-visible,.probe-demo :focus-visible{outline:2px solid #93e8ff;outline-offset:3px}
 
 /* Interactive voice demonstration */
 .probe-demo{
@@ -64,7 +64,6 @@
  gap:clamp(26px,4.4vw,85px);
  align-items:center;
  padding:clamp(22px,1.9vw,36px) 0 clamp(24px,2.1vw,36px);
- border-top:1px solid var(--hairline);
  font-variant-numeric:tabular-nums;
 }
 .probe-head{
