@@ -44,20 +44,22 @@ try{
  const extractFooter=markup=>markup.match(/<footer\b[\s\S]*?<\/footer>/g);
  for(const lang of ['es','en']){
   const page=kind=>renderRoute(siteRoutes.find(route=>route.lang===lang&&route.kind===kind));
-  const home=page('home'),institution=page('institutions');
+  const home=page('home'),institution=page('institutions'),insightsPage=page('insights');
   const prefix=lang==='es'?'/es/':'/';
   const institutions=lang==='es'?'/es/instituciones/':'/institutions/';
-  for(const [html,base] of [[home,''],[institution,prefix]]){
+  for(const [html,base] of [[home,''],[institution,prefix],[insightsPage,prefix]]){
    const menu=html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
    assert(menu,'Missing site navigation');
    const links=Array.from(menu.matchAll(/<a href="([^"]+)"/g),match=>match[1]);
    assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
-  const insights=new JSDOM(page('insights'),{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
-  assert.equal(insights.querySelector('.ix-logo')?.getAttribute('href'),prefix);
-  assert.deepEqual([...insights.querySelectorAll('.ix-nav nav a')].map(a=>a.hash),
-    ['#indicators','#demo','#organisation','#faq','#contact']);
+  const insights=new JSDOM(insightsPage,{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
+  assert.equal(insights.querySelector('.site-header .brand')?.getAttribute('href'),prefix);
+  assert.equal(insights.querySelector('.desktop-nav a[aria-current="page"]')?.textContent,'Insights');
+  assert.equal(insights.querySelector('.site-header .login')?.href,'https://app.periovox.ai/');
+  assert.deepEqual([...insights.querySelectorAll('.language-switch a')].map(a=>a.pathname),['/es/insights/','/insights/']);
+  assert(insights.querySelector('.menu-button[aria-controls="mobile-nav"]'));
   assert(insights.querySelector('.ix-launch'));
   const request=insights.querySelector('#contact details');
   request.querySelector('summary').click();

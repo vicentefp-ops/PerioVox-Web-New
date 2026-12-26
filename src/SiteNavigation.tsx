@@ -30,10 +30,11 @@ export function MainLinks({lang, current, extra, onSelect}:{
   )}</>;
 }
 
-export function PageHeader({page, extra}:{page:Page; extra?:ExtraLink}){
+export function PageHeader({page, extra, mobileStart=false}:{page:Page; extra?:ExtraLink; mobileStart?:boolean}){
   const {lang,path,alternate}=page;
   const es=lang==='es';
   const t=copy[lang];
+  const showMobileStart=mobileStart||!!extra;
   const [open,setOpen]=useState(false);
   const toggle=useRef<HTMLButtonElement>(null);
   useEffect(()=>{
@@ -66,8 +67,8 @@ export function PageHeader({page, extra}:{page:Page; extra?:ExtraLink}){
     </div>
     {open&&<nav id="mobile-nav" className="mobile-nav" aria-label={t.menu}>
       <MainLinks lang={lang} current={path} extra={extra} onSelect={()=>setOpen(false)}/>
-      <a className="button" href="https://app.periovox.ai/" data-conversion={extra?'start_free':undefined}>
-        {extra?t.start:t.login}<ArrowUpRight size={17}/>
+      <a className="button" href="https://app.periovox.ai/" data-conversion={showMobileStart?'start_free':undefined}>
+        {showMobileStart?t.start:t.login}<ArrowUpRight size={17}/>
       </a>
     </nav>}
   </header>
