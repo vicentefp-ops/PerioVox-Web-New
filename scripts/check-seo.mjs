@@ -8,6 +8,9 @@ const text=s=>decode(s.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<styl
 function attrs(tag){return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m=>[m[1],decode(m[2])]))}
 const results=[];
 try{
+ const wordmark=await readFile('dist/media/logo-periovox-transparent.svg','utf8');
+ assert.match(wordmark,/<path\b/,'The header logo must use vector outlines');
+ assert.doesNotMatch(wordmark,/<image\b|data:image\//i,'Do not embed a bitmap in the header logo');
  const {siteRoutes,metadata}=await server.ssrLoadModule('/src/entry-server.tsx');
  const titles=new Set();const descriptions=new Set();const linked=new Map();const languages=new Map();
  for(const route of siteRoutes){
@@ -76,7 +79,7 @@ try{
   linked.set(route.path,targets);languages.set(route.path,alternates);
   for(const match of html.matchAll(/<(?:img|video|script|link)\b[^>]+>/g)){
    const a=attrs(match[0]);const asset=a.src??(a.rel==='stylesheet'||a.rel==='preload'||a.rel==='modulepreload'?a.href:undefined);
-   if(asset?.startsWith('/'))await access('dist'+asset);
+   if(asset?.startsWith('/'))await access('dist'+new URL(asset,origin).pathname);
    if(match[0].startsWith('<img')){assert('alt'in a,`Image alt missing: ${file}`);assert(a.width&&a.height,`Image dimensions missing: ${file}`)}
   }
   const styles=links.filter(l=>l.rel==='stylesheet');assert(styles.length>=2,`Missing SSR styles: ${file}`);
