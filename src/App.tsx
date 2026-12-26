@@ -1,5 +1,6 @@
 import {MainLinks} from './SiteNavigation';
 import Institutions from './Institutions';
+import InsightsTeaser from './InsightsTeaser';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { useReducedMotion } from './useReducedMotion';
@@ -202,9 +203,10 @@ export default function App({lang}:{lang:Language}){
        <span className="csv-caption">{lang==='es'?'Ejemplo de estructura de exportación':'Example export structure'}</span>
      </div>
    </Reveal></section>
-   <Institutions lang={lang}/>
    <section className="ems section-wrap" id="gbt"><Reveal className="ems-copy"><Label>{t.emsLabel}</Label><h2>{t.emsTitle}</h2><p>{t.emsText}</p><span className="market-note"><i/>{t.markets}</span><a href="https://www.ems-dental.com/en-us/discover-gbt" className="text-link" target="_blank" rel="noreferrer">{t.gbtLink}<ArrowUpRight size={18}/></a></Reveal><Reveal className="ems-brand"><div className="ems-logowindow"><img src="/media/ems.webp" alt="EMS" width="1350" height="1080" loading="lazy" decoding="async"/></div><div className="ems-bottom"><img src="/media/gbt.webp" alt="Guided Biofilm Therapy — GBT" width="447" height="447" loading="lazy" decoding="async"/><p>GUIDED<br/>BIOFILM<br/><strong>THERAPY</strong></p></div></Reveal></section>
    <span id="open-api" className="anchor-alias" aria-hidden="true"/><section className="integration" id="integrations"><div className="section-wrap"><Reveal><Label>{t.integrationLabel}</Label><div className="integration-grid"><h2>{t.integrationTitle[0]}{' '}<br/><span>{t.integrationTitle[1]}</span></h2><div><p>{t.integrationText}</p><CTA className="button-white" href={`mailto:info@periovox.ai?subject=${encodeURIComponent(lang==='es'?'Integración PerioVox':'PerioVox integration')}`}>{t.integrationCta}</CTA></div></div><div className="orca-row"><div className="orca-heading"><span>{t.orcaLabel}</span><img className="orca-logo" src="/media/logo-orca.png" width="252" height="120" alt="Orca" loading="lazy" decoding="async"/><h3>{t.orcaTitle}</h3></div><p>{t.orca}</p><a className="text-link" href="https://orca.clinic/" target="_blank" rel="noreferrer">{t.orcaLink}<ArrowUpRight size={17}/></a></div></Reveal></div></section>
+   <Institutions lang={lang}/>
+   <InsightsTeaser lang={lang}/>
    <ResourcesTeaser lang={lang}/>
    <section className="faq section-wrap" id="faq"><Reveal className="faq-heading"><Label>{t.faqLabel}</Label><h2>{t.faqTitle}</h2><a className="text-link" href={WA} target="_blank" rel="noreferrer">{t.contact}<ArrowUpRight size={17}/></a></Reveal><div className="faq-items">{t.faq.map(([question,answer],i)=><details key={question}><summary><span className="faq-n">{String(i+1).padStart(2,'0')}</span><h3>{question}</h3><Plus size={20}/></summary><p>{answer}</p></details>)}</div></section>
    <section className="final"><div className="final-orb" aria-hidden="true"/><Reveal><Label>{t.finalLabel}</Label><h2>{t.finalTitle[0]}{' '}<br/>{t.finalTitle[1]}</h2><p className="final-free">{t.forever}</p><p>{t.finalText}</p><CTA>{t.start}</CTA></Reveal></section>

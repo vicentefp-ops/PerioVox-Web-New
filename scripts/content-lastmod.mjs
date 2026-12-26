@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 const manifestPath=path.join(path.dirname(fileURLToPath(import.meta.url)),'page-lastmod.json');
 // Content files only. A commit that does not touch them must not refresh lastmod.
 export const routeSources={
- home:['src/App.tsx','src/translations.ts','src/seo.ts','src/ChartScroll.tsx','src/ResourceLinks.tsx','src/Institutions.tsx'],
+ home:['src/App.tsx','src/translations.ts','src/seo.ts','src/ChartScroll.tsx','src/ResourceLinks.tsx','src/Institutions.tsx','src/InsightsTeaser.tsx'],
  resources:['src/Resources.tsx','src/resources-content.ts','src/ResourceLinks.tsx','src/seo.ts'],
  guide:['src/resources-content.ts','src/Resources.tsx','src/seo.ts'],
  institutions:['src/InstitutionPage.tsx','src/InstitutionExperience.tsx','src/institutions-content.ts','src/institution-page.css','src/seo.ts'],
