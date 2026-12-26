@@ -1,7 +1,7 @@
 import {renderToString} from 'react-dom/server';
 import App from './App';
 import Resources from './Resources';
-import InsightsNotice from './InsightsNotice';
+import Insights from './Insights';
 import InstitutionPage from './InstitutionPage';
 import Journal from './Journal';
 import {siteRoutes,type SiteRoute} from './resources-content';
@@ -9,6 +9,5 @@ export {siteRoutes,updated,routeUpdated} from './resources-content';
 export {headMarkup,metadata} from './seo';
 import {copy,type Language} from './translations';
 export const render=(lang:Language)=>renderToString(<App lang={lang}/>);
-export const renderInsightsNotice=(lang:Language)=>renderToString(<InsightsNotice lang={lang}/>);
-export const renderRoute=(route:SiteRoute)=>renderToString(route.kind==='home'?<App lang={route.lang}/>:route.kind==='journal'?<Journal lang={route.lang} posts={[]}/>:route.kind==='institutions'?<InstitutionPage route={route}/>:<Resources route={route}/>);
+export const renderRoute=(route:SiteRoute)=>renderToString(route.kind==='home'?<App lang={route.lang}/>:route.kind==='journal'?<Journal lang={route.lang} posts={[]}/>:route.kind==='insights'?<Insights route={route}/>:route.kind==='institutions'?<InstitutionPage route={route}/>:<Resources route={route}/>);
 export const faq=(lang:Language)=>copy[lang].faq;

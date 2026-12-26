@@ -5,7 +5,7 @@ import {gitLastmod,readLastmodManifest,writeLastmodManifest,routeSources} from '
 import {journalArticleLines} from './llms-journal.mjs';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
- const {renderRoute,renderInsightsNotice,siteRoutes,headMarkup,routeUpdated}=await server.ssrLoadModule('/src/entry-server.tsx');
+ const {renderRoute,siteRoutes,headMarkup,routeUpdated}=await server.ssrLoadModule('/src/entry-server.tsx');
  const template=await readFile('dist/index.html','utf8');
  const assets=[...template.matchAll(/<script\b[^>]*type="module"[^>]*><\/script>|<link\b[^>]*rel="(?:stylesheet|modulepreload)"[^>]*>/g)].map(match=>match[0]).join('\n');
  if(!assets.includes('type="module"')||!assets.includes('rel="stylesheet"'))throw new Error('Build entry assets missing');
@@ -19,19 +19,8 @@ try{
  for(const route of siteRoutes){
   const directory='dist'+(route.path==='/'?'':route.path.replace(/\/$/,''));const markup=renderRoute(route);
   await mkdir(directory,{recursive:true});
-  await writeFile(directory+'/index.html',`<!doctype html><html lang="${route.lang}"><head>${headMarkup(route)}\n${assets}\n${pageAssets(route.kind==='home'?'src/App.tsx':route.kind==='journal'?'src/Journal.tsx':route.kind==='institutions'?'src/InstitutionPage.tsx':'src/Resources.tsx')}</head><body><div id="root">${markup}</div></body></html>`);
+  await writeFile(directory+'/index.html',`<!doctype html><html lang="${route.lang}"><head>${headMarkup(route)}\n${assets}\n${pageAssets(route.kind==='home'?'src/App.tsx':route.kind==='journal'?'src/Journal.tsx':route.kind==='insights'?'src/Insights.tsx':route.kind==='institutions'?'src/InstitutionPage.tsx':'src/Resources.tsx')}</head><body><div id="root">${markup}</div></body></html>`);
   console.log(`Prerendered ${route.path}: ${markup.length} characters`);
- }
- // Temporary destination for the navigation link, excluded from search and the sitemap until launch.
- for(const lang of ['es','en']){
-  const path=lang==='es'?'/es/insights/':'/insights/';
-  await mkdir('dist'+path,{recursive:true});
-  await writeFile('dist'+path+'index.html',`<!doctype html><html lang="${lang}"><head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="robots" content="noindex,follow"/><link rel="icon" href="/favicon.ico"/>
-<title>PerioVox Insights · ${lang==='es'?'Próximamente':'Coming soon'}</title>
-${assets}
-${pageAssets('src/InsightsNotice.tsx')}</head><body><div id="root">${renderInsightsNotice(lang)}</div></body></html>`);
  }
  const origin='https://periovox.ai';
  const dates=readLastmodManifest();

@@ -9,6 +9,7 @@ export const routeSources={
  home:['src/App.tsx','src/translations.ts','src/seo.ts','src/ChartScroll.tsx','src/ResourceLinks.tsx','src/Institutions.tsx','src/InsightsTeaser.tsx'],
  resources:['src/Resources.tsx','src/resources-content.ts','src/ResourceLinks.tsx','src/seo.ts'],
  guide:['src/resources-content.ts','src/Resources.tsx','src/seo.ts'],
+ insights:['src/Insights.tsx','src/insights-content.ts','src/insights.css','public/insights-demo.html','src/seo.ts'],
  institutions:['src/InstitutionPage.tsx','src/InstitutionExperience.tsx','src/institutions-content.ts','src/institution-page.css','src/seo.ts'],
  journal:['src/Journal.tsx','src/journal-model.ts','src/journal-seo.ts']
 };
