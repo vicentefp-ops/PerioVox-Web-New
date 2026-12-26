@@ -195,7 +195,7 @@ const experienceCopy={
   preview:'PERIODONTOGRAMA · DEMO WEB',prev:'Anterior',next:'Siguiente',repeat:'Volver al inicio',
   caseName:'Visita inicial',notation:'Nomenclatura dental',tooth:'Diente',mic:'Micrófono preparado',protocol:'Historia del paciente abierta',
   readings:'Sondaje vestibular',sites:['Distal','Central','Mesial'],surfaces:['Vestibular','Palatina'],
-  note:'Seis localizaciones en un diente. El paciente puede ver dónde se ha realizado el sondaje.',
+  note:'El informe compara el sangrado, la placa y la profundidad de sondaje en dos visitas.',
   initial:'Visita inicial',follow:'Reevaluación',comparison:'Dos visitas, un mismo diente.',
   illustration:'Datos de ejemplo. La demo no accede a historias clínicas.',
   stage:['Antes de empezar','Sondaje por voz','Con el paciente','Comparar visitas'],
@@ -206,7 +206,7 @@ const experienceCopy={
   preview:'PERIODONTAL CHART · WEB DEMO',prev:'Previous',next:'Next',repeat:'Back to start',
   caseName:'Initial visit',notation:'Tooth notation',tooth:'Tooth',mic:'Microphone ready',protocol:'Patient record open',
   readings:'Facial probing depths',sites:['Distal','Mid','Mesial'],surfaces:['Facial','Palatal'],
-  note:'Six sites on one tooth. The patient can see which areas were examined.',
+  note:'The report compares bleeding, plaque and probing depths across two visits.',
   initial:'Initial visit',follow:'Reassessment',comparison:'Two visits, the same tooth.',
   illustration:'Example data. This demo does not access patient records.',
   stage:['Before you start','Voice charting','With the patient','Compare visits'],
@@ -218,14 +218,34 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
  const tooth=notation==='FDI'?'16':'3';const Icon=icons[stage];
  const ref=useRef<HTMLDivElement>(null);const [auto,setAuto]=useState(true);const [visible,setVisible]=useState(false);const [tabVisible,setTabVisible]=useState(true);
  useEffect(()=>{const el=ref.current;if(!el)return;const sync=()=>setTabVisible(!document.hidden);sync();document.addEventListener('visibilitychange',sync);if(matchMedia('(prefers-reduced-motion: reduce)').matches)setAuto(false);let observer:IntersectionObserver|undefined;if('IntersectionObserver' in window){observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.25});observer.observe(el)}else setVisible(true);return()=>{observer?.disconnect();document.removeEventListener('visibilitychange',sync)}},[]);
+ const reportPath=es?'/es/demo-paciente/':'/patient-demo/';
+ useEffect(()=>{
+  const showQR=()=>{
+   if(window.location.hash==='#qr'){
+    setAuto(false);
+    setStage(2);
+   }
+  };
+  showQR();
+  window.addEventListener('hashchange',showQR);
+  return()=>window.removeEventListener('hashchange',showQR);
+ },[]);
  const running=auto&&!motionPaused&&visible&&tabVisible;
- useEffect(()=>{if(!running)return;const timer=window.setTimeout(()=>setStage(s=>(s+1)%4),11000);return()=>window.clearTimeout(timer)},[running,stage]);
+ useEffect(()=>{
+  if(!running)return;
+  const timer=window.setTimeout(()=>{
+   const next=(stage+1)%4;
+   if(next===2)setAuto(false); // Leave time to scan. Play or Next continues the tour.
+   setStage(next);
+  },11000);
+  return()=>window.clearTimeout(timer);
+ },[running,stage]);
  const choose=(s:number)=>{setAuto(false);setStage(s)};
  return <div ref={ref} className={'ip-experience'+(visible?' ip-motion-visible':'')+(running?' ip-experience-playing':'')}>
   <div className="ip-experience-top"><p>{t.hint}</p><div className="ip-experience-actions"><button type="button" className="ip-auto-control" aria-pressed={auto&&!motionPaused} onClick={()=>{if(motionPaused){onResumeMotion();setAuto(true)}else setAuto(!auto)}} aria-label={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')} title={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')}>{auto&&!motionPaused?<Pause size={17}/>:<Play size={17}/>}<span>{auto&&!motionPaused?(es?'En marcha':'Auto tour'):(es?'Automático':'Auto tour')}</span></button><span className="ip-experience-progress" aria-label={(stage+1)+' / 4'}><b>{String(stage+1).padStart(2,'0')}</b><span>/ 04</span></span></div></div>
-  <div className="ip-experience-steps" role="group" aria-label={t.label}>
+  <div className="ip-experience-steps" id="qr" role="group" aria-label={t.label}>
    {steps.map(([title],i)=><button type="button" key={title} aria-pressed={i===stage} aria-controls={'ip-stage-'+i} className={i<=stage?'ip-step-reached':''} onClick={()=>choose(i)}>
-    <CampusIcon name={stepIcons[i]}/><b>{title}</b>
+    <CampusIcon name={stepIcons[i]}/><b>{title}{i===2&&<span className="ip-qr-label"> QR</span>}</b>
    </button>)}
   </div>
   <div className="ip-experience-rail"><div style={{width:(stage+1)*25+'%'}}/><span key={stage+String(running)} className={running?'ip-auto-timer running':'ip-auto-timer'} style={{left:stage*25+'%'}}/></div>
@@ -242,6 +262,13 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
      <div className="ip-sim-check"><Mic size={17}/>{es?'“Tres, cuatro, tres”':'“Three, four, three”'}</div>
     </>}
     {stage===2&&<>
+     <a className="ip-qr-link" href={reportPath} target="_blank" rel="noopener noreferrer" onFocus={()=>setAuto(false)} onMouseEnter={()=>setAuto(false)}>
+      <img width="205" height="205" src={es?'/media/patient-demo-es.svg':'/media/patient-demo-en.svg'} alt={es?'Código QR del informe de ejemplo':'QR code for the sample report'}/>
+      <span><b>{es?'¿Cómo están mis encías?':'How healthy are my gums?'}</b>
+       {es?'Escanea el código o abre el informe para comparar dos visitas de un paciente ficticio.':'Scan the code or open the report to compare two visits for a fictional patient.'}
+       <span>{es?'Ver el informe del paciente':'View the patient report'} <ArrowRight size={16} aria-hidden="true"/></span>
+      </span>
+     </a>
      <table className="ip-patient-summary">
       <thead><tr><th scope="col">mm</th>{t.sites.map(site=><th key={site} scope="col">{site}</th>)}</tr></thead>
       <tbody>{t.surfaces.map((surface,i)=><tr key={surface}><th scope="row">{surface}</th>

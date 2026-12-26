@@ -292,6 +292,26 @@
       "permanent": true
     },
     {
+      "source": "/patient-demo",
+      "destination": "/patient-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/patient-demo/index.html",
+      "destination": "/patient-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/es/demo-paciente",
+      "destination": "/es/demo-paciente/",
+      "permanent": true
+    },
+    {
+      "source": "/es/demo-paciente/index.html",
+      "destination": "/es/demo-paciente/",
+      "permanent": true
+    },
+    {
       "source": "/institutions",
       "destination": "/institutions/",
       "permanent": true

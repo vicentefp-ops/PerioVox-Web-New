@@ -190,3 +190,26 @@
  .case-follow{stroke-width:2}
  .case-lab>p:not(.ip-demo-note){font-size:12px}
 }
+
+/* Keep the code square, including the white quiet zone at its edges. */
+#qr{scroll-margin-top:155px}
+.ip-qr-label{color:#006da5;white-space:nowrap}
+.ip-visit-preview-body{container-type:inline-size}
+.ip-qr-link{margin:12px 0;background:white;border:1px solid #d5e7f2;border-radius:16px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;text-decoration:none}
+.ip-qr-link img{width:min(205px,100%);height:auto;flex:none;display:block}
+.ip-qr-link>span{font-size:13px;line-height:1.55;color:#425f74}
+.ip-qr-link b{display:block;color:#0c3856;font-size:18px;line-height:1.26;letter-spacing:-.03em;margin-bottom:8px;font-weight:600}
+.ip-qr-link>span>span{display:inline-flex;align-items:center;gap:6px;color:#006cae;font-size:13px;font-weight:600;margin-top:12px}
+.ip-qr-link svg{flex:none}
+.ip-qr-link:hover>span>span{text-decoration:underline;text-underline-offset:3px}
+.ip-qr-link:focus-visible{outline:3px solid #0075b8;outline-offset:3px}
+@container(max-width:445px){
+ .ip-qr-link{flex-direction:column;text-align:center;padding:8px 10px 20px;gap:4px}
+ .ip-qr-link>span>span{justify-content:center}
+}
+@media(max-width:540px){
+ .ip-qr-link{flex-direction:column-reverse;padding:16px 10px 6px}
+ .ip-qr-link>span>span{padding:10px 14px;border-radius:24px;background:#006da5;color:#fff}
+ .ip-qr-link img{width:min(164px,100%)}
+ .ip-experience-steps button[aria-controls="ip-stage-2"]{gap:4px}
+}
