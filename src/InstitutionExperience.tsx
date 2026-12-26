@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,MessagesSquare,Building2,BookOpen,FlaskConical,Stethoscope,Repeat2,ChartLine} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,MessagesSquare,Building2,BookOpen,FlaskConical,Stethoscope,Repeat2,ChartLine,QrCode} from 'lucide-react';
 
 import CampusIcon, {type CampusMark} from './CampusIcon';
 
@@ -194,23 +194,21 @@ const experienceCopy={
   label:'Etapas de la visita',hint:'Selecciona una etapa o sigue el recorrido.',
   preview:'PERIODONTOGRAMA · DEMO WEB',prev:'Anterior',next:'Siguiente',repeat:'Volver al inicio',
   caseName:'Visita inicial',notation:'Nomenclatura dental',tooth:'Diente',mic:'Micrófono preparado',protocol:'Historia del paciente abierta',
-  readings:'Sondaje vestibular',sites:['Distal','Central','Mesial'],surfaces:['Vestibular','Palatina'],
-  note:'El informe compara el sangrado, la placa y la profundidad de sondaje en dos visitas.',
+  readings:'Sondaje vestibular',sites:['Distal','Central','Mesial'],
   initial:'Visita inicial',follow:'Reevaluación',comparison:'Dos visitas, un mismo diente.',
   illustration:'Datos de ejemplo. La demo no accede a historias clínicas.',
   stage:['Antes de empezar','Sondaje por voz','Con el paciente','Comparar visitas'],
-  status:['Inicio de la consulta','Sondaje vestibular','Resumen de la visita','Comparación de visitas'],show:'Cambiar nomenclatura'
+  status:['Inicio de la consulta','Sondaje vestibular','INFORME DEL PACIENTE','Comparación de visitas'],show:'Cambiar nomenclatura'
  },
  en:{
   label:'Visit stages',hint:'Choose a stage or follow the tour.',
   preview:'PERIODONTAL CHART · WEB DEMO',prev:'Previous',next:'Next',repeat:'Back to start',
   caseName:'Initial visit',notation:'Tooth notation',tooth:'Tooth',mic:'Microphone ready',protocol:'Patient record open',
-  readings:'Facial probing depths',sites:['Distal','Mid','Mesial'],surfaces:['Facial','Palatal'],
-  note:'The report compares bleeding, plaque and probing depths across two visits.',
+  readings:'Facial probing depths',sites:['Distal','Mid','Mesial'],
   initial:'Initial visit',follow:'Reassessment',comparison:'Two visits, the same tooth.',
   illustration:'Example data. This demo does not access patient records.',
   stage:['Before you start','Voice charting','With the patient','Compare visits'],
-  status:['Start of the visit','Facial probing depths','Visit summary','Visit comparison'],show:'Change notation'
+  status:['Start of the visit','Facial probing depths','PATIENT REPORT','Visit comparison'],show:'Change notation'
  }
 };
 export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{steps:string[][];es:boolean;motionPaused:boolean;onResumeMotion:()=>void}){
@@ -253,32 +251,30 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
    <div className="ip-experience-copy">{steps.map(([title,text],i)=><article id={'ip-stage-'+i} hidden={i!==stage} key={title}><h3>{t.stage[i]}</h3><p>{text}</p></article>)}
     <div className="ip-experience-controls"><button type="button" onClick={()=>choose(Math.max(0,stage-1))} disabled={stage===0}><ArrowLeft size={17}/>{t.prev}</button><button type="button" className="ip-next-step" onClick={()=>choose((stage+1)%4)}>{stage===3?t.repeat:t.next}<ArrowRight size={17}/></button></div>
    </div>
-   <div className="ip-visit-preview" key={stage}><div className="ip-visit-preview-header"><span><ChartLine size={17}/>{t.preview}</span><span className="ip-sim-dot"/></div><div className="ip-visit-preview-body">
-    <div className="ip-sim-title"><Icon size={26} strokeWidth={1.5}/><div><small>{stage===3&&follow?t.follow:t.caseName}</small><strong>{t.tooth} {tooth} · {notation}</strong></div></div>
+   <div className="ip-visit-preview" key={stage}>
+    <div className="ip-visit-preview-header">
+     <span>{stage===2?<><QrCode size={17}/>{t.status[stage]}</>:<><ChartLine size={17}/>{t.preview}</>}</span>
+     <span className="ip-sim-dot"/>
+    </div>
+    <div className="ip-visit-preview-body">
+    {stage!==2&&<div className="ip-sim-title"><Icon size={26} strokeWidth={1.5}/><div><small>{stage===3&&follow?t.follow:t.caseName}</small><strong>{t.tooth} {tooth} · {notation}</strong></div></div>}
     {stage===0&&<div className="ip-setup-preview"><span>{t.notation}</span><div className="ip-notation-controls" role="group" aria-label={t.show}>{(['FDI','ADA'] as const).map(n=><button type="button" key={n} onClick={()=>{setAuto(false);setNotation(n)}} aria-pressed={notation===n}>{n}</button>)}</div><div className="ip-sim-check"><Check size={17}/>{t.protocol}</div><div className="ip-sim-check"><Check size={17}/>{t.mic}</div></div>}
     {stage===1&&<>
      <p className="ip-sim-caption">{t.readings} · mm</p>
      <div className="ip-sim-values">{values.map((v,i)=><div key={i}><span>{t.sites[i]}</span><strong style={{animationDelay:i*.12+'s'}}>{v}</strong></div>)}</div>
      <div className="ip-sim-check"><Mic size={17}/>{es?'“Tres, cuatro, tres”':'“Three, four, three”'}</div>
     </>}
-    {stage===2&&<>
-     <a className="ip-qr-link" href={reportPath} target="_blank" rel="noopener noreferrer" onFocus={()=>setAuto(false)} onMouseEnter={()=>setAuto(false)}>
+    {stage===2&&<a className="ip-qr-link" href={reportPath} target="_blank" rel="noopener noreferrer" onFocus={()=>setAuto(false)} onMouseEnter={()=>setAuto(false)}>
       <img width="205" height="205" src={es?'/media/patient-demo-es.svg':'/media/patient-demo-en.svg'} alt={es?'Código QR del informe de ejemplo':'QR code for the sample report'}/>
       <span><b>{es?'¿Cómo están mis encías?':'How healthy are my gums?'}</b>
        {es?'Escanea el código o abre el informe para comparar dos visitas de un paciente ficticio.':'Scan the code or open the report to compare two visits for a fictional patient.'}
        <span>{es?'Ver el informe del paciente':'View the patient report'} <ArrowRight size={16} aria-hidden="true"/></span>
       </span>
-     </a>
-     <table className="ip-patient-summary">
-      <thead><tr><th scope="col">mm</th>{t.sites.map(site=><th key={site} scope="col">{site}</th>)}</tr></thead>
-      <tbody>{t.surfaces.map((surface,i)=><tr key={surface}><th scope="row">{surface}</th>
-       {sampleExam[0].depths.slice(i*3,i*3+3).map((v,j)=><td key={j} style={{animationDelay:(3*i+j)*.09+'s'}}>{v}</td>)}
-      </tr>)}</tbody>
-     </table>
-     <div className="ip-sim-note"><MessagesSquare size={19}/><span>{t.note}</span></div>
-    </>}
+    </a>}
     {stage===3&&<><p className="ip-sim-caption">{t.comparison}</p><div className="ip-notation-controls" role="group" aria-label={t.comparison}><button type="button" onClick={()=>{setAuto(false);setFollow(false)}} aria-pressed={!follow}>{t.initial}</button><button type="button" onClick={()=>{setAuto(false);setFollow(true)}} aria-pressed={follow}>{t.follow}</button></div><div className="ip-visit-bars">{(follow?followUp[0].slice(0,3):values).map((v,i)=><div key={i}><strong>{v} <small>mm</small></strong><div><i style={{height:(v/5*100)+'%'}}/></div><span>{t.sites[i]}</span></div>)}</div></>}
-   </div><div className="ip-visit-preview-footer"><span><Check size={14}/>{t.status[stage]}</span><FileSpreadsheet size={16}/></div></div>
+    </div>
+    {stage!==2&&<div className="ip-visit-preview-footer"><span><Check size={14}/>{t.status[stage]}</span><FileSpreadsheet size={16}/></div>}
+   </div>
   </div>
   <p className="ip-visit-preview-disclaimer">{t.illustration}</p>
  </div>
