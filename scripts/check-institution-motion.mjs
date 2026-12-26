@@ -61,7 +61,12 @@ try{
   assert.deepEqual([...insights.querySelectorAll('.language-switch a')].map(a=>a.pathname),['/es/insights/','/insights/']);
   assert(insights.querySelector('.menu-button[aria-controls="mobile-nav"]'));
   assert(insights.querySelector('.ix-launch'));
-  const request=insights.querySelector('#contact details');
+  assert.equal(extractFooter(insightsPage)?.length,1);
+  assert.deepEqual(extractFooter(insightsPage),extractFooter(home),'Insights footer must match the home page in '+lang);
+  assert.equal(insights.querySelectorAll('#contact').length,1);
+  assert(insights.querySelector('footer #contact'));
+  assert(insights.querySelector('a.whatsapp'));
+  const request=insights.querySelector('#presentation details');
   request.querySelector('summary').click();
   assert(request.open);
   assert(request.querySelector('a[href^="https://wa.me/"]'));

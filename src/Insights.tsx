@@ -1,12 +1,12 @@
 import {useEffect,useRef,useState} from 'react';
 import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,X,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
-import {copy,type Language} from './translations';
+import type {Language} from './translations';
 import {PageHeader} from './SiteNavigation';
 import {insightsCopy} from './insights-content';
 import type {SiteRoute} from './resources-content';
 import {pageSchema} from './seo';
 import CookieConsent from './CookieConsent';
-import {ResourceFooterLinks,NovikNexusCredit} from './ResourceLinks';
+import SiteFooter from './SiteFooter';
 import './resources.css';
 import './insights.css';
 
@@ -313,8 +313,8 @@ function Demo({lang,close}:Local & {close:()=>void}){
 }
 
 export default function Insights({route}:{route:SiteRoute}){
- const {lang}=route,en=lang==='en',t=insightsCopy[lang],c=copy[lang],home=en?'/':'/es/';
- const [demo,showDemo]=useState(false),[settings,open]=useState(false);
+ const {lang}=route,en=lang==='en',t=insightsCopy[lang];
+ const [demo,showDemo]=useState(false),[cookieSettings,setCookieSettings]=useState(false);
  useEffect(()=>{
   const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('ix-seen');observer?.unobserve(e.target)}
@@ -360,12 +360,13 @@ export default function Insights({route}:{route:SiteRoute}){
  <Organisation lang={lang}/>
  <section data-reveal="" id="faq" className="ix-faq ix-wrap ix-section"><div><small>{en?'Questions':'Preguntas frecuentes'}</small><h2>{en?'Insights in practice':'Insights en la práctica'}</h2></div>
  <div>{t.faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></section>
- <section className="ix-close" id="contact"><div className="ix-wrap"><div><small>PerioVox Insights</small><h2>{en?'A private presentation for your group':'Una presentación privada para tu grupo'}</h2><p>{en?'We can review your group structure, the indicators you use and the data available in each clinic.':'Podemos revisar contigo cómo se organiza tu red, qué indicadores utilizáis y qué datos tiene disponibles cada centro.'}</p></div>
+ <section className="ix-close" id="presentation"><div className="ix-wrap"><div><small>PerioVox Insights</small><h2>{en?'A private presentation for your group':'Una presentación privada para tu grupo'}</h2><p>{en?'We can review your group structure, the indicators you use and the data available in each clinic.':'Podemos revisar contigo cómo se organiza tu red, qué indicadores utilizáis y qué datos tiene disponibles cada centro.'}</p>
+ <p className="ix-product-note">{en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></div>
  <PresentationRequest lang={lang} key={lang}/></div></section>
  </main>
  {demo&&<Demo lang={lang} close={()=>showDemo(false)}/>}
- <footer className="footer resource-footer ix-wrap"><ResourceFooterLinks lang={lang}/><div className="resource-footer-bottom"><a href={home}>PerioVox</a><a href="mailto:info@periovox.ai">info@periovox.ai</a><a href={'/privacy-notice.html#'+lang}>{c.privacy}</a><button onClick={()=>open(true)}>{c.cookieSettings}</button></div><NovikNexusCredit lang={lang}/><p className="disclaimer">© 2026 PerioVox · Novik Nexus · {en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></footer>
  </div>
- <CookieConsent lang={lang} settingsOpen={settings} closeSettings={()=>open(false)}/>
+ <SiteFooter lang={lang} onCookieSettings={()=>setCookieSettings(true)}/>
+ <CookieConsent lang={lang} settingsOpen={cookieSettings} closeSettings={()=>setCookieSettings(false)}/>
  </div>
 }
