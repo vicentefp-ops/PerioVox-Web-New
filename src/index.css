@@ -295,3 +295,10 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 }
 
 .csv-stack .csv-visual { z-index: 1; }
+
+.button.button-discover {gap:30px;font-size:14px;padding:17px 25px;background:#072b49;line-height:1.6;margin-top:30px;max-width:100%;text-align:center;text-wrap:balance}
+.button.button-discover:hover {background:#005e97}
+.button-discover svg {flex-shrink:0}
+@media(max-width:780px){
+  .button.button-discover {padding:14px 18px;font-size:13px;gap:17px;margin-top:24px;min-height:48px}
+}

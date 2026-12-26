@@ -116,7 +116,7 @@ export default function InsightsTeaser({lang}:{lang:Language}){
       <h2 id="insights-title">{copy.title[0]} <span>{copy.title[1]}</span></h2>
       <p>{copy.intro} <strong>{copy.question}</strong></p>
       <p>{copy.detail}</p>
-      <a className="button" href={lang==='es'?'/es/insights/':'/insights/'}>
+      <a className="button button-discover" href={lang==='es'?'/es/insights/':'/insights/'}>
         {copy.link}<ArrowUpRight size={20} aria-hidden="true"/>
       </a>
     </div>
