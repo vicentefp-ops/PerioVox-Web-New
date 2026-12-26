@@ -37,11 +37,20 @@ try{
    assert(Number.isInteger(point.follow)&&point.follow>=0&&point.follow<=6);
   }
  }
- const {renderRoute,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
+ const {renderRoute,renderInsightsNotice,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
  const extractFooter=markup=>markup.match(/<footer\b[\s\S]*?<\/footer>/g);
  for(const lang of ['es','en']){
   const page=kind=>renderRoute(siteRoutes.find(route=>route.lang===lang&&route.kind===kind));
   const home=page('home'),institution=page('institutions');
+  const prefix=lang==='es'?'/es/':'/';
+  const institutions=lang==='es'?'/es/instituciones/':'/institutions/';
+  for(const [html,base] of [[home,''],[institution,prefix],[renderInsightsNotice(lang),prefix]]){
+   const menu=html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+   assert(menu,'Missing site navigation');
+   const links=Array.from(menu.matchAll(/<a href="([^"]+)"/g),match=>match[1]);
+   assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
+  }
+  for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
   assert.equal(extractFooter(institution)?.length,1);
   assert.deepEqual(extractFooter(institution),extractFooter(home),'Footer must match home page in '+lang);
   assert(institution.includes('class="whatsapp"'));

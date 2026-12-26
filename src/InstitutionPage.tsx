@@ -1,9 +1,9 @@
 import {useState,type ReactNode} from 'react';
 import {VoiceCaptureDemo,InstitutionWorkflow,RoleVisual,useInstitutionMotion,AnimatedStat,VisitComparison} from './InstitutionExperience';
-import {ArrowDown,ArrowRight,ArrowUpRight,Check,ChevronDown,Plus,Menu,X,Pause,Play} from 'lucide-react';
+import {ArrowDown,ArrowUpRight,Check,ChevronDown,Plus,Pause,Play} from 'lucide-react';
 import CampusIcon from './CampusIcon';
 import type {SiteRoute} from './resources-content';
-import {copy} from './translations';
+import {PageHeader} from './SiteNavigation';
 import {institutionsContent as content} from './institutions-content';
 import {pageSchema} from './seo';
 import SiteFooter from './SiteFooter';
@@ -29,19 +29,14 @@ function VoiceRibbon(){
 function Label({children}:{children:ReactNode}){return <p className="eyebrow"><span/>{children}</p>}
 function Heading({lines}:{lines:string[]}){return <h2>{lines[0]}<br/><span>{lines[1]}</span></h2>}
 export default function InstitutionPage({route}:{route:SiteRoute}){
- const {lang}=route;const t=content[lang];const c=copy[lang];const es=lang==='es';
- const home=es?'/es/':'/';const mail='mailto:info@periovox.ai?subject='+encodeURIComponent(es?'PerioVox · Acceso institucional':'PerioVox · Institutional access');
- const [role,setRole]=useState(0);const [cookieSettings,setCookieSettings]=useState(false);const [menu,setMenu]=useState(false);
+ const {lang}=route;const t=content[lang];const es=lang==='es';
+ const mail='mailto:info@periovox.ai?subject='+encodeURIComponent(es?'PerioVox · Acceso institucional':'PerioVox · Institutional access');
+ const [role,setRole]=useState(0);const [cookieSettings,setCookieSettings]=useState(false);
  const sections=['audience','workflow','research','implementation'];const {activeSection,motionPaused,setMotionPaused}=useInstitutionMotion();
  return <div id="top" className={"institution-page resource-page"+(motionPaused?" ip-motion-paused":"")}>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(pageSchema(route)).replace(/</g,'\\u003c')}}/>
   <a className="skip-link" href="#main">{es?'Saltar al contenido':'Skip to content'}</a>
-  <header className="site-header light resource-header institution-header"><div className="header-inner">
-   <a className="brand" href={home} aria-label="PerioVox"><img src="/media/logo-periovox-transparent.svg" width="598" height="184" alt="PerioVox"/></a>
-   <nav className="resource-header-nav" aria-label={c.menu}><a href={home+'#how'}>{c.nav[0]}</a><a href={home+'#platform'}>{c.nav[1]}</a><a href={route.path} aria-current="page">{t.nav}</a><a href={es?'/es/journal/':'/journal/'}>Journal</a></nav>
-   <div className="header-actions"><div className="language-switch"><a href={es?route.path:route.alternate} lang="es" hrefLang="es" aria-current={es?'page':undefined}>ES</a><i>/</i><a href={es?route.alternate:route.path} lang="en" hrefLang="en" aria-current={!es?'page':undefined}>EN</a></div><a className="login" href="https://app.periovox.ai/">{c.login}<ArrowUpRight size={15}/></a><button type="button" className="institution-menu menu-button" onClick={()=>setMenu(!menu)} aria-label={c.menu} aria-expanded={menu} aria-controls="institution-mobile-nav">{menu?<X/>:<Menu/>}</button></div></div>
-   {menu&&<nav id="institution-mobile-nav" className="institution-mobile-nav" aria-label={c.menu}><a href={home}>{t.home}<ArrowUpRight size={16}/></a>{t.sections.map((s,i)=><a href={'#'+sections[i]} key={s} onClick={()=>setMenu(false)}>{s}<ArrowRight size={16}/></a>)}<a href={mail}>{t.contact}<ArrowUpRight size={16}/></a></nav>}
-  </header>
+  <PageHeader page={route}/>
   <main id="main">
    <section className="campus-hero" aria-labelledby="institution-title">
     <div className="campus-opening">

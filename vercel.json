@@ -310,6 +310,26 @@
       "source": "/es/instituciones/index.html",
       "destination": "/es/instituciones/",
       "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/index.html",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/es/insights",
+      "destination": "/es/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/es/insights/index.html",
+      "destination": "/es/insights/",
+      "permanent": true
     }
   ],
   "rewrites": [
