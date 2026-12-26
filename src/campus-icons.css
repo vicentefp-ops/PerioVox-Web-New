@@ -35,6 +35,16 @@
  .ip-stat-animated>span{font-size:clamp(11px,3vw,12px);max-width:18ch}
 }
 
+/* Keep the university terms together alongside the price. */
+.ip-stat-animated:nth-child(4)>span{white-space:pre-line;text-wrap:wrap;max-width:none;line-height:1.35}
+.ip-stat-animated:nth-child(4)>span::first-line{color:#006fae;font-weight:600}
+@media(min-width:1151px){
+ .ip-stats{grid-template-columns: .9fr 1fr 1fr 1.1fr}
+}
+@media(max-width:680px){
+ .ip-stat-animated:nth-child(4)>span{font-size:clamp(10.5px,3vw,12px)}
+}
+
 /* Role chooser and expandable clinical detail */
 .ip-heading-wide{display:block}
 .ip-role-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #cfe0eb}

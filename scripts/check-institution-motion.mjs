@@ -58,10 +58,10 @@ try{
   const stats=Array.from(band.children,cell=>[cell.querySelector('svg')?.dataset.mark,cell.querySelector('strong')?.textContent,cell.querySelector(':scope > span')?.textContent]);
   assert.deepEqual(stats,lang==='es'?[
    ['database','1','sola base de datos'],['users','∞','número de usuarios ilimitado'],
-   ['languages','99','idiomas de dictado'],['access','0 €','acceso institucional']
+   ['languages','99','idiomas de dictado'],['access','0 €','Universidades\nInscripción y acceso\ngratis para siempre']
   ]:[
    ['database','1','shared database'],['users','∞','unlimited users'],
-   ['languages','99','dictation languages'],['access','$0','institutional access']
+   ['languages','99','dictation languages'],['access','$0','Universities\nFree registration\nand access forever']
   ]);
   assert.equal(extractFooter(institution)?.length,1);
   assert.deepEqual(extractFooter(institution),extractFooter(home),'Footer must match home page in '+lang);
