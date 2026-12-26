@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createServer} from 'vite';
+import {JSDOM} from 'jsdom';
 const server=await createServer({server:{middlewareMode:true,hmr:false,ws:false},appType:'custom'});
 try{
  const {getVoiceDemoFrame,getProbeTrace,getVisitSeries}=await server.ssrLoadModule('/src/InstitutionExperience.tsx');
@@ -51,6 +52,17 @@ try{
    assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
+  const doc=new JSDOM(institution).window.document;
+  const band=doc.querySelector('.campus-hero + .ip-stats');
+  assert(band&&band.nextElementSibling?.matches('.ip-section-nav'),'Missing institutional statistics before navigation');
+  const stats=Array.from(band.children,cell=>[cell.querySelector('svg')?.dataset.mark,cell.querySelector('strong')?.textContent,cell.querySelector(':scope > span')?.textContent]);
+  assert.deepEqual(stats,lang==='es'?[
+   ['database','1','sola base de datos'],['users','∞','número de usuarios ilimitado'],
+   ['languages','99','idiomas de dictado'],['access','0 €','acceso institucional']
+  ]:[
+   ['database','1','shared database'],['users','∞','unlimited users'],
+   ['languages','99','dictation languages'],['access','$0','institutional access']
+  ]);
   assert.equal(extractFooter(institution)?.length,1);
   assert.deepEqual(extractFooter(institution),extractFooter(home),'Footer must match home page in '+lang);
   assert(institution.includes('class="whatsapp"'));

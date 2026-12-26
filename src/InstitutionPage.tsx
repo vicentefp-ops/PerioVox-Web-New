@@ -13,7 +13,7 @@ import './institution-page.css';
 import './campus-hero.css';
 import './campus-icons.css';
 
-const statIcons=['sites','languages','access'] as const;
+const statIcons=['database','users','languages','access'] as const;
 const audienceIcons=['student','teaching','campus','science'] as const;
 const researchIcons=['chart','calendar','project'] as const;
 const rolloutIcons=['plan','settings','clinic','expand'] as const;

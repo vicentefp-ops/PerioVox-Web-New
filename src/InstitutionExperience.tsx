@@ -294,7 +294,7 @@ export function AnimatedStat({icon,value,label,motionPaused}:{icon:CampusMark;va
  const ref=useRef<HTMLDivElement>(null);const [shown,setShown]=useState(value);
  const done=useRef(false);
  useEffect(()=>{
-  if(motionPaused||done.current||!/^\d+$/.test(value))return;const el=ref.current;
+  if(motionPaused||done.current||!/^\d+$/.test(value)||Number(value)<2)return;const el=ref.current;
   if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let raf=0;let observer:IntersectionObserver|undefined;
   const start=()=>{if(done.current)return;observer?.disconnect();const end=Number(value);const began=performance.now();setShown('0');
@@ -303,7 +303,7 @@ export function AnimatedStat({icon,value,label,motionPaused}:{icon:CampusMark;va
   return()=>{observer?.disconnect();if(raf)cancelAnimationFrame(raf)};
  },[value,motionPaused]);
  useEffect(()=>{if(motionPaused){setShown(value);done.current=true}},[motionPaused,value]);
- return <div ref={ref} className="ip-stat-animated"><CampusIcon name={icon}/><strong aria-label={value}><span aria-hidden="true">{shown}</span></strong><span>{label}</span></div>
+ return <div ref={ref} className="ip-stat-animated"><CampusIcon name={icon}/><strong aria-hidden={value==='∞'||undefined} aria-label={value}><span aria-hidden="true">{shown}</span></strong><span>{label}</span></div>
 }
 
 // Follow-up measurements for the same six fictional teeth as the dictation.
