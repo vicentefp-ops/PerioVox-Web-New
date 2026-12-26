@@ -1,7 +1,10 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,MessagesSquare,Building2,BookOpen,FlaskConical,Stethoscope,Activity,Repeat2,Database,ChartLine} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,ClipboardCheck,Mic,Pause,Play,Users,ChartNoAxesCombined,GraduationCap,FileSpreadsheet,MessagesSquare,Building2,BookOpen,FlaskConical,Stethoscope,Repeat2,ChartLine} from 'lucide-react';
+
+import CampusIcon, {type CampusMark} from './CampusIcon';
 
 const icons=[ClipboardCheck,Mic,Users,ChartNoAxesCombined];
+const stepIcons=['record','mic','explain','chart'] as const;
 const sectionIds=['audience','workflow','research','implementation'];
 
 export function useInstitutionMotion(){
@@ -23,7 +26,7 @@ export function useInstitutionMotion(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const syncMotion=()=>{setMotionPaused(reduce.matches)};syncMotion();reduce.addEventListener('change',syncMotion);
   const syncTab=()=>root.classList.toggle('ip-tab-hidden',document.hidden);syncTab();document.addEventListener('visibilitychange',syncTab);
-  const motionTargets=Array.from(root.querySelectorAll<HTMLElement>('.campus-hero,.ip-role-visual,.ip-experience,.ip-research-grid,.ip-live-path,.ip-implementation-grid,.ip-university,.ip-final'));
+  const motionTargets=Array.from(root.querySelectorAll<HTMLElement>('.campus-hero,.ip-stats,.ip-role-tabs,.ip-role-visual,.ip-research-grid,.ip-implementation-grid,.ip-security,.ip-university,.ip-final'));
   const ambientObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('ip-motion-visible',entry.isIntersecting)),{threshold:.08}):undefined;
   motionTargets.forEach(el=>{if(ambientObserver)ambientObserver.observe(el);else el.classList.add('ip-motion-visible')});
   const revealItems=Array.from(root.querySelectorAll<HTMLElement>('.ip-section-heading,.ip-role-tabs,.ip-research-grid article,.ip-demo,.ip-implementation-grid article,.ip-security,.ip-university-grid,.ip-faq,.ip-final .section-wrap'));
@@ -188,27 +191,25 @@ export function VoiceCaptureDemo({es,motionPaused,onResumeMotion}:{es:boolean;mo
 
 const experienceCopy={
  es:{
-  label:'La visita, paso a paso',hint:'Elige una etapa o deja que el recorrido avance solo.',
+  label:'Etapas de la visita',hint:'Selecciona una etapa o sigue el recorrido.',
   preview:'PERIODONTOGRAMA · DEMO WEB',prev:'Anterior',next:'Siguiente',repeat:'Volver al inicio',
   caseName:'Visita inicial',notation:'Nomenclatura dental',tooth:'Diente',mic:'Micrófono preparado',protocol:'Historia del paciente abierta',
   readings:'Sondaje vestibular',sites:['Distal','Central','Mesial'],surfaces:['Vestibular','Palatina'],
   note:'Seis localizaciones en un diente. El paciente puede ver dónde se ha realizado el sondaje.',
   initial:'Visita inicial',follow:'Reevaluación',comparison:'Dos visitas, un mismo diente.',
-  illustration:'La demo utiliza cifras de ejemplo y funciona sin conexión a la base de datos de pacientes.',
-  descriptions:['Historia del paciente','Registro por voz','Con el paciente','Reevaluación'],
-  stage:['Consultar los antecedentes','Explorar y dictar','Compartir el periodontograma','Ver qué ha cambiado'],
+  illustration:'Datos de ejemplo. La demo no accede a historias clínicas.',
+  stage:['Antes de empezar','Sondaje por voz','Con el paciente','Comparar visitas'],
   status:['Inicio de la consulta','Sondaje vestibular','Resumen de la visita','Comparación de visitas'],show:'Cambiar nomenclatura'
  },
  en:{
-  label:'The visit, step by step',hint:'Choose a stage or let the tour play automatically.',
+  label:'Visit stages',hint:'Choose a stage or follow the tour.',
   preview:'PERIODONTAL CHART · WEB DEMO',prev:'Previous',next:'Next',repeat:'Back to start',
   caseName:'Initial visit',notation:'Tooth notation',tooth:'Tooth',mic:'Microphone ready',protocol:'Patient record open',
   readings:'Facial probing depths',sites:['Distal','Mid','Mesial'],surfaces:['Facial','Palatal'],
   note:'Six sites on one tooth. The patient can see which areas were examined.',
   initial:'Initial visit',follow:'Reassessment',comparison:'Two visits, the same tooth.',
-  illustration:'This web demo uses example values and has no connection to the patient database.',
-  descriptions:['Patient record','Voice charting','With the patient','Reassessment'],
-  stage:['See the patient’s history','Examine and dictate','Share the chart','See what has changed'],
+  illustration:'Example data. This demo does not access patient records.',
+  stage:['Before you start','Voice charting','With the patient','Compare visits'],
   status:['Start of the visit','Facial probing depths','Visit summary','Visit comparison'],show:'Change notation'
  }
 };
@@ -220,14 +221,16 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
  const running=auto&&!motionPaused&&visible&&tabVisible;
  useEffect(()=>{if(!running)return;const timer=window.setTimeout(()=>setStage(s=>(s+1)%4),11000);return()=>window.clearTimeout(timer)},[running,stage]);
  const choose=(s:number)=>{setAuto(false);setStage(s)};
- return <div ref={ref} className={'ip-experience'+(running?' ip-experience-playing':'')}>
-  <div className="ip-experience-top"><div><h3>{t.label}</h3><p>{t.hint}</p></div><div className="ip-experience-actions"><button type="button" className="ip-auto-control" aria-pressed={auto&&!motionPaused} onClick={()=>{if(motionPaused){onResumeMotion();setAuto(true)}else setAuto(!auto)}} aria-label={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')} title={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')}>{auto&&!motionPaused?<Pause size={17}/>:<Play size={17}/>}<span>{auto&&!motionPaused?(es?'En marcha':'Auto tour'):(es?'Automático':'Auto tour')}</span></button><span className="ip-experience-progress" aria-label={(stage+1)+' / 4'}><b>{String(stage+1).padStart(2,'0')}</b><span>/ 04</span></span></div></div>
+ return <div ref={ref} className={'ip-experience'+(visible?' ip-motion-visible':'')+(running?' ip-experience-playing':'')}>
+  <div className="ip-experience-top"><p>{t.hint}</p><div className="ip-experience-actions"><button type="button" className="ip-auto-control" aria-pressed={auto&&!motionPaused} onClick={()=>{if(motionPaused){onResumeMotion();setAuto(true)}else setAuto(!auto)}} aria-label={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')} title={auto&&!motionPaused?(es?'Pausar recorrido automático':'Pause automatic tour'):(es?'Reproducir recorrido automático':'Play automatic tour')}>{auto&&!motionPaused?<Pause size={17}/>:<Play size={17}/>}<span>{auto&&!motionPaused?(es?'En marcha':'Auto tour'):(es?'Automático':'Auto tour')}</span></button><span className="ip-experience-progress" aria-label={(stage+1)+' / 4'}><b>{String(stage+1).padStart(2,'0')}</b><span>/ 04</span></span></div></div>
   <div className="ip-experience-steps" role="group" aria-label={t.label}>
-   {steps.map(([title],i)=>{const StepIcon=icons[i];return <button type="button" key={title} aria-pressed={i===stage} aria-controls={'ip-stage-'+i} className={i<=stage?'ip-step-reached':''} onClick={()=>choose(i)}><span className="ip-experience-icon"><StepIcon size={22} strokeWidth={1.7}/></span><span><b>{title}</b><small>{t.descriptions[i]}</small></span><span className="ip-experience-step-no">{String(i+1).padStart(2,'0')}</span></button>})}
+   {steps.map(([title],i)=><button type="button" key={title} aria-pressed={i===stage} aria-controls={'ip-stage-'+i} className={i<=stage?'ip-step-reached':''} onClick={()=>choose(i)}>
+    <CampusIcon name={stepIcons[i]}/><b>{title}</b>
+   </button>)}
   </div>
   <div className="ip-experience-rail"><div style={{width:(stage+1)*25+'%'}}/><span key={stage+String(running)} className={running?'ip-auto-timer running':'ip-auto-timer'} style={{left:stage*25+'%'}}/></div>
   <div className="ip-experience-body">
-   <div className="ip-experience-copy">{steps.map(([title,text],i)=><article id={'ip-stage-'+i} hidden={i!==stage} key={title}><span className="ip-experience-kicker">{String(i+1).padStart(2,'0')} — {t.descriptions[i]}</span><h3>{t.stage[i]}</h3><p>{text}</p></article>)}
+   <div className="ip-experience-copy">{steps.map(([title,text],i)=><article id={'ip-stage-'+i} hidden={i!==stage} key={title}><h3>{t.stage[i]}</h3><p>{text}</p></article>)}
     <div className="ip-experience-controls"><button type="button" onClick={()=>choose(Math.max(0,stage-1))} disabled={stage===0}><ArrowLeft size={17}/>{t.prev}</button><button type="button" className="ip-next-step" onClick={()=>choose((stage+1)%4)}>{stage===3?t.repeat:t.next}<ArrowRight size={17}/></button></div>
    </div>
    <div className="ip-visit-preview" key={stage}><div className="ip-visit-preview-header"><span><ChartLine size={17}/>{t.preview}</span><span className="ip-sim-dot"/></div><div className="ip-visit-preview-body">
@@ -256,14 +259,14 @@ export function InstitutionWorkflow({steps,es,motionPaused,onResumeMotion}:{step
 
 const roleVisualCopy={
  es:{
-  note:'Vista ilustrativa de la web',heading:['Consulta periodontal','Sesión clínica','Un entorno institucional','Del registro al análisis'],
+  note:'Ejemplo ilustrativo',heading:['Consulta periodontal','Sesión clínica','Un entorno institucional','Del registro al análisis'],
   student:['Diente 16 · vestibular','Profundidad de sondaje','Visita inicial'],
   faculty:['Historia y hallazgos iniciales','Tratamiento realizado','Evolución en la reevaluación','¿Cómo planteamos la próxima visita?'],
   org:['Institución','Grado','Posgrado','Clínica universitaria'],
   research:['Datos estructurados','Visita','Distal','Central','Mesial','Inicial','Reevaluación','Exportación CSV']
  },
  en:{
-  note:'Illustration for this website',heading:['Periodontal appointment','Case conference','One institutional workspace','From charting to analysis'],
+  note:'Illustrative example',heading:['Periodontal appointment','Case conference','One institutional workspace','From charting to analysis'],
   student:['Tooth 16 · facial','Probing depths','First visit'],
   faculty:['History and initial findings','Treatment provided','Changes at reassessment','How should we plan the next visit?'],
   org:['Institution','Undergraduate','Postgraduate','University clinic'],
@@ -287,7 +290,7 @@ export function RoleVisual({role,es}:{role:number;es:boolean}){
  </div>
 }
 
-export function AnimatedStat({value,label,motionPaused}:{value:string;label:string;motionPaused:boolean}){
+export function AnimatedStat({icon,value,label,motionPaused}:{icon:CampusMark;value:string;label:string;motionPaused:boolean}){
  const ref=useRef<HTMLDivElement>(null);const [shown,setShown]=useState(value);
  const done=useRef(false);
  useEffect(()=>{
@@ -300,15 +303,7 @@ export function AnimatedStat({value,label,motionPaused}:{value:string;label:stri
   return()=>{observer?.disconnect();if(raf)cancelAnimationFrame(raf)};
  },[value,motionPaused]);
  useEffect(()=>{if(motionPaused){setShown(value);done.current=true}},[motionPaused,value]);
- return <div ref={ref} className="ip-stat-animated"><strong aria-label={value}><span aria-hidden="true">{shown}</span></strong><span>{label}</span></div>
-}
-
-export function ResearchPipeline({es}:{es:boolean}){
- const items=es?[['Registro clínico','Mediciones por localización'],['Datos estructurados','Variables y visitas'],['Análisis','Preguntas de investigación']]:[['Clinical records','Site-level measurements'],['Structured data','Variables and visits'],['Analysis','Research questions']];
- const icons=[Activity,Database,ChartLine];
- return <div className="ip-live-path" aria-label={es?'Del registro a la investigación':'From charting to research'}>
-  {items.map(([title,desc],i)=>{const Icon=icons[i];return <div className="ip-path-group" key={title}><div className="ip-path-node" style={{animationDelay:`${i*1.1}s`}}><span className="ip-path-icon"><Icon size={25} strokeWidth={1.6}/></span><div><h3>{title}</h3><p>{desc}</p></div></div>{i<items.length-1&&<div className="ip-path-connector" aria-hidden="true"><i/><span className="ip-data-traveller" style={{animationDelay:`${i*1.15}s`}}/><ArrowRight size={17}/></div>}</div>})}
- </div>
+ return <div ref={ref} className="ip-stat-animated"><CampusIcon name={icon}/><strong aria-label={value}><span aria-hidden="true">{shown}</span></strong><span>{label}</span></div>
 }
 
 // Follow-up measurements for the same six fictional teeth as the dictation.
@@ -376,7 +371,7 @@ export function VisitComparison({es}:{es:boolean}){
     aria-label={es?'Explorar los puntos de sondaje':'Explore probing sites'}
     aria-valuetext={location+', '+sides[Number(palatal)]+', '+initial+' mm → '+follow+' mm'}/>
   </div>
-  <p>{es?'Desliza el marcador para comparar los 36 puntos de sondaje de la demostración. Cambia de cara para ver los otros tres puntos de cada diente.':'Drag the marker to compare the 36 probing sites in the demo. Switch surfaces to see the other three sites on each tooth.'}</p>
-  <p className="ip-demo-note">{es?'Gráfica ilustrativa de la web con datos de ejemplo.':'Website illustration using example values.'}</p>
+  <p>{es?'Desliza el marcador o elige un diente para comparar visitas.':'Drag the marker or select a tooth to compare visits.'}</p>
+  <p className="ip-demo-note">{es?'Datos de ejemplo.':'Example data.'}</p>
  </div>
 }

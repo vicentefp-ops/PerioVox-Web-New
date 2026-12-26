@@ -1,6 +1,7 @@
 import {useState,type ReactNode} from 'react';
-import {VoiceCaptureDemo,InstitutionWorkflow,RoleVisual,useInstitutionMotion,AnimatedStat,ResearchPipeline,VisitComparison} from './InstitutionExperience';
-import {ArrowDown,ArrowRight,ArrowUpRight,BookOpen,Building2,Check,GraduationCap,Plus,ShieldCheck,FlaskConical,Users,FileSpreadsheet,ChartLine,Menu,X,Pause,Play} from 'lucide-react';
+import {VoiceCaptureDemo,InstitutionWorkflow,RoleVisual,useInstitutionMotion,AnimatedStat,VisitComparison} from './InstitutionExperience';
+import {ArrowDown,ArrowRight,ArrowUpRight,Check,ChevronDown,Plus,Menu,X,Pause,Play} from 'lucide-react';
+import CampusIcon from './CampusIcon';
 import type {SiteRoute} from './resources-content';
 import {copy} from './translations';
 import {institutionsContent as content} from './institutions-content';
@@ -10,10 +11,12 @@ import CookieConsent from './CookieConsent';
 import './resources.css';
 import './institution-page.css';
 import './campus-hero.css';
+import './campus-icons.css';
 
-const audienceIcons=[GraduationCap,BookOpen,Building2,FlaskConical];
-
-const researchIcons=[ChartLine,Users,FileSpreadsheet];
+const statIcons=['sites','languages','access'] as const;
+const audienceIcons=['student','teaching','campus','science'] as const;
+const researchIcons=['chart','calendar','project'] as const;
+const rolloutIcons=['plan','settings','clinic','expand'] as const;
 
 function VoiceRibbon(){
  const strands=Array.from({length:13},(_,i)=>{
@@ -58,22 +61,56 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
      </div>
     </div>
    </section>
-   <div className="section-wrap ip-stats">{t.stats.map(([value,label])=><AnimatedStat key={label} value={value} label={label} motionPaused={motionPaused}/>)}</div>
+   <div className="section-wrap ip-stats">{t.stats.map(([value,label],i)=><AnimatedStat icon={statIcons[i]} key={label} value={value} label={label} motionPaused={motionPaused}/>)}</div>
    <nav className="ip-section-nav" aria-label={es?'En esta página':'On this page'}><div className="section-wrap"><div className="ip-chapter-links">{t.sections.map((s,i)=><a href={'#'+sections[i]} key={s} aria-current={i===activeSection?'location':undefined}>{s}<ArrowDown size={13}/></a>)}</div><button className="ip-global-motion" type="button" aria-pressed={!motionPaused} title={motionPaused?(es?'Reactivar animaciones':'Resume animations'):(es?'Pausar animaciones':'Pause animations')} aria-label={motionPaused?(es?'Reactivar animaciones':'Resume animations'):(es?'Pausar animaciones':'Pause animations')} onClick={()=>setMotionPaused(v=>!v)}>{motionPaused?<Play size={15}/>:<Pause size={15}/>}<span>{motionPaused?(es?'Animar':'Animate'):(es?'Pausar movimiento':'Pause motion')}</span></button></div></nav>
    <VoiceCaptureDemo es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/>
    <section className="section-wrap ip-section" id="audience"><div className="ip-section-heading"><div><Label>{t.audienceLabel}</Label><Heading lines={t.audienceTitle}/></div><p>{t.audienceIntro}</p></div>
-    <div className="ip-role-tabs" role="group" aria-label={es?'Seleccionar perfil':'Select a role'}>{t.roles.map((item,i)=>{const Icon=audienceIcons[i];return <button type="button" aria-pressed={i===role} aria-controls={'ip-role-'+i} key={item.name} onClick={()=>setRole(i)}><Icon size={22} strokeWidth={1.6}/>{item.name}<ArrowRight size={17} className="ip-role-arrow"/></button>})}</div>
-    {t.roles.map((item,i)=>{const Icon=audienceIcons[i];return <article className="ip-role-panel" key={item.name} id={'ip-role-'+i} hidden={role!==i}><div className="ip-role-text"><h3>{item.title}</h3><p>{item.text}</p><ul>{item.bullets.map(b=><li key={b}><Check size={17}/><span>{b}</span></li>)}</ul><p className="ip-benefit">{item.benefit}</p></div><div className="ip-role-visual"><div className="ip-role-visual-head"><Icon size={25} strokeWidth={1.6}/><strong>{item.visual[0]}</strong></div><RoleVisual role={i} es={es}/><div className="ip-role-flow">{item.visual.slice(1).map((s,j)=><div key={s}>{j>0&&<ArrowRight size={16}/>}<span>{s}</span></div>)}</div></div></article>})}
+    <div className="ip-role-tabs" role="group" aria-label={es?'Seleccionar perfil':'Select a role'}>
+     {t.roles.map((item,i)=><button type="button" aria-pressed={i===role} aria-controls={'ip-role-'+i} key={item.name} onClick={()=>setRole(i)}>
+      <CampusIcon name={audienceIcons[i]}/>{item.name}
+     </button>)}
+    </div>
+    {t.roles.map((item,i)=><article className="ip-role-panel" key={item.name} id={'ip-role-'+i} hidden={role!==i}>
+     <div className="ip-role-text">
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+      <details className="ip-role-more">
+       <summary>{item.more}<ChevronDown size={17} aria-hidden="true"/></summary>
+       <ul>{item.bullets.map(b=><li key={b}><Check size={17} aria-hidden="true"/><span>{b}</span></li>)}</ul>
+      </details>
+     </div>
+     <div className="ip-role-visual"><RoleVisual role={i} es={es}/></div>
+    </article>)}
    </section>
-   <section id="workflow" className="ip-workflow"><div className="section-wrap ip-section"><div className="ip-section-heading"><div><Label>{t.workflowLabel}</Label><Heading lines={t.workflowTitle}/></div><p>{t.workflowIntro}</p></div><InstitutionWorkflow steps={t.steps} es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/><div className="ip-workflow-bottom"><ShieldCheck size={22}/><p>{es?'El periodontograma forma parte de la historia del paciente. Cada equipo accede a ella según los permisos de la clínica universitaria.':'The periodontal chart is part of the patient record. Each team accesses it according to the permissions set by the university clinic.'}</p></div></div></section>
-   <section className="section-wrap ip-section" id="research"><div className="ip-section-heading"><div><Label>{t.labLabel}</Label><Heading lines={t.labTitle}/></div><p>{t.labIntro}</p></div><div className="ip-research-grid">{t.research.map(([title,text],i)=>{const Icon=researchIcons[i];return <article key={title}><Icon className="ip-blue" size={27} strokeWidth={1.5}/><h3>{title}</h3><p>{text}</p></article>})}</div>
-    <ResearchPipeline es={es}/>
+   <section id="workflow" className="ip-workflow"><div className="section-wrap ip-section">
+    <div className="ip-section-heading ip-heading-wide"><div><Label>{t.workflowLabel}</Label><Heading lines={t.workflowTitle}/></div></div>
+    <InstitutionWorkflow steps={t.steps} es={es} motionPaused={motionPaused} onResumeMotion={()=>setMotionPaused(false)}/>
+   </div></section>
+   <section className="section-wrap ip-section" id="research">
+    <div className="ip-section-heading"><div><Label>{t.labLabel}</Label><Heading lines={t.labTitle}/></div><p>{t.labIntro}</p></div>
+    <div className="ip-research-grid">
+     {t.research.map(([title,text],i)=><article key={title}>
+      <CampusIcon name={researchIcons[i]}/><div><h3>{title}</h3><p>{text}</p></div>
+     </article>)}
+    </div>
     <VisitComparison es={es}/>
    </section>
-   <section className="ip-implementation" id="implementation"><div className="section-wrap ip-section"><div className="ip-section-heading"><div><Label>{t.integrationLabel}</Label><Heading lines={t.integrationTitle}/></div><p>{t.integrationIntro}</p></div><div className="ip-implementation-grid">{t.implementation.map(([no,title,text])=><article key={no}><span>{no}</span><h3>{title}</h3><p>{text}</p></article>)}</div><aside className="ip-security"><ShieldCheck size={36} strokeWidth={1.5}/><div><h3>{t.securityTitle}</h3><p>{t.security}</p></div></aside></div></section>
+   <section className="ip-implementation" id="implementation"><div className="section-wrap ip-section">
+    <div className="ip-section-heading ip-heading-wide"><div><Label>{t.integrationLabel}</Label><Heading lines={t.integrationTitle}/></div></div>
+    <div className="ip-implementation-grid">
+     {t.implementation.map(([no,title,text],i)=><article key={no}>
+      <div className="ip-rollout-icon"><CampusIcon name={rolloutIcons[i]}/><span>{no}</span></div>
+      <h3>{title}</h3><p>{text}</p>
+     </article>)}
+    </div>
+    <details className="ip-security">
+     <summary><CampusIcon name="privacy"/>{t.securityTitle}<ChevronDown size={20} aria-hidden="true"/></summary>
+     <p>{t.security}</p>
+    </details>
+   </div></section>
    <section className="ip-university"><div className="section-wrap ip-university-grid"><div className="ip-university-logo"><img src="/media/universidad-de-murcia.jpg" width="2362" height="618" alt="Universidad de Murcia" loading="lazy"/><p><span className="ip-live-dot"/>{t.universityNote}</p></div><div><Label>{t.universityLabel}</Label><h2>{t.universityTitle}</h2><p>{t.universityText}</p></div></div><img className="ip-campus" src="/media/institutions-cloister.svg" width="1440" height="205" alt="" loading="lazy"/></section>
    <section className="section-wrap ip-section ip-faq"><div><Label>{es?'RESOLVEMOS TUS DUDAS':'YOUR QUESTIONS, ANSWERED'}</Label><h2>{t.faqTitle}</h2></div><div className="faq-items">{t.faq.map(([q,a])=><details key={q}><summary><h3>{q}</h3><Plus size={19} aria-hidden="true"/></summary><p>{a}</p></details>)}</div></section>
-   <section className="ip-final"><VoiceRibbon/><div className="section-wrap"><Label>{t.free}</Label><Heading lines={t.finalTitle}/><p>{t.finalText}</p><a className="button button-white" href={mail}>{t.contact}<ArrowUpRight size={19}/></a><p className="ip-final-sub">{t.finalSub}</p></div></section>
+   <section className="ip-final"><VoiceRibbon/><div className="section-wrap"><Label>{t.free}</Label><Heading lines={t.finalTitle}/><p>{t.finalText}</p><a className="button button-white" href={mail}>{t.contact}<ArrowUpRight size={19}/></a></div></section>
   </main>
   <SiteFooter lang={lang} onCookieSettings={()=>setCookieSettings(true)}/>
   <CookieConsent lang={lang} settingsOpen={cookieSettings} closeSettings={()=>setCookieSettings(false)}/>
