@@ -48,7 +48,7 @@ export function PageHeader({page, extra, mobileStart=false}:{page:Page; extra?:E
   return <header className={'site-header light main-header page-header'+(open?' menu-open':'')}>
     <div className="header-inner">
       <a className="brand" href={es?'/es/':'/'} aria-label="PerioVox">
-        <img src="/media/logo-periovox-transparent.svg?v=3" width="598" height="184" alt="PerioVox"/>
+        {path.endsWith('/insights/') ? <img src="/media/insights-compact.svg" width="1130" height="348" alt="PerioVox Insights"/> : <img src="/media/logo-periovox-transparent.svg?v=3" width="598" height="184" alt="PerioVox"/>}
       </a>
       <nav className="desktop-nav" aria-label={es?'Navegación principal':'Main navigation'}>
         <MainLinks lang={lang} current={path} extra={extra}/>
