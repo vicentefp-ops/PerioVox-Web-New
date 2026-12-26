@@ -39,7 +39,7 @@
 .ix-close p{font-size:16px;max-width:560px}
 .ix-request summary{flex:none;gap:21px;font-size:14px;font-weight:600;background:white;color:#082849;border-radius:35px;padding:18px 24px;transition:background .25s}
 .ix-request summary:hover{background:#a9ebff}
-.ix .resource-footer{padding-block:12px 30px}
+.ix-close p.ix-product-note{margin-top:14px;font-size:12px;line-height:1.55}
 @media(max-width:1100px){
  .ix-wrap{width:89%}
  .ix-intro p{max-width:85%}.ix-brief{bottom:6%;right:-1%}
