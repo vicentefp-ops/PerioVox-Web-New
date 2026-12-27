@@ -41,6 +41,7 @@ try{
   }
  }
  const {renderRoute,siteRoutes}=await server.ssrLoadModule('/src/entry-server.tsx');
+ const {alignHomeAnchor}=await server.ssrLoadModule('/src/home-anchor.ts');
  const extractFooter=markup=>markup.match(/<footer\b[\s\S]*?<\/footer>/g);
  for(const lang of ['es','en']){
   const page=kind=>renderRoute(siteRoutes.find(route=>route.lang===lang&&route.kind===kind));
@@ -54,6 +55,25 @@ try{
    assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
+  // Follow the actual Insights links and simulate the globe expanding after the initial jump.
+  const menuDoc=new JSDOM(insightsPage,{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
+  for(const id of ['gbt','integrations']){
+   const href=menuDoc.querySelector('.desktop-nav a[href$="#'+id+'"]').href;
+   const {window:w}=new JSDOM(home,{url:href,pretendToBeVisual:true});
+   const target=w.document.getElementById(id);
+   if(id==='gbt')assert.match(target.querySelector('h2').textContent,/EMS/);
+   const calls=[];
+   target.scrollIntoView=options=>calls.push(options);
+   const tick=()=>new Promise(resolve=>w.requestAnimationFrame(resolve));
+   alignHomeAnchor(w);
+   await tick();
+   assert.deepEqual(calls,[{block:'start',behavior:'instant'}]);
+   alignHomeAnchor(w);
+   w.dispatchEvent(new w.Event('wheel'));
+   await tick();
+   assert.equal(calls.length,1,'Do not override manual scrolling');
+   w.close();
+  }
   const insights=new JSDOM(insightsPage,{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
   assert.equal(insights.querySelector('.site-header .brand')?.getAttribute('href'),prefix);
   assert.equal(insights.querySelector('.desktop-nav a[aria-current="page"]')?.textContent,'Insights');
