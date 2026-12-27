@@ -148,7 +148,7 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 .orca-heading>.orca-logo{width:190px;max-width:100%;height:auto;border-radius:12px;margin:18px 0 16px}
 /* Equal-height report screenshots, with QR first and original proportions. */
 .report-images{display:grid;grid-template-columns:minmax(0,1.066fr) minmax(0,1fr);gap:24px;width:100%;max-width:460px;margin-inline:auto;align-items:start}
-.report-images>img{width:100%;height:auto;filter:drop-shadow(0 10px 16px #102b4210)}
+.report-example{position:relative;width:100%;aspect-ratio:953/1651;filter:drop-shadow(0 10px 16px #102b4210)}.report-example-image{display:block;width:100%;height:auto}.example-logo{position:absolute;background:#fff;display:grid;place-items:center;pointer-events:none}.example-logo img{display:block;width:100%;height:100%;object-fit:contain}.qr-example-logo{left:29%;top:5%;width:42%;height:7%}.report-example-logo{left:3.67%;top:13.69%;width:30.54%;height:5.46%}
 /* Frame the original white card (x62 y36, 768x1248) without altering QR pixels. */
 .qr-frame{position:relative;aspect-ratio:768/1248;overflow:hidden;border-radius:6.25% / 3.85%;background:#fff;box-shadow:0 10px 24px #102b4212}
 .qr-frame>.qr-image{position:absolute;max-width:none;width:calc(100% * 890 / 768);height:auto;left:calc(-100% * 62 / 768);top:calc(-100% * 36 / 1248);filter:none}

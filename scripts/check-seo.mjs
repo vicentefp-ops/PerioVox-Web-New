@@ -15,6 +15,11 @@ try{
  const titles=new Set();const descriptions=new Set();const linked=new Map();const languages=new Map();
  for(const route of siteRoutes){
   const file=`dist${route.path}index.html`;const html=await readFile(file,'utf8');const expected=metadata(route);
+  if (['home','institutions','insights'].includes(route.kind)) {
+   const footer=html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]??'';
+   assert(footer.includes('/media/logo-periovox-transparent.svg?v=3'),`Approved vector logo missing from footer: ${file}`);
+   assert(!footer.includes('/media/logo-periovox.png'),`Legacy footer logo: ${file}`);
+  }
   const title=decode(html.match(/<title>([^<]+)<\/title>/)?.[1]??'');const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
   const links=[...html.matchAll(/<link\b[^>]+>/g)].map(m=>attrs(m[0]));const metas=[...html.matchAll(/<meta\b[^>]+>/g)].map(m=>attrs(m[0]));
   const description=metas.find(m=>m.name==='description')?.content;
