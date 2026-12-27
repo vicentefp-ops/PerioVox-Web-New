@@ -43,7 +43,8 @@ try{
   assert.equal(metas.find(m=>m.property==='og:url')?.content,expected.url);assert.equal(metas.find(m=>m.property==='og:title')?.content,title);
   assert(!metas.find(m=>m.name==='robots').content.includes('noindex'));
   const scripts=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);const schema=JSON.parse(scripts[0][1]);const nodes=schema['@graph'];
-  const softwareNodes=nodes.filter(n=>[].concat(n['@type']).includes('SoftwareApplication'));assert.equal(softwareNodes.length,1,'One SoftwareApplication node');const software=softwareNodes[0];assert.equal(software.name,'PerioVox');assert.equal(software.applicationCategory,'HealthApplication');assert.equal(software.operatingSystem,'Web browser');assert.equal(software.offers.price,0);assert.equal(software.isAccessibleForFree,true);assert.deepEqual(software.inLanguage,['es','en','fr','pt-BR','it','de']);assert(!software.aggregateRating&&!software.review,'Do not fabricate reviews');assert(!JSON.stringify(schema).includes('aggregateRating'),'Do not fabricate ratings');
+  const softwareNodes=nodes.filter(n=>[].concat(n['@type']).includes('SoftwareApplication'));const software=softwareNodes.find(n=>n.name==='PerioVox');assert(software,'Missing PerioVox SoftwareApplication');assert.equal(softwareNodes.filter(n=>n.name==='PerioVox').length,1,'One PerioVox SoftwareApplication node');assert.equal(software.applicationCategory,'HealthApplication');assert.equal(software.operatingSystem,'Web browser');assert.equal(software.offers.price,0);assert.equal(software.isAccessibleForFree,true);assert.equal(software.softwareVersion,'2.1');assert(software.featureList.includes(route.lang==='es'?'Dictado unificado':'Unified dictation'));assert(software.featureList.includes(route.lang==='es'?'Protocolo de visita':'Visit protocol'));assert.deepEqual(software.inLanguage,['es','en','fr','pt-BR','it','de']);assert(!software.aggregateRating&&!software.review,'Do not fabricate reviews');assert(!JSON.stringify(schema).includes('aggregateRating'),'Do not fabricate ratings');
+  if(route.kind==='insights'){const insights=softwareNodes.find(n=>n.name==='PerioVox Insights');assert(insights,'Missing Insights entity');assert.equal(insights.applicationCategory,'BusinessApplication');assert(!insights.offers,'Insights must not publish an offer');assert.notEqual(insights.creativeWorkStatus,'In development');assert(!/in development|en desarrollo/i.test(html));}
   if(route.kind==='home'){
    const insightsPath=route.lang==='es'?'/es/insights/':'/insights/';
    const header=html.match(/<header\b[\s\S]*?<\/header>/)?.[0]??'';
@@ -61,7 +62,7 @@ try{
    assert.deepEqual([...languages.matchAll(/<span lang="([^"]+)"/g)].map(m=>m[1]),software.inLanguage);
    assert.deepEqual(nodes.find(node=>node['@type']==='WebSite').inLanguage,['es','en']);
   }
-  const publisher=software.publisher;assert.equal(publisher['@id'],'https://noviknexus.com/#organization');assert.equal(publisher['@type'],'Organization');assert.equal(publisher.name,'Novik Nexus SL');assert.equal(publisher.legalName,'Novik Nexus S.L.');assert.equal(publisher.url,'https://periovox.ai');assert.equal(publisher.logo.url,origin+'/media/logo-periovox.png');
+  const publisher=software.publisher;assert.equal(publisher['@id'],'https://noviknexus.com/#organization');
   if(route.kind==='home'){assert(nodes.some(n=>n['@type']==='Organization'&&String(n['@id']).endsWith('#brand')));assert(nodes.some(n=>n['@type']==='WebSite'&&n.name==='PerioVox'&&n.url===origin+'/'));}
   const org=nodes.find(n=>n['@type']==='Organization'&&String(n['@id']).endsWith('#brand'));
   const novik=nodes.find(n=>n['@type']==='Organization'&&n['@id']==='https://noviknexus.com/#organization');
@@ -73,7 +74,7 @@ try{
   assert(!new RegExp(`<a[^>]*href="${creditHref}"[^>]*rel="[^"]*nofollow`).test(html),`Novik Nexus footer link must stay crawlable: ${file}`);
   assert.equal(org.founder.name,'Vicente Ferrer Pérez');assert.equal(org.founder.honorificPrefix,'Prof. Dr.');assert.equal(org.founder.jobTitle,route.lang==='es'?'Odontólogo':'Dentist');assert.equal(org.founder.worksFor.name,'Clínica Ferrer');assert.equal(org.founder.worksFor.url,'https://clinicaferrer.com');
   assert.deepEqual(org.sameAs,['https://facebook.com/periovox','https://www.instagram.com/periovox.ai','https://www.linkedin.com/company/periovox-ai/']);
-  assert(!html.includes('PerioVoxAI')&&!html.includes('PerioVox 2.0'),`Old brand in ${file}`);
+  assert(!html.includes('PerioVoxAI')&&!html.includes('PerioVox 2.0')&&!html.includes('v2.0')&&!html.includes('v2-0'),`Old brand in ${file}`);
   assert(!html.includes('hero-poster.png')&&!html.includes('periodontogram-final.png')&&!html.includes('report-1-en.png'),`Unoptimized image reference: ${file}`);
   const faq=nodes.find(n=>n['@type']==='FAQPage');if(faq)for(const q of faq.mainEntity){assert(text(html).includes(q.name),`FAQ question absent: ${file}`);assert(text(html).includes(q.acceptedAnswer.text),`FAQ answer absent: ${file}`)}
   if(route.guide){assert(nodes.some(n=>n['@type']==='Article'));assert(nodes.some(n=>n['@type']==='BreadcrumbList'))}
@@ -101,10 +102,10 @@ try{
  for(const route of siteRoutes){assert(siteRoutes.some(r=>r.path===route.alternate&&r.alternate===route.path),`Nonreciprocal translation: ${route.path}`)}
  const seen=new Set();function crawl(path){if(seen.has(path))return;seen.add(path);for(const target of linked.get(path)??[])crawl(target)}crawl('/');assert.equal(seen.size,siteRoutes.length,'Orphan pages');
  const legal=['/terms-of-use.html','/privacy-notice.html','/cookie-policy.html'];
- const sitemap=await readFile('dist/sitemap.xml','utf8');const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(new Set(urls),new Set([...siteRoutes.map(r=>origin+r.path),...legal.map(path=>origin+path)]));
+ const sitemap=await readFile('dist/sitemap.xml','utf8');const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(new Set(urls),new Set(siteRoutes.map(r=>origin+r.path)));
  const latestAllowed=new Date(Date.now()+24*60*60*1000).toISOString().slice(0,10);
  for(const date of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)){assert(/^\d{4}-\d{2}-\d{2}$/.test(date[1]),date[1]);assert(date[1]<=latestAllowed,date[1])}
- for(const path of legal){const html=await readFile('dist'+path,'utf8');const h1=[...html.matchAll(/<h1\b/g)];assert.equal(h1.length,1,path);assert(html.includes(`<link rel="canonical" href="${origin}${path}">`),path);assert(html.includes('name="description"'),path);assert(!html.includes('PerioVoxAI'),path);assert(html.includes('Novik Nexus S.L.'),path);assert(html.includes('class="legal-title"'),path);assert(html.includes('<a href="https://noviknexus.com/">Developed by Novik Nexus SL</a>'),path);assert(html.includes('<a href="https://noviknexus.com/es/" lang="es">Desarrollado por Novik Nexus SL</a>'),path);assert(sitemap.includes(`<loc>${origin}${path}</loc>`))}
+ for(const path of legal){const html=await readFile('dist'+path,'utf8');const h1=[...html.matchAll(/<h1\b/g)];assert.equal(h1.length,1,path);assert(html.includes(`<link rel="canonical" href="${origin}${path}">`),path);assert(html.includes('name="description"'),path);assert(!html.includes('PerioVoxAI'),path);assert(html.includes('Novik Nexus S.L.'),path);assert(html.includes('class="legal-title"'),path);assert(html.includes('<a href="https://noviknexus.com/">Developed by Novik Nexus SL</a>'),path);assert(html.includes('<a href="https://noviknexus.com/es/" lang="es">Desarrollado por Novik Nexus SL</a>'),path);assert(!sitemap.includes(`<loc>${origin}${path}</loc>`),`Legal page must stay out of the sitemap: ${path}`)}
  const robots=await readFile('dist/robots.txt','utf8');assert(robots.includes('Allow: /'));assert(robots.includes('Sitemap: '+origin+'/sitemap.xml'));
  const llms=await readFile('dist/llms.txt','utf8');for(const route of siteRoutes)assert(llms.includes(origin+route.path));
  assert(llms.includes('https://noviknexus.com'));assert(llms.includes('Novik Nexus S.L.'));assert(llms.includes('## Journal articles'));
@@ -118,6 +119,11 @@ try{
  const config=JSON.parse(await readFile('vercel.json','utf8'));
  assert(!JSON.stringify(config.redirects).includes('accept-language'),'Accept-Language must not redirect the homepage');
  assert(config.redirects.some(rule=>rule.source==='/'&&rule.destination==='/es/'&&rule.has?.some(item=>item.type==='cookie'&&item.key==='pv_web_language')),'An explicit Spanish choice still opens /es/');
+ assert(config.redirects.some(rule=>rule.source==='/journal'&&rule.destination==='/journal/'&&rule.permanent===true),'Missing /journal trailing-slash redirect');
+ assert(config.redirects.some(rule=>rule.source==='/es/journal'&&rule.destination==='/es/journal/'&&rule.permanent===true),'Missing /es/journal trailing-slash redirect');
+ assert(config.rewrites.some(rule=>rule.source==='/journal/'&&String(rule.destination).includes('/api/journal-public')),'Public Journal pages must use the Vercel proxy');
+ assert(config.rewrites.some(rule=>rule.source==='/sitemap-journal.xml'&&String(rule.destination).includes('/api/journal-public')),'Journal sitemap must use the Vercel proxy');
+ assert(config.rewrites.some(rule=>rule.source==='/journal/admin/'&&String(rule.destination).includes('journal-backend.periovox.ai')),'Journal admin must stay on the origin');
  const noindex=config.headers.filter(rule=>rule.headers.some(header=>header.key.toLowerCase()==='x-robots-tag'&&/noindex/i.test(header.value)));
  const broad=noindex.filter(rule=>rule.source==='/(.*)'||rule.source==='/:path*');
  assert.equal(broad.length,1,'Exactly one host-scoped noindex rule');

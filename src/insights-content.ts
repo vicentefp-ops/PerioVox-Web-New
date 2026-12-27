@@ -2,13 +2,14 @@ import type { Language } from './translations';
 
 export const insightsPath = (lang:Language) => lang==='es'?'/es/insights/':'/insights/';
 export const insightsMeta = {
- es:{title:'PerioVox Insights | Salud periodontal en grupos dentales',description:'Compara la actividad periodontal de las clínicas de tu grupo con datos agregados y anonimizados, sin acceso a las historias clínicas de los pacientes.'},
- en:{title:'PerioVox Insights | Periodontal care across dental groups',description:'Compare periodontal care across your clinics using aggregated, anonymised data without access to individual patient records.'}
+ es:{title:'PerioVox Insights | Big data para grupos dentales',description:'Indicadores periodontales y big data anonimizado para grupos de clínicas. Solución desarrollada, disponible bajo solicitud o presentación.'},
+ en:{title:'DSO Periodontal Analytics | PerioVox Insights',description:'Periodontal analytics for dental groups and DSOs. Compare anonymised indicators across clinics. Available on request or by presentation.'}
 };
 export const insightsCopy = {
  es:{
   product:'Dirección de grupos dentales',
   faq:[
+   ['¿Qué es PerioVox Insights y para quién sirve?','PerioVox Insights es una solución desarrollada para la dirección de grupos de clínicas dentales. Permite comparar indicadores periodontales agregados y anonimizados entre centros, sin acceder a las historias clínicas. Está disponible bajo solicitud o presentación. La demo usa datos ficticios. Esta web no publica precios.'],
    ['¿Puede la central acceder a los datos de un paciente?', 'No. La central solo recibe estadísticas agrupadas por clínica y periodo. A esto nos referimos cuando hablamos de «big data anonimizado». Puede comparar, por ejemplo, la proporción de tratamientos iniciados. No recibe nombres, datos de contacto ni identificadores de pacientes, y no puede abrir historias clínicas ni periodontogramas individuales.'],
    ['¿Qué puedo probar en la demo?', 'Puedes explorar 200 clínicas ficticias de cuatro zonas entre julio y diciembre de 2026. El catálogo describe 26 indicadores. La ficha de cada indicador distingue los datos del periodontograma, las integraciones simuladas y los parámetros sin medición.'],
    ['¿Cómo se organiza el acceso de la dirección?', 'PerioVox asigna al grupo las licencias acordadas e invita a su primer responsable. Este puede incorporar a otros miembros de la dirección con los mismos permisos. Todos pueden dar de alta o de baja clínicas dentro del cupo contratado y comparar los indicadores de toda la red.'],
@@ -24,6 +25,7 @@ export const insightsCopy = {
  en:{
   product:'Dental group management',
   faq:[
+   ['What is PerioVox Insights and who is it for?','PerioVox Insights is a developed solution for dental group management. It lets groups compare aggregated, anonymised periodontal indicators across clinics without access to individual patient records. It is available on request or by presentation. The demo uses fictitious data. This website does not publish prices.'],
    ['Can head office access individual patient data?', 'No. Head office receives only anonymised statistics grouped by clinic and period. It can compare the proportion of recommended treatments that patients start, for example. It receives no names, contact details or patient identifiers and cannot open individual records or periodontal charts.'],
    ['What can I try in the demo?', 'Explore 200 fictional clinics across four regions from July to December 2026. The catalogue describes 26 indicators. Each entry distinguishes chart data, simulated integrations and indicators without a measurement.'],
    ['How is group access managed?', 'PerioVox allocates the agreed number of licences and invites the first group manager. They can invite colleagues with equal permissions. Each manager can add or deactivate clinics within the group’s allowance and compare indicators across the entire network.'],
