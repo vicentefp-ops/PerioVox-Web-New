@@ -100,6 +100,7 @@ html[lang="en"] .hero h1{font-size:clamp(54px,5.5vw,96px)}
 .lang-suggest a{color:#8edbff;font-weight:600;border-bottom:1px solid currentColor;white-space:nowrap}
 .lang-suggest button{position:absolute;right:10px;display:grid;place-items:center;width:36px;height:36px;border:0;background:transparent;color:#fff}
 .site-header.lang-offset{top:44px}
+.lang-suggest ~ main :is(#gbt,#integrations){scroll-margin-top:44px}
 .lang-suggest+.skip-link:focus{top:52px}
 
 /* Balance the longer AI headline without crowding the platform introduction. */

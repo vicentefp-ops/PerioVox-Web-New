@@ -1,3 +1,4 @@
+import {alignHomeAnchor} from './home-anchor';
 import {MainLinks} from './SiteNavigation';
 import Institutions from './Institutions';
 import InsightsTeaser from './InsightsTeaser';
@@ -106,6 +107,7 @@ function Platform({lang}:{lang:Language}){
 export default function App({lang}:{lang:Language}){
  const t=copy[lang];const [menu,setMenu]=useState(false);const [scrolled,setScrolled]=useState(false);const [cookieSettings,setCookieSettings]=useState(false);const [example,setExample]=useState(0);const [suggestEs,setSuggestEs]=useState(false);const reduce=useReducedMotion();
  const heroRef=useRef<HTMLElement>(null);const {scrollYProgress}=useScroll({target:heroRef,offset:['start start','end start']});const heroY=useTransform(scrollYProgress,[0,1],[0,90]);const heroScale=useTransform(scrollYProgress,[0,1],[1,1.08]);
+ useEffect(()=>alignHomeAnchor(window),[]);
  useEffect(()=>{document.documentElement.lang=lang;const update=()=>setScrolled(window.scrollY>window.innerHeight*.65);update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[lang]);
  useEffect(()=>{
   if(lang!=='en')return;
