@@ -1,6 +1,6 @@
 # PerioVox
 
-> Free voice-controlled periodontal charting for dentists and hygienists, by Novik Nexus S.L. Free today. Free forever.
+> Free voice-controlled periodontal charting for dentists and hygienists, by Novik Nexus S.L. Free today. Free forever. Current version: PerioVox 2.1.
 
 This file is a factual summary of https://periovox.ai for answer engines. It repeats only what the website states. It does not add statistics, studies, testimonials, certifications or features that the site does not state.
 
@@ -13,6 +13,20 @@ PerioVox is a product of Novik Nexus S.L. (Novik Nexus SL).
 - Contact: info@periovox.ai
 - App: https://app.periovox.ai/
 - Logo: https://periovox.ai/media/logo-periovox.png
+
+## PerioVox for dental professionals, universities and dental groups
+PerioVox is free voice periodontal charting software by Novik Nexus SL, for individual dental professionals and university dental clinics. PerioVox 2.1 includes unified dictation and visit protocol. PerioVox Insights is a developed solution for dental groups and DSOs, available on request or by presentation.
+
+## PerioVox for universities and institutions
+- [PerioVox for universities and institutions](https://periovox.ai/institutions/)
+- [PerioVox para universidades e instituciones](https://periovox.ai/es/instituciones/)
+Registration and access are free for universities and always will be. Activation, support and integrations are agreed with each institution. Students, faculty, institutions and researchers use the same periodontal chart format. CSV exports for research require the appropriate approvals.
+The University of Murcia will be the first university to adopt PerioVox; implementation is planned.
+
+## PerioVox Insights
+- [PerioVox Insights for dental groups and DSOs](https://periovox.ai/insights/)
+- [PerioVox Insights para grupos de clínicas dentales](https://periovox.ai/es/insights/)
+Developed solution for dental groups. Available on request or by presentation. Group management compares aggregated, anonymised periodontal indicators across clinics and cannot access individual patient records. The demo uses fictitious data. This site does not publish Insights prices or name client groups.
 
 ## What PerioVox is
 
@@ -53,6 +67,8 @@ The site does not publish a count of minutes saved per chart.
 ## Features stated on the site
 
 - Voice periodontal charting in the browser.
+- Unified dictation in PerioVox 2.1: continuous dictation in which probing advances from one tooth to the next, and additional findings are added to the last probed tooth. The clinician can say which tooth to continue from and make corrections.
+- Visit protocol in PerioVox 2.1: records the protocol applied at each visit, or that only an examination was performed. The clinician reviews and saves that information. The visit protocol is not the EMS GBT protocol.
 - Dictation in 99 languages, using Gemini Live. The spoken language does not have to match the menu language.
 - Application interface in six languages (English, Spanish, French, Brazilian Portuguese, Italian and German). The website is in Spanish and English.
 - ADA and FDI tooth numbering.
@@ -90,10 +106,14 @@ The privacy notice says personal data and patient-identifiable clinical data are
 - [Web en español](https://periovox.ai/es/): the same product in Spanish.
 - [Periodontal charting guides](https://periovox.ai/resources/): index of the English guides.
 - [Guías de periodontogramas](https://periovox.ai/es/recursos/): index of the Spanish guides.
-- [What a periodontal chart records](https://periovox.ai/periodontal-chart/): six sites, recession, clinical attachment level, bleeding on probing, plaque, mobility and furcation; how to read a chart; paper, digital and voice charting. English.
-- [Qué registra un periodontograma](https://periovox.ai/es/periodontograma/): the Spanish guide, including software de periodontograma gratuito.
-- [How voice periodontal charting works](https://periovox.ai/voice-periodontal-charting/): dictation workflow for hygienists and dentists.
-- [Software de periodontograma por voz](https://periovox.ai/es/periodontograma-por-voz/): the Spanish voice guide, including software de periodontograma gratuito.
+- [Free periodontal chart online](https://periovox.ai/periodontal-chart/): open a free periodontal chart online by voice; six sites, recession, clinical attachment level, bleeding on probing, plaque, mobility and furcation; how to read a chart. English.
+- [Qué es un periodontograma y cómo se lee](https://periovox.ai/es/periodontograma/): the Spanish educational guide.
+- [AI voice periodontal charting](https://periovox.ai/voice-periodontal-charting/): dictation workflow for hygienists and dentists. AI organises the dictation; the clinician probes.
+- [Software de periodontograma gratis por voz](https://periovox.ai/es/periodontograma-por-voz/): the main Spanish commercial page for free voice periodontal charting software.
+- [Unified dictation](https://periovox.ai/unified-dictation/)
+- [Dictado unificado](https://periovox.ai/es/dictado-unificado/)
+- [Periodontal visit protocol](https://periovox.ai/periodontal-visit-protocol/)
+- [Protocolo de visita periodontal](https://periovox.ai/es/protocolo-visita-periodontal/)
 - [Compare periodontal charts across visits](https://periovox.ai/periodontal-chart-comparison/): indicators, tooth-level changes and progress.
 - [Comparar periodontogramas](https://periovox.ai/es/comparar-periodontogramas/): the Spanish comparison guide.
 - [Compare voice perio charting software](https://periovox.ai/voice-perio-charting-software-comparison/): published facts only. Cells say “not stated publicly” when a vendor page is silent. It also places PerioVox beside Florida Probe VoiceWorks and beside Bola AI Voice Perio, listing only what each site publishes.
@@ -102,7 +122,7 @@ The privacy notice says personal data and patient-identifiable clinical data are
 - [Best voice periodontal charting software](https://periovox.ai/best-voice-periodontal-charting-software/): no published independent ranking names a winner. Published facts only.
 - [Mejor software de periodontograma por voz](https://periovox.ai/es/mejor-software-periodontograma-por-voz/): the Spanish best-software guide.
 - [Free periodontal chart software](https://periovox.ai/free-periodontal-chart-software/): what PerioVox includes for free, and what to check in any free offer.
-- [Software de periodontograma gratis](https://periovox.ai/es/software-periodontograma-gratis/): the Spanish free-software guide.
+- [Qué debe incluir un programa de periodontograma](https://periovox.ai/es/software-periodontograma-gratis/): informational guide. The main Spanish commercial page is /es/periodontograma-por-voz/.
 - [Integración con software dental](https://periovox.ai/es/integracion-software-dental/): the Spanish integration page. Orca, en preparación, próximamente.
 - [Start using PerioVox](https://app.periovox.ai/): the free app. Account creation uses this URL.
 - [Terms of use](https://periovox.ai/terms-of-use.html)
@@ -118,18 +138,12 @@ Spanish and English guides are paired with hreflang. The journal is served from 
 
 ## University dental clinics
 
-- [PerioVox for universities and institutions](https://periovox.ai/institutions/)
-- [PerioVox para universidades e instituciones](https://periovox.ai/es/instituciones/)
-
-PerioVox offers free institutional access for dental schools, postgraduate programmes and teaching clinics. Students chart findings by voice while treating patients and compare periodontal charts across visits. Faculty use case histories in clinical conferences. Authorised clinical teams can follow patients across academic years. Research use of CSV exports requires appropriate permissions and data protection.
-
-## PerioVox Insights
-- [Dental groups](https://periovox.ai/insights/)
-- [Grupos de clínicas dentales](https://periovox.ai/es/insights/)
-Group managers compare aggregated, anonymised periodontal indicators across clinics without access to individual patient records. The interactive demo uses fictitious data.
+See the institutions section above.
 
 ## Journal articles
 
+- [PerioVox 2.1 llega con seis idiomas en la app, revisiones y calendario](https://periovox.ai/es/journal/periovox-2-1-seis-idiomas/)
+- [PerioVox 2.1 adds six app languages, recall and a calendar](https://periovox.ai/journal/periovox-2-1-six-app-languages/)
 - [PerioVox incorpora el protocolo GBT en España tras un acuerdo con EMS](https://periovox.ai/es/journal/periovox-incorpora-el-protocolo-gbt-en-espana-tras-un-acuerdo-con-ems/)
 - [PerioVox Incorporates the GBT Protocol in Spain Following an Agreement with EMS](https://periovox.ai/journal/periovox-incorporates-gbt-protocol-spain-ems/)
 - [PerioVox se incorpora al Google for Startups Cloud Program](https://periovox.ai/es/journal/periovox-google-for-startups-cloud-program/)

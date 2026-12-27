@@ -46,7 +46,8 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
      <div className="section-wrap">
       <div className="campus-copy">
        <Label>{t.label}</Label>
-       <h1 id="institution-title">{t.hero[0]} <span>{t.hero[1]}</span></h1>
+       <h1 id="institution-title">{t.h1}</h1>
+       <p className="campus-tagline">{t.hero[0]} {t.hero[1]}</p>
        <p>{t.intro}</p>
        <div className="campus-actions">
         <a className="button" href={mail}>{t.contact}<ArrowUpRight size={18}/></a>
@@ -104,6 +105,7 @@ export default function InstitutionPage({route}:{route:SiteRoute}){
     </details>
    </div></section>
    <section className="ip-university"><div className="section-wrap ip-university-grid"><div className="ip-university-logo"><img src="/media/universidad-de-murcia.jpg" width="2362" height="618" alt="Universidad de Murcia" loading="lazy"/><p><span className="ip-live-dot"/>{t.universityNote}</p></div><div><Label>{t.universityLabel}</Label><h2>{t.universityTitle}</h2><p>{t.universityText}</p></div></div><img className="ip-campus" src="/media/institutions-cloister.svg" width="1440" height="205" alt="" loading="lazy"/></section>
+   <section className="section-wrap ip-section" id="v21"><div className="ip-section-heading ip-heading-wide"><div><Label>{es?'PERIOVOX 2.1':'PERIOVOX 2.1'}</Label><h2>{es?'Dictado unificado y protocolo de visita.':'Unified dictation and visit protocol.'}</h2></div><p>{es?'En la clínica universitaria, el dictado unificado permite registrar el periodontograma sin interrumpir el dictado. El protocolo de visita deja constancia de qué se hizo en cada cita, o de que solo hubo una exploración.':'In the university clinic, unified dictation records the chart without interrupting speech. The visit protocol records what was done at each appointment, or that only an examination took place.'}</p></div><p><a href={es?'/es/dictado-unificado/':'/unified-dictation/'}>{es?'Dictado unificado para periodontogramas':'Unified dictation for periodontal charting'}</a> · <a href={es?'/es/protocolo-visita-periodontal/':'/periodontal-visit-protocol/'}>{es?'Protocolo de visita periodontal':'Periodontal visit protocol'}</a> · <a href={es?'/es/periodontograma/':'/periodontal-chart/'}>{es?'Qué es un periodontograma y cómo se lee':'Free periodontal chart online'}</a> · <a href={es?'/es/insights/':'/insights/'}>{es?'PerioVox Insights para grupos dentales':'PerioVox Insights for dental groups'}</a></p></section>
    <section className="section-wrap ip-section ip-faq"><div><Label>{es?'RESOLVEMOS TUS DUDAS':'YOUR QUESTIONS, ANSWERED'}</Label><h2>{t.faqTitle}</h2></div><div className="faq-items">{t.faq.map(([q,a])=><details key={q}><summary><h3>{q}</h3><Plus size={19} aria-hidden="true"/></summary><p>{a}</p></details>)}</div></section>
    <section className="ip-final"><VoiceRibbon/><div className="section-wrap"><Label>{t.free}</Label><Heading lines={t.finalTitle}/><p>{t.finalText}</p><a className="button button-white" href={mail}>{t.contact}<ArrowUpRight size={19}/></a></div></section>
   </main>

@@ -25,10 +25,8 @@ try{
  const origin='https://periovox.ai';
  const dates=readLastmodManifest();
  const lastmod=(loc,files,fallback)=>{const git=gitLastmod(files);const date=git??dates[loc]??fallback;if(git||!dates[loc])dates[loc]=date;return date};
- const legal=[['/terms-of-use.html','public/terms-of-use.html'],['/privacy-notice.html','public/privacy-notice.html'],['/cookie-policy.html','public/cookie-policy.html']];
  const pageUrls=siteRoutes.map(route=>{const en=origin+(route.lang==='en'?route.path:route.alternate);const es=origin+(route.lang==='es'?route.path:route.alternate);const date=lastmod(route.path,routeSources[route.kind],routeUpdated(route));return `<url><loc>${origin+route.path}</loc><lastmod>${date}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="es" href="${es}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/></url>`});
- const legalUrls=legal.map(([loc,file])=>`<url><loc>${origin+loc}</loc><lastmod>${lastmod(loc,[file],'2026-03-07')}</lastmod></url>`);
- const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...pageUrls,...legalUrls].join('\n')}\n</urlset>\n`;
+ const sitemap=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pageUrls.join('\n')}\n</urlset>\n`;
  await writeFile('dist/sitemap.xml',sitemap);
  await writeFile('public/sitemap.xml',sitemap);
  writeLastmodManifest(dates);

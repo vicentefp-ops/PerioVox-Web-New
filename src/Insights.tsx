@@ -343,7 +343,8 @@ export default function Insights({route}:{route:SiteRoute}){
  <img src="/media/insights-group.jpg" className="ix-photo" width="1860" height="846" alt="" fetchPriority="high"/>
  <div className="ix-wrap ix-body">
  <div className="ix-intro"><small>{t.product}</small>
- <h1>{en?'Periodontal health':'La salud periodontal'}<br/><em>{en?'across your network.':'de toda tu red.'}</em></h1>
+ <h1>{en?'Periodontal analytics for dental groups and DSOs':'Indicadores periodontales y big data anonimizado para grupos de clínicas'}</h1>
+ <p>{en?'PerioVox Insights is a developed solution for dental groups and DSOs. It compares aggregated, anonymised periodontal indicators across clinics, without access to individual patient records. It is available on request or by presentation. The demo uses fictitious data.':'PerioVox Insights es una solución desarrollada para grupos de clínicas. Compara indicadores periodontales agregados y anonimizados entre centros, sin acceder a las historias clínicas. Está disponible bajo solicitud o presentación. La demo usa datos ficticios.'}</p>
  <p>{en?'Compare periodontal care across your clinics, identify gaps in follow-up and discover what each team does well.':'Compara la actividad periodontal de tus clínicas y decide dónde reforzar el seguimiento de los pacientes o la formación de los equipos.'}</p>
  <div className="ix-actions"><button className="ix-launch" aria-haspopup="dialog" onClick={()=>showDemo(true)}><PanelsTopLeft size={18}/>{en?'Explore the demo':'Explorar la demo'}<ArrowUpRight size={17}/></button><a href="#story" className="ix-more">{en?'View an example':'Ver un ejemplo'}<ArrowDown size={17}/></a></div>
  <div className="ix-confidential">
@@ -361,7 +362,8 @@ export default function Insights({route}:{route:SiteRoute}){
  <section data-reveal="" id="faq" className="ix-faq ix-wrap ix-section"><div><small>{en?'Questions':'Preguntas frecuentes'}</small><h2>{en?'Insights in practice':'Insights en la práctica'}</h2></div>
  <div>{t.faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></section>
  <section className="ix-close" id="presentation"><div className="ix-wrap"><div><small>PerioVox Insights</small><h2>{en?'A private presentation for your group':'Una presentación privada para tu grupo'}</h2><p>{en?'We can review your group structure, the indicators you use and the data available in each clinic.':'Podemos revisar contigo cómo se organiza tu red, qué indicadores utilizáis y qué datos tiene disponibles cada centro.'}</p>
- <p className="ix-product-note">{en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></div>
+ <p className="ix-product-note">{en?'Developed solution for dental groups. Request a private presentation. The demo uses fictitious data.':'Solución desarrollada para grupos dentales. Solicita una presentación privada. La demo usa datos ficticios.'}</p>
+ <p className="ix-product-links"><a href={en?'/institutions/':'/es/instituciones/'}>{en?'Free periodontal charting for dental schools':'Periodontograma gratis para facultades de Odontología'}</a> · <a href={en?'/periodontal-chart-comparison/':'/es/comparar-periodontogramas/'}>{en?'Compare periodontal charts across visits':'Comparar periodontogramas entre visitas'}</a> · <a href={en?'/dental-software-integrations/':'/es/integracion-software-dental/'}>{en?'Dental software integrations':'Integración con software dental'}</a> · <a href={en?'/':'/es/'}>{en?'PerioVox for clinics':'PerioVox para clínicas'}</a></p></div>
  <PresentationRequest lang={lang} key={lang}/></div></section>
  </main>
  {demo&&<Demo lang={lang} close={()=>showDemo(false)}/>}

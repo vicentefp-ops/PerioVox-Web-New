@@ -11,7 +11,7 @@
 .ix main small{display:flex;align-items:center;gap:13px;text-transform:uppercase;letter-spacing:.155em;font-size:11px;font-weight:600;line-height:1.55;color:var(--o);margin-bottom:20px}
 .ix main small:before{content:'';width:30px;height:2px;background:currentColor}
 .ix .ix-intro small,.ix .ix-close small{color:#96e0ff;margin-bottom:26px}
-.ix h1{font-size:clamp(42px,4.78vw,71px);letter-spacing:-.058em;line-height:1.08;font-weight:600}
+.ix h1{font-size:clamp(30px,3.4vw,48px);letter-spacing:-.045em;line-height:1.12;font-weight:600}
 .ix h1 em{color:#91dfff;font-style:normal}
 .ix-intro p,.ix-close p{max-width:510px;margin-top:27px;color:#f0f7fd;font-size:clamp(16px,1.25vw,19px);line-height:1.72;text-wrap:pretty}
 .ix-more{margin-top:37px;width:fit-content;font-size:14px;font-weight:600;gap:23px;border-bottom:1px solid #9bddff9e;padding-bottom:10px}
