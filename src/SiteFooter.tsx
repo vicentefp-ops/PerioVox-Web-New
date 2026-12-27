@@ -3,7 +3,7 @@ import { copy, type Language } from './translations';
 import { ResourceFooterLinks, NovikNexusCredit } from './ResourceLinks';
 
 export const WA='https://wa.me/34690957910';
-export function Brand({transparent=false}:{transparent?:boolean}){return <a href="#top" className="brand" aria-label="PerioVox"><img src={transparent?"/media/logo-periovox-transparent.svg?v=3":"/media/logo-periovox.png"} width="598" height="184" alt="PerioVox"/></a>}
+export function Brand(){return <a href="#top" className="brand" aria-label="PerioVox"><img src="/media/logo-periovox-transparent.svg?v=3" width="598" height="184" alt="PerioVox"/></a>}
 function SocialLinks(){
  const links=[
   {name:'Instagram',href:'https://www.instagram.com/periovox.ai',Icon:Instagram},
