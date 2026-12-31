@@ -1,4 +1,9 @@
 export type Language = 'es' | 'en';
+export const homeChart = {
+ es: { start: '/periodontogram-25-start-es.webp', final: '/periodontogram-25-final-es.webp', arch: 'Maxilar superior · Vestibular' },
+ en: { start: '/periodontogram-25-start-en.webp', final: '/periodontogram-25-final-en.webp', arch: 'Maxillary arch · Buccal' },
+} as const;
+
 export const copy = {
  es: {
   nav:['Cómo funciona','La plataforma','EMS & GBT','Integraciones'], start:'Empezar gratis', login:'Entrar', menu:'Menú',
@@ -15,7 +20,7 @@ export const copy = {
   globalLabel:'TU VOZ NO TIENE FRONTERAS',globalTitle:['Dicta en','99 idiomas.'],globalText:'Puedes dictar en un idioma distinto al de los menús. PerioVox utiliza Gemini Live para entenderte y organizar tus registros.',interface:'La app está disponible en seis idiomas.',
   platformLabel:'INTELIGENCIA ARTIFICIAL PARA TU CLÍNICA',platformTitle:'IA para registrar, comparar y explicar.', platformText:'La IA interpreta tu dictado y estructura los datos, destaca cambios entre visitas y genera informes comprensibles para tus pacientes. Herramientas conectadas en una plataforma gratuita.',
   tools:[
-   {id:'evolution',name:'Evolución',title:'Cada visita cuenta.',text:'Compara periodontogramas de distintas visitas. La IA identifica y destaca cambios relevantes para ayudarte a revisar la evolución de tu paciente.',detail:'Comparativas entre visitas · Revisión longitudinal',image:'/periodontogram-final.webp',alt:'Periodontograma real de PerioVox para la revisión de registros clínicos'},
+   {id:'evolution',name:'Evolución',title:'Cada visita cuenta.',text:'Compara periodontogramas de distintas visitas. La IA identifica y destaca cambios relevantes para ayudarte a revisar la evolución de tu paciente.',detail:'Comparativas entre visitas · Revisión longitudinal',image:homeChart.es.final,alt:'Periodontograma de ejemplo de PerioVox con un implante en el 14 y el 28 ausente'},
    {id:'comparisons',name:'Comparativas',title:'Los cambios, a la vista.',text:'Compara visitas y revisa cómo cambian la profundidad de sondaje, el sangrado y la placa. Consulta las diferencias por pieza y la evolución de los registros a lo largo del tiempo.',detail:'Resumen de indicadores · Cambios por pieza · Evolución entre visitas',image:'/media/comparativa-3.webp',alt:'Comparativa real de PerioVox con profundidad media, sangrado, placa y cambios de sondaje por pieza'},
    {id:'lang',name:'Lang',title:'El riesgo, a la vista.',text:'Genera el diagrama de Lang a partir de los datos de tu periodontograma. La información disponible se precarga para que completes la evaluación con pocos clics.',detail:'Diagrama de Lang · Datos clínicos conectados',image:'/media/lang.webp',alt:'Diagrama de Lang en PerioVox'},
    {id:'idra',name:'IDRA',title:'También alrededor del implante.',text:'Trabaja con el índice IDRA en un formato visual e intuitivo, conectado con los datos clínicos disponibles para completar la evaluación del riesgo.',detail:'Evaluación del riesgo implantario · Índice IDRA',image:'/media/idra.webp',alt:'Índice IDRA en PerioVox'},
@@ -57,7 +62,7 @@ export const copy = {
   globalLabel:'YOUR VOICE KNOWS NO BORDERS',globalTitle:['Dictate in','99 languages.'],globalText:'You can dictate in a different language from the one you use for the menus. PerioVox uses Gemini Live to understand you and structure your records.',interface:'The app is available in six languages.',
   platformLabel:'ARTIFICIAL INTELLIGENCE FOR YOUR PRACTICE',platformTitle:'AI to chart, compare and explain.',platformText:'AI interprets your dictation and structures the data, highlights changes between visits and generates clear reports for your patients. Connected tools in one free platform.',
   tools:[
-   {id:'evolution',name:'Progress',title:'Every visit matters.',text:'Compare periodontal charts across visits. AI identifies and highlights relevant changes to help you review your patient’s progress.',detail:'Visit comparisons · Longitudinal review',image:'/periodontogram-final.webp',alt:'Real PerioVox periodontal chart for reviewing clinical records'},
+   {id:'evolution',name:'Progress',title:'Every visit matters.',text:'Compare periodontal charts across visits. AI identifies and highlights relevant changes to help you review your patient’s progress.',detail:'Visit comparisons · Longitudinal review',image:homeChart.en.final,alt:'Sample PerioVox periodontal chart with an implant at 14 and missing tooth 28 (FDI)'},
    {id:'comparisons',name:'Comparisons',title:'See what has changed.',text:'Compare visits and review changes in probing depth, bleeding and plaque. Explore differences for each tooth and follow recorded measurements over time.',detail:'Clinical indicators · Changes by tooth · Progress across visits',image:'/media/comparativa-3.webp',alt:'Real PerioVox comparison screen in English with mean probing depth, bleeding, plaque and changes by tooth'},
    {id:'lang',name:'Lang',title:'Risk, at a glance.',text:'Create the Lang diagram using your periodontal chart data. Available information is pre-filled so you can complete the assessment in a few clicks.',detail:'Lang diagram · Connected clinical data',image:'/media/lang.webp',alt:'Lang diagram in PerioVox'},
    {id:'idra',name:'IDRA',title:'Around the implant, too.',text:'Work with the IDRA index in a visual, intuitive format, connected to the available clinical data to complete the risk assessment.',detail:'Implant risk assessment · IDRA index',image:'/media/idra.webp',alt:'IDRA index in PerioVox'},
