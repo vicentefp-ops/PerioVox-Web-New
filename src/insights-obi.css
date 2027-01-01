@@ -51,7 +51,7 @@
 .obi-stats>div+div{border-left:1px solid #b3d4de;padding-left:12%}
 .obi-stats strong{font-size:clamp(48px,5vw,77px);letter-spacing:-.07em;font-weight:600;color:#0475ac;line-height:1.15}
 .obi-stats div+div strong{color:#007e76}
-.obi-stats span{font-size:14px;line-height:1.45;font-weight:500;max-width:16ch}
+.obi-stats>div>span{font-size:14px;line-height:1.45;font-weight:500;max-width:16ch}
 .obi-globe{position:relative;border-radius:50%;background:radial-gradient(circle at 30% 26%,#fff,#cef0f7 65%,#8bcfdd);box-shadow:0 20px 60px #086fab1c,inset 0 0 2px #4ba7d4;aspect-ratio:1;width:min(95%,432px);margin:auto}
 .obi-globe canvas{display:block;width:100%;height:auto}
 .obi-globe:before,.obi-globe:after{content:'';position:absolute;inset:-6%;border-radius:50%;border:1px solid #68bbd045}
@@ -89,7 +89,7 @@
  .obi-close{margin-top:32px}
  .ix .ix-demo header a{font-size:11px}
  .obi-stats>div+div{padding-left:10%}
- .obi-stats span{font-size:13px}
+ .obi-stats>div>span{font-size:13px}
 }
 
 .ix .ix-experience a.ix-launch{width:fit-content}
