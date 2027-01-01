@@ -28,13 +28,8 @@ export function Obi({lang}:Local){
   ['Profundiza en la respuesta','¿Pasaba lo mismo en esas clínicas hace un año?'],
   ['Prepara tu reunión','Prepara un PDF para dirección comparando Levante y Centro.']
  ];
- return <section id="obi" className="obi" aria-labelledby="obi-title">
+ return <section id="obi" className="obi" data-reveal="" aria-labelledby="obi-title">
   <div className="ix-wrap">
-   <div className="obi-tools">{tools.map(([title,question],i)=>{
-    const Icon=[AudioLines,ChartNoAxesCombined,MessagesSquare,FileDown][i];
-    return <article key={title}><Icon aria-hidden="true" size={27} strokeWidth={1.6}/><h3>{title}</h3><p>{en?'“':'«'}{question}{en?'”':'»'}</p></article>
-   })}</div>
-   <p className="obi-close">{en?'Your next management meeting could start with a single question.':'La próxima reunión de dirección puede empezar con una simple pregunta.'}</p>
    <div className="obi-layout">
     <div className="obi-copy">
      <small><Star/> Obi · {en?'Your AI assistant':'Tu asistente de IA'}</small>
@@ -43,7 +38,7 @@ export function Obi({lang}:Local){
      <a className="obi-open" href={obiPreview} target="_blank" rel="noopener noreferrer">{en?'Try Obi':'Probar Obi'} <ArrowUpRight size={18}/></a>
      <span>{en?'Open questions and voice · Private preview':'Preguntas abiertas y voz · Acceso privado'}</span>
     </div>
-    <div className="obi-card" data-reveal="" data-paused={paused} role="group" aria-label={en?'Sample conversation with Obi':'Ejemplo de conversación con Obi'}>
+    <div className="obi-card" data-paused={paused} role="group" aria-label={en?'Sample conversation with Obi':'Ejemplo de conversación con Obi'}>
      <div className="obi-head"><i><Star/></i><b>Obi</b><span>{en?'Fictional data':'Datos ficticios'} · 2026</span>
       <button type="button" aria-label={paused?(en?'Play animation':'Reproducir animación'):(en?'Pause animation':'Pausar animación')} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>
      </div>
@@ -61,6 +56,11 @@ export function Obi({lang}:Local){
      </div>
     </div>
    </div>
+   <div className="obi-tools">{tools.map(([title,question],i)=>{
+    const Icon=[AudioLines,ChartNoAxesCombined,MessagesSquare,FileDown][i];
+    return <article key={title}><Icon aria-hidden="true" size={27} strokeWidth={1.6}/><h3>{title}</h3><p>{en?'“':'«'}{question}{en?'”':'»'}</p></article>
+   })}</div>
+   <p className="obi-close">{en?'Your next management meeting could start with a single question.':'La próxima reunión de dirección puede empezar con una simple pregunta.'}</p>
   </div>
  </section>
 }

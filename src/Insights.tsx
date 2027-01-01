@@ -358,8 +358,8 @@ export default function Insights({route}:{route:SiteRoute}){
  </div>
  <Sample lang={lang}/>
  </div></section>
- <Obi lang={lang}/>
  <Story lang={lang}/>
+ <Obi lang={lang}/>
  <Areas lang={lang}/>
  <Languages lang={lang}/>
  <Experience lang={lang} launch={()=>showDemo(true)}/>
