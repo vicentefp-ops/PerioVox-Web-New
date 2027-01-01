@@ -5,8 +5,7 @@ import SectionCounter from './SectionCounter';
 import {rows} from './globe/land';
 import './insights-obi.css';
 
-// The authenticated Gemini deployment remains separate from the offline, synthetic demo.
-export const obiPreview='https://periovox-aym3vjzh2-vicentefp-ops-projects.vercel.app/';
+export const insightsDemo='https://periovox-insights-demo.vercel.app/';
 type Local={lang:Language};
 
 function Star(){
@@ -35,8 +34,8 @@ export function Obi({lang}:Local){
      <small><Star/> Obi · {en?'Your AI assistant':'Tu asistente de IA'}</small>
      <h2 id="obi-title">{en?'What if you could ask':'¿Y si pudieras preguntar'} <em>{en?'your data directly?':'directamente a tus datos?'}</em></h2>
      <p>{en?'Tell Obi what you want to understand, by voice or in writing. Compare clinics, ask a follow-up question and take the results to your next meeting in PDF or Excel.':'Cuéntale a Obi qué quieres averiguar, por voz o por escrito. Compara clínicas, haz una segunda pregunta sobre la respuesta y llévate los resultados a tu próxima reunión en PDF o Excel.'}</p>
-     <a className="obi-open" href={obiPreview} target="_blank" rel="noopener noreferrer">{en?'Try Obi':'Probar Obi'} <ArrowUpRight size={18}/></a>
-     <span>{en?'Open questions and voice · Private preview':'Preguntas abiertas y voz · Acceso privado'}</span>
+     <a className="obi-open" href={insightsDemo+'#obi'} target="_blank" rel="noopener noreferrer">{en?'Try Obi':'Probar Obi'} <ArrowUpRight size={18}/></a>
+     <span>{en?'Ask by voice or text · No sign-in required':'Preguntas abiertas y voz · Sin registro'}</span>
     </div>
     <div className="obi-card" data-paused={paused} role="group" aria-label={en?'Sample conversation with Obi':'Ejemplo de conversación con Obi'}>
      <div className="obi-head"><i><Star/></i><b>Obi</b><span>{en?'Fictional data':'Datos ficticios'} · 2026</span>

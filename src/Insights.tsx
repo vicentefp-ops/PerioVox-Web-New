@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
-import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,X,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
+import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
 import type {Language} from './translations';
-import {Languages,Obi,obiPreview} from './InsightsObi';
+import {Languages,Obi,insightsDemo} from './InsightsObi';
 import {PageHeader} from './SiteNavigation';
 import {insightsCopy} from './insights-content';
 import type {SiteRoute} from './resources-content';
@@ -205,16 +205,15 @@ function Dashboard({lang}:Local){
  </div>
 }
 
-function Experience({lang,launch}:Local & {launch:()=>void}){
+function Experience({lang}:Local){
  const en=lang==='en';
  return <section id="demo" className="ix-experience" data-reveal=""><div className="ix-wrap ix-section">
   <div>
    <small>{en?'Explore the demo':'Acceso a la demo'}</small>
    <h2>{en?'You have 200 clinics. What would you like to know?':'Tienes 200 clínicas a tu disposición. ¿Qué quieres saber?'}</h2>
    <p>{en?'Explore two years of activity across four regions. Select “Ask Obi” and compare treatment starts at Alameda and Ribera in 2026. Then ask how many patients entered maintenance.':'Explora dos años de actividad en cuatro zonas. Pulsa «Preguntar a Obi» y compara los inicios de tratamiento de Alameda y Ribera en 2026. Después, pregúntale cuántos pacientes pasaron a mantenimiento.'}</p>
-   <a className="ix-launch" href={obiPreview} target="_blank" rel="noopener noreferrer"><PanelsTopLeft size={18}/>{en?'Explore Insights with Obi':'Explorar Insights con Obi'}<ArrowUpRight size={18}/></a>
-   <span><ShieldCheck size={16}/>{en?'Fictional data · Private access for voice and open questions':'Datos ficticios · Acceso privado para voz y preguntas abiertas'}</span>
-   <button className="ix-alternate" onClick={launch} aria-haspopup="dialog">{en?'Open the local demo without signing in':'Abrir la demo local sin iniciar sesión'}</button>
+   <a className="ix-launch" href={insightsDemo} target="_blank" rel="noopener noreferrer"><PanelsTopLeft size={18}/>{en?'Explore Insights with Obi':'Explorar Insights con Obi'}<ArrowUpRight size={18}/></a>
+   <span><ShieldCheck size={16}/>{en?'Fictional data · Voice and open questions · No sign-in required':'Datos ficticios · Voz y preguntas abiertas sin registro'}</span>
   </div>
   <Dashboard lang={lang}/>
  </div></section>
@@ -303,22 +302,9 @@ function PresentationRequest({lang}:Local){
  </details>
 }
 
-function Demo({lang,close}:Local & {close:()=>void}){
- const ref=useRef<HTMLDialogElement>(null);
- useEffect(()=>{
-  const dialog=ref.current!,previous=document.body.style.overflow;
-  dialog.showModal();document.body.style.overflow='hidden';
-  return()=>{document.body.style.overflow=previous;dialog.close()};
- },[]);
- return <dialog ref={ref} className="ix-demo" aria-label="PerioVox Insights · Demo" onCancel={close}>
-  <header><span>PerioVox Insights · {lang==='es'?'Demo local':'Local demo'}</span><a href={obiPreview} target="_blank" rel="noopener noreferrer">{lang==='es'?'Obi con voz e IA · Privado':'Obi with voice and AI · Private'}<ArrowUpRight size={15}/></a><button onClick={close}>{lang==='es'?'Volver a la página':'Back to page'}<X size={18}/></button></header>
-  <iframe title="PerioVox Insights · Demo" sandbox="allow-scripts allow-downloads" src="/insights-demo.html"/>
- </dialog>
-}
-
 export default function Insights({route}:{route:SiteRoute}){
  const {lang}=route,en=lang==='en',t=insightsCopy[lang];
- const [demo,showDemo]=useState(false),[cookieSettings,setCookieSettings]=useState(false);
+ const [cookieSettings,setCookieSettings]=useState(false);
  useEffect(()=>{
   const observer=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
    for(const e of entries)if(e.isIntersecting){e.target.classList.add('ix-seen');observer?.unobserve(e.target)}
@@ -349,7 +335,7 @@ export default function Insights({route}:{route:SiteRoute}){
  <div className="ix-intro"><small>{t.product}</small>
  <h1>{en?'Periodontal health':'La salud periodontal'}<br/><em>{en?'across your network.':'de toda tu red.'}</em></h1>
  <p>{en?'Compare clinics and spot opportunities to improve care. Ask Obi, your AI assistant, what your group’s data reveals.':'Compara clínicas y detecta oportunidades de mejora. Pregúntale a Obi, tu asistente de IA, y obtén respuestas basadas en los datos de tu grupo.'}</p>
- <div className="ix-actions"><button className="ix-launch" aria-haspopup="dialog" onClick={()=>showDemo(true)}><PanelsTopLeft size={18}/>{en?'Explore the demo':'Explorar la demo'}<ArrowUpRight size={17}/></button><a href="#obi" className="ix-more">{en?'Meet Obi':'Conocer a Obi'}<ArrowDown size={17}/></a></div>
+ <div className="ix-actions"><a className="ix-launch" href={insightsDemo} target="_blank" rel="noopener noreferrer"><PanelsTopLeft size={18}/>{en?'Explore the demo':'Explorar la demo'}<ArrowUpRight size={17}/></a><a href="#obi" className="ix-more">{en?'Meet Obi':'Conocer a Obi'}<ArrowDown size={17}/></a></div>
  <div className="ix-confidential">
   <ShieldCheck size={24} strokeWidth={1.7} aria-hidden="true"/>
   <span><strong>{en?'Head office receives only aggregated, anonymised data.':'La central solo recibe datos agregados y anonimizados.'}</strong>
@@ -362,7 +348,7 @@ export default function Insights({route}:{route:SiteRoute}){
  <Obi lang={lang}/>
  <Areas lang={lang}/>
  <Languages lang={lang}/>
- <Experience lang={lang} launch={()=>showDemo(true)}/>
+ <Experience lang={lang}/>
  <Organisation lang={lang}/>
  <section data-reveal="" id="faq" className="ix-faq ix-wrap ix-section"><div><small>{en?'Questions':'Preguntas frecuentes'}</small><h2>{en?'Insights in practice':'Insights en la práctica'}</h2></div>
  <div>{t.faq.map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></section>
@@ -370,7 +356,6 @@ export default function Insights({route}:{route:SiteRoute}){
  <p className="ix-product-note">{en?'Product in development. Metrics and integrations are subject to validation.':'Producto en desarrollo. Indicadores e integraciones pendientes de validación.'}</p></div>
  <PresentationRequest lang={lang} key={lang}/></div></section>
  </main>
- {demo&&<Demo lang={lang} close={()=>showDemo(false)}/>}
  </div>
  <SiteFooter lang={lang} onCookieSettings={()=>setCookieSettings(true)}/>
  <CookieConsent lang={lang} settingsOpen={cookieSettings} closeSettings={()=>setCookieSettings(false)}/>
