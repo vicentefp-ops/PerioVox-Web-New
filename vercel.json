@@ -6,6 +6,11 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/insights-demo.html",
+      "destination": "https://periovox-insights-demo.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {

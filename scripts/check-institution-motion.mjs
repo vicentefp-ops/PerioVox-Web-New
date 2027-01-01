@@ -85,7 +85,11 @@ try{
   assert.equal(insights.querySelectorAll('#obi .obi-tools article').length,4);
   assert.equal(insights.querySelectorAll('#languages li[lang]').length,6);
   assert.deepEqual([...insights.querySelectorAll('.obi-stats strong')].map(e=>e.textContent),['6','99']);
-  assert.equal(insights.querySelector('#demo .ix-launch').href,insights.querySelector('#obi .obi-open').href);
+  const publicDemo='https://periovox-insights-demo.vercel.app/';
+  assert.equal(insights.querySelector('#demo .ix-launch').href,publicDemo);
+  assert.equal(insights.querySelector('.ix-hero .ix-launch').href,publicDemo);
+  assert.equal(insights.querySelector('#obi .obi-open').href,publicDemo+'#obi');
+  assert(!/demo privada|private demo|acceso privado|private preview/i.test(insights.body.textContent));
   const localDemo=await readFile('dist/insights-demo.html','utf8');
   assert(localDemo.includes('function openObi()')&&localDemo.includes('function browserLanguage('));
   assert(!localDemo.includes('_vercel_share'));
