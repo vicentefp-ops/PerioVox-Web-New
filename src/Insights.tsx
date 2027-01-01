@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Mail,MessageCircle,Check,Copy,ArrowDown,ArrowUpRight,X,Plus,Network,Building2,FileSignature,Users,RefreshCw,FileCheck2,ChartSpline,ScanSearch,Activity,ChartNoAxesColumn,Info,CalendarDays,LayoutGrid,ClipboardList,PanelsTopLeft,ShieldCheck,ChartNoAxesCombined} from 'lucide-react';
 import type {Language} from './translations';
+import {Languages,Obi,obiPreview} from './InsightsObi';
 import {PageHeader} from './SiteNavigation';
 import {insightsCopy} from './insights-content';
 import type {SiteRoute} from './resources-content';
@@ -145,7 +146,7 @@ function Story({lang}:Local){
    </div>
    <div className="ix-closure" data-bars="">
     <div><ChartNoAxesCombined size={18}/>{en?'Recommended periodontal treatments':'Tratamientos periodontales indicados'}</div>
-    {['Alameda','Ribera'].map((name,i)=><div key={name}><span>{name}</span><i aria-hidden="true"><b style={{width:i?'50%':'80%'}}/></i></div>)}
+    {['Alameda','Ribera'].map((name,i)=><div key={name}><span>{name}</span><i aria-hidden="true"><b style={{width:i?'52.9%':'93.1%'}}/></i></div>)}
     <p className="ix-key"><span>{en?'Started':'Iniciados'}</span><span>{en?'Pending':'Pendientes'}</span></p>
    </div>
    <figcaption><span>{en?'Head office can see how many treatments each clinic started. Patient identities stay with the clinic.':'La central ve cuántos tratamientos se han iniciado en cada clínica. La identidad de los pacientes se queda en el centro.'}</span>{en?'Fictional example · Simulated treatment plans':'Ejemplo ficticio · Planes de tratamiento simulados'}</figcaption>
@@ -185,18 +186,18 @@ function Areas({lang}:Local){
 function Dashboard({lang}:Local){
  const en=lang==='en';
  const rows=['Alameda','Ribera'];
- const labels=en?['Overview','Health','Outcomes','Follow-up','Care needs','Compare clinics']:['Vista general','Salud','Evolución','Seguimiento','Necesidades','Comparar clínicas'];
+ const labels=en?['Overview','Activity','Recall','Clinical','Ask Obi','Compare clinics']:['Vista general','Actividad','Recall','Área clínica','Obi','Comparar clínicas'];
  return <div className="ix-preview" aria-hidden="true">
   <div className="ix-titlebar"><i/><i/><i/><b>PerioVox Insights</b><span>{en?'Demo group':'Grupo demo'}</span></div>
   <div className="ix-dashboard">
    <div>{[LayoutGrid,Activity,ChartSpline,ScanSearch,ClipboardList,ChartNoAxesColumn].map((Icon,i)=><span key={i}><Icon size={15}/>{labels[i]}</span>)}</div>
    <div><strong>{labels[5]}</strong>
-    <div className="ix-period"><CalendarDays size={14}/>{en?'Group overview · Last six months':'Vista de grupo · Último semestre'}</div>
+    <div className="ix-period"><CalendarDays size={14}/>{en?'Group overview · 2026':'Vista de grupo · 2026'}</div>
     <div className="ix-dashchart" data-bars=""><b>{en?'Treatments started':'Tratamientos iniciados'}</b>
-     {[80,50].map((n,i)=><div key={i}><span>{rows[i]}</span><i><b style={{width:n+'%'}}/></i></div>)}
+     {[93.1,52.9].map((n,i)=><div key={i}><span>{rows[i]}</span><i><b style={{width:n+'%'}}/></i></div>)}
     </div>
-    <div className="ix-dashchart" data-bars=""><b>{en?'Maintenance visits recorded':'Mantenimientos registrados'}</b>
-     {[84,56].map((n,i)=><div key={i}><span>{rows[i]}</span><i><b style={{width:n+'%'}}/></i></div>)}
+    <div className="ix-dashchart" data-bars=""><b>{en?'Recall attendance':'Asistencia al recall'}</b>
+     {[95.6,72].map((n,i)=><div key={i}><span>{rows[i]}</span><i><b style={{width:n+'%'}}/></i></div>)}
     </div>
     <div className="ix-status"><Info size={15}/>{en?'Illustration · Fictional data':'Ejemplo ilustrativo · Datos ficticios'}</div>
    </div>
@@ -209,10 +210,11 @@ function Experience({lang,launch}:Local & {launch:()=>void}){
  return <section id="demo" className="ix-experience" data-reveal=""><div className="ix-wrap ix-section">
   <div>
    <small>{en?'Explore the demo':'Acceso a la demo'}</small>
-   <h2>{en?'Take the lead at a dental group.':'Ponte al frente del grupo.'}</h2>
-   <p>{en?'Start with Alameda and Ribera. Does the difference in treatment starts carry through to maintenance? Explore their results before deciding which team to speak with.':'Empieza por Alameda y Ribera. ¿Se repite en los mantenimientos la diferencia que ves al iniciar los tratamientos? Explora sus resultados y decide qué preguntarías a cada equipo.'}</p>
-   <button className="ix-launch" onClick={launch} aria-haspopup="dialog"><PanelsTopLeft size={18}/>{en?'Open the demo':'Entrar en la demo'}<ArrowUpRight size={18}/></button>
-   <span><ShieldCheck size={16}/>{en?'Fictional data · No sign-up':'Datos ficticios · Sin registro'}</span>
+   <h2>{en?'You have 200 clinics. What would you like to know?':'Tienes 200 clínicas a tu disposición. ¿Qué quieres saber?'}</h2>
+   <p>{en?'Explore two years of activity across four regions. Select “Ask Obi” and compare treatment starts at Alameda and Ribera in 2026. Then ask how many patients entered maintenance.':'Explora dos años de actividad en cuatro zonas. Pulsa «Preguntar a Obi» y compara los inicios de tratamiento de Alameda y Ribera en 2026. Después, pregúntale cuántos pacientes pasaron a mantenimiento.'}</p>
+   <a className="ix-launch" href={obiPreview} target="_blank" rel="noopener noreferrer"><PanelsTopLeft size={18}/>{en?'Explore Insights with Obi':'Explorar Insights con Obi'}<ArrowUpRight size={18}/></a>
+   <span><ShieldCheck size={16}/>{en?'Fictional data · Private access for voice and open questions':'Datos ficticios · Acceso privado para voz y preguntas abiertas'}</span>
+   <button className="ix-alternate" onClick={launch} aria-haspopup="dialog">{en?'Open the local demo without signing in':'Abrir la demo local sin iniciar sesión'}</button>
   </div>
   <Dashboard lang={lang}/>
  </div></section>
@@ -222,29 +224,31 @@ function Organisation({lang}:Local){
  const en=lang==='en';
  const roles=en?[
   ['Group management','Compare aggregated, anonymised statistics across the network. All group managers can add or deactivate clinics.'],
+  ['Regional management','Compare the clinics in your assigned region and see how they perform against the group average.'],
   ['Clinic management','Each clinic manager sees only their own centre’s data and grants access to the clinical team.'],
   ['Individual authorship','Each chart identifies the clinician who recorded it. Only authorised clinical staff at the clinic can access individual records.']
  ]:[
   ['Dirección del grupo','Compara estadísticas agregadas y anonimizadas de toda la red. Todos los responsables del grupo pueden dar de alta o de baja clínicas.'],
+  ['Dirección de zona','Compara las clínicas de su zona y revisa cómo se sitúan respecto a la media del grupo.'],
   ['Dirección de clínica','Cada responsable consulta solo los datos de su centro y gestiona el acceso de su equipo.'],
   ['Autoría del registro','Cada periodontograma identifica al profesional que lo registró. Solo el equipo clínico autorizado del centro puede consultar los registros individuales.']
  ];
  return <section className="ix-wrap ix-section ix-org" id="organisation" data-reveal="">
   <small>{en?'Roles and access':'Organización y permisos'}</small>
   <h2>{en?'Patient records stay with each clinic.':'Las historias clínicas se quedan en cada centro.'}</h2>
-  <div>{roles.map(([title,body],i)=>{const Icon=[Network,Building2,FileSignature][i];return <article key={title}><Icon size={28} strokeWidth={1.55} aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>})}</div>
+  <div>{roles.map(([title,body],i)=>{const Icon=[Network,LayoutGrid,Building2,FileSignature][i];return <article key={title}><Icon size={28} strokeWidth={1.55} aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>})}</div>
   <aside className="ix-benchmark" aria-labelledby="ix-benchmark-title">
    <div>
-    <small>{en?'Coming soon':'Próximamente'}</small>
+    <small>{en?'Clinic view':'Vista de clínica'}</small>
     <h3 id="ix-benchmark-title">{en?'How does my clinic compare with the group?':'¿Cómo se sitúa mi clínica dentro del grupo?'}</h3>
-    <p>{en?'Each clinic will be able to compare its figures and rates with the group average and the best result for each indicator over the same period. Other clinics will remain anonymous.':'Cada centro podrá comparar sus cifras y tasas con la media del grupo y con el mejor resultado de la red para cada indicador. La comparación abarcará el mismo periodo y mantendrá el anonimato de las demás clínicas.'}</p>
+    <p>{en?'Each clinic can compare its figures and rates with the group average and the best result for each indicator over the same period. Other clinics will remain anonymous.':'Cada centro puede comparar sus cifras y tasas con la media del grupo y con el mejor resultado de la red para cada indicador. La comparación abarca el mismo periodo y mantiene el anonimato de las demás clínicas.'}</p>
     <div className="ix-private"><ShieldCheck size={20} aria-hidden="true"/>{en?'Only the clinic’s directors and managers will have access to this view.':'Vista exclusiva para los directores y gerentes de cada clínica.'}</div>
    </div>
    <figure data-bars="">
     <figcaption>{en?'Share of recommended treatments started':'Proporción de tratamientos indicados que se inician'}</figcaption>
     {(en?['My clinic','Group average','Best result in the group']:['Mi clínica','Media del grupo','Mejor resultado del grupo']).map((label,i)=>
-     <div key={i}><span>{label}</span><i role="img" aria-label={(en?['50%','72.8%','80%']:['50 %','72,8 %','80 %'])[i]}><b style={{width:[50,72.8,80][i]+'%'}}/></i></div>)}
-    <p>{en?'Fictional example · July–December 2026':'Ejemplo ficticio · Julio a diciembre de 2026'}</p>
+     <div key={i}><span>{label}</span><i role="img" aria-label={(en?['52.9%','76.6%','93.1%']:['52,9 %','76,6 %','93,1 %'])[i]}><b style={{width:[52.9,76.6,93.1][i]+'%'}}/></i></div>)}
+    <p>{en?'Fictional example · 2026':'Ejemplo ficticio · 2026'}</p>
    </figure>
   </aside>
  </section>
@@ -307,8 +311,8 @@ function Demo({lang,close}:Local & {close:()=>void}){
   return()=>{document.body.style.overflow=previous;dialog.close()};
  },[]);
  return <dialog ref={ref} className="ix-demo" aria-label="PerioVox Insights · Demo" onCancel={close}>
-  <header><span>PerioVox Insights · Demo</span><button onClick={close}>{lang==='es'?'Volver a la página':'Back to page'}<X size={18}/></button></header>
-  <iframe title="PerioVox Insights · Demo" sandbox="allow-scripts" src={`/insights-demo.html?lang=${lang}`}/>
+  <header><span>PerioVox Insights · {lang==='es'?'Demo local':'Local demo'}</span><a href={obiPreview} target="_blank" rel="noopener noreferrer">{lang==='es'?'Obi con voz e IA · Privado':'Obi with voice and AI · Private'}<ArrowUpRight size={15}/></a><button onClick={close}>{lang==='es'?'Volver a la página':'Back to page'}<X size={18}/></button></header>
+  <iframe title="PerioVox Insights · Demo" sandbox="allow-scripts allow-downloads" src="/insights-demo.html"/>
  </dialog>
 }
 
@@ -344,8 +348,8 @@ export default function Insights({route}:{route:SiteRoute}){
  <div className="ix-wrap ix-body">
  <div className="ix-intro"><small>{t.product}</small>
  <h1>{en?'Periodontal health':'La salud periodontal'}<br/><em>{en?'across your network.':'de toda tu red.'}</em></h1>
- <p>{en?'Compare periodontal care across your clinics, identify gaps in follow-up and discover what each team does well.':'Compara la actividad periodontal de tus clínicas y decide dónde reforzar el seguimiento de los pacientes o la formación de los equipos.'}</p>
- <div className="ix-actions"><button className="ix-launch" aria-haspopup="dialog" onClick={()=>showDemo(true)}><PanelsTopLeft size={18}/>{en?'Explore the demo':'Explorar la demo'}<ArrowUpRight size={17}/></button><a href="#story" className="ix-more">{en?'View an example':'Ver un ejemplo'}<ArrowDown size={17}/></a></div>
+ <p>{en?'Compare clinics and spot opportunities to improve care. Ask Obi, your AI assistant, what your group’s data reveals.':'Compara clínicas y detecta oportunidades de mejora. Pregúntale a Obi, tu asistente de IA, y obtén respuestas basadas en los datos de tu grupo.'}</p>
+ <div className="ix-actions"><button className="ix-launch" aria-haspopup="dialog" onClick={()=>showDemo(true)}><PanelsTopLeft size={18}/>{en?'Explore the demo':'Explorar la demo'}<ArrowUpRight size={17}/></button><a href="#obi" className="ix-more">{en?'Meet Obi':'Conocer a Obi'}<ArrowDown size={17}/></a></div>
  <div className="ix-confidential">
   <ShieldCheck size={24} strokeWidth={1.7} aria-hidden="true"/>
   <span><strong>{en?'Head office receives only aggregated, anonymised data.':'La central solo recibe datos agregados y anonimizados.'}</strong>
@@ -355,7 +359,9 @@ export default function Insights({route}:{route:SiteRoute}){
  <Sample lang={lang}/>
  </div></section>
  <Story lang={lang}/>
+ <Obi lang={lang}/>
  <Areas lang={lang}/>
+ <Languages lang={lang}/>
  <Experience lang={lang} launch={()=>showDemo(true)}/>
  <Organisation lang={lang}/>
  <section data-reveal="" id="faq" className="ix-faq ix-wrap ix-section"><div><small>{en?'Questions':'Preguntas frecuentes'}</small><h2>{en?'Insights in practice':'Insights en la práctica'}</h2></div>
