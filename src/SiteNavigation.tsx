@@ -14,7 +14,7 @@ export function MainLinks({lang, current, extra, onSelect}:{
   const prefix=current?home:'';
   const [,platform,gbt,integrations]=copy[lang].nav;
   const items=[
-    {path:prefix+'#platform',label:platform},
+    {path:prefix+'#top',label:platform},
     {path:prefix+'#gbt',label:gbt},
     {path:prefix+'#integrations',label:integrations},
     {path:es?'/es/instituciones/':'/institutions/',label:es?'Instituciones':'Institutions'},

@@ -52,9 +52,12 @@ try{
    const menu=html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
    assert(menu,'Missing site navigation');
    const links=Array.from(menu.matchAll(/<a href="([^"]+)"/g),match=>match[1]);
-   assert.deepEqual(links,[base+'#platform',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
+   assert.deepEqual(links,[base+'#top',base+'#gbt',base+'#integrations',institutions,prefix+'insights/',prefix+'journal/']);
   }
   for(const id of ['how','platform','gbt','integrations'])assert(home.includes('id="'+id+'"'));
+  const homeDoc=new JSDOM(home).window.document;
+  assert(homeDoc.querySelector('#top .hero #hero-title'), 'The platform link must reach the homepage hero');
+  assert(homeDoc.querySelector('#patient a[href="#platform"]'), 'Keep the patient reports shortcut on the tools section');
   // Follow the actual Insights links and simulate the globe expanding after the initial jump.
   const menuDoc=new JSDOM(insightsPage,{url:'https://periovox.ai'+prefix+'insights/'}).window.document;
   for(const id of ['gbt','integrations']){
